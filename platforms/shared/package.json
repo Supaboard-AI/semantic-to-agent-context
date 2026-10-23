@@ -1,0 +1,14 @@
+{
+  "name": "@s2ac/platforms-shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared driver kit: HTTP retry and pagination, credential loading, saved-sample harness, coverage helpers",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "dependencies": {
+    "@s2ac/core": "workspace:*"
+  }
+}

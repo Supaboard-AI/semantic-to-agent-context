@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+# Default build output
+/context/
+*.log
+.DS_Store
+# Never commit credentials
+.env
+.env.*
+!.env.example
+# Local run config (points at your own BI instance)
+/s2ac.config.yaml

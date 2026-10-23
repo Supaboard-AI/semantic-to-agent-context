@@ -1,0 +1,13 @@
+{
+  "name": "@s2ac/context-builder",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Budgeted markdown context, ir-spec.md and manifest.json",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@s2ac/core": "workspace:*"
+  }
+}

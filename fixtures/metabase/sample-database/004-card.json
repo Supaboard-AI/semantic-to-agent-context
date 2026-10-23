@@ -1,0 +1,330 @@
+[
+  {
+    "id": 12,
+    "name": "Revenue",
+    "description": "Total billed amount of all orders, including tax.",
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "query",
+      "query": {
+        "source-table": 2,
+        "aggregation": [
+          [
+            "sum",
+            [
+              "field",
+              13,
+              null
+            ]
+          ]
+        ]
+      }
+    },
+    "view_count": 412,
+    "result_metadata": [
+      {
+        "name": "sum",
+        "display_name": "Revenue",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency"
+      }
+    ],
+    "collection": {
+      "authority_level": "official"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Order count",
+    "description": null,
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "query",
+      "query": {
+        "source-table": 2,
+        "aggregation": [
+          [
+            "count"
+          ]
+        ]
+      }
+    },
+    "view_count": 230,
+    "result_metadata": [
+      {
+        "name": "count",
+        "display_name": "count",
+        "base_type": "type/BigInteger",
+        "semantic_type": null
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Average order value",
+    "description": null,
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "query",
+      "query": {
+        "source-table": 2,
+        "aggregation": [
+          [
+            "aggregation-options",
+            [
+              "/",
+              [
+                "sum",
+                [
+                  "field",
+                  13,
+                  null
+                ]
+              ],
+              [
+                "count"
+              ]
+            ],
+            {
+              "name": "aov",
+              "display-name": "Average order value"
+            }
+          ]
+        ]
+      }
+    },
+    "view_count": 95,
+    "result_metadata": [
+      {
+        "name": "aov",
+        "display_name": "aov",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Widget revenue",
+    "description": null,
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "query",
+      "query": {
+        "source-table": 2,
+        "aggregation": [
+          [
+            "sum",
+            [
+              "field",
+              13,
+              null
+            ]
+          ]
+        ],
+        "filter": [
+          "=",
+          [
+            "field",
+            29,
+            {
+              "source-field": 11
+            }
+          ],
+          "Widget"
+        ]
+      }
+    },
+    "view_count": 18,
+    "result_metadata": [
+      {
+        "name": "sum",
+        "display_name": "sum",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Repeat customer rate",
+    "description": "Share of customers with more than one order.",
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "native",
+      "native": {
+        "query": "SELECT CAST(COUNT(CASE WHEN n > 1 THEN 1 END) AS DOUBLE) / COUNT(*) AS \"rate\"\nFROM (SELECT \"USER_ID\", COUNT(*) AS n FROM \"PUBLIC\".\"ORDERS\" GROUP BY \"USER_ID\")",
+        "template-tags": {}
+      }
+    },
+    "view_count": 40,
+    "result_metadata": [
+      {
+        "name": "rate",
+        "display_name": "rate",
+        "base_type": "type/Float",
+        "semantic_type": "type/Percentage"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Customer lifetime value",
+    "description": "Total spend per customer.",
+    "type": "model",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "native",
+      "native": {
+        "query": "SELECT \"USER_ID\", SUM(\"TOTAL\") AS \"LIFETIME_VALUE\"\nFROM \"PUBLIC\".\"ORDERS\"\nGROUP BY \"USER_ID\"",
+        "template-tags": {}
+      }
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "USER_ID",
+        "display_name": "User ID",
+        "base_type": "type/Integer",
+        "semantic_type": "type/FK",
+        "fk_target_field_id": 40
+      },
+      {
+        "name": "LIFETIME_VALUE",
+        "display_name": "Lifetime value",
+        "description": "Sum of the customer's order totals.",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency"
+      }
+    ],
+    "collection": {
+      "authority_level": "official"
+    }
+  },
+  {
+    "id": 21,
+    "name": "Revenue by product category",
+    "description": null,
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "query",
+      "query": {
+        "source-table": 2,
+        "aggregation": [
+          [
+            "metric",
+            12
+          ]
+        ],
+        "breakout": [
+          [
+            "field",
+            29,
+            {
+              "source-field": 11
+            }
+          ]
+        ]
+      }
+    },
+    "view_count": 50,
+    "result_metadata": []
+  },
+  {
+    "id": 22,
+    "name": "Orders by customer source",
+    "description": null,
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "query",
+      "query": {
+        "source-table": 2,
+        "aggregation": [
+          [
+            "metric",
+            13
+          ]
+        ],
+        "breakout": [
+          [
+            "field",
+            44,
+            {
+              "source-field": 10
+            }
+          ]
+        ]
+      }
+    },
+    "view_count": 12,
+    "result_metadata": []
+  },
+  {
+    "id": 23,
+    "name": "Recent orders",
+    "description": null,
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "query",
+      "query": {
+        "source-table": 2,
+        "limit": 10
+      }
+    },
+    "view_count": 3,
+    "result_metadata": []
+  },
+  {
+    "id": 24,
+    "name": "Old revenue",
+    "description": null,
+    "type": "metric",
+    "archived": true,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "type": "query",
+      "query": {
+        "source-table": 2,
+        "aggregation": [
+          [
+            "sum",
+            [
+              "field",
+              12,
+              null
+            ]
+          ]
+        ]
+      }
+    },
+    "view_count": 0,
+    "result_metadata": []
+  }
+]

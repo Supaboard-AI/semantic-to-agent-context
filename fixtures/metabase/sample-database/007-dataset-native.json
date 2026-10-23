@@ -1,0 +1,3 @@
+{
+  "query": "SELECT SUM(\"PUBLIC\".\"ORDERS\".\"TOTAL\") / NULLIF(COUNT(*), 0) AS \"aov\"\nFROM \"PUBLIC\".\"ORDERS\""
+}

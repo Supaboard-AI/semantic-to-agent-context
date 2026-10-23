@@ -1,0 +1,13 @@
+{
+  "name": "@s2ac/exporter-supaboard",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Supaboard bundle, loader and dashboard prompt files",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@s2ac/core": "workspace:*"
+  }
+}

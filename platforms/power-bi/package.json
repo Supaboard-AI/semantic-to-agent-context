@@ -1,0 +1,14 @@
+{
+  "name": "@s2ac/power-bi",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Power BI driver, including the DAX parser",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@s2ac/core": "workspace:*",
+    "@s2ac/platforms-shared": "workspace:*"
+  }
+}

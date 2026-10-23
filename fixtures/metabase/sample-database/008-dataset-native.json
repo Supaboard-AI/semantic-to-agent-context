@@ -1,0 +1,3 @@
+{
+  "query": "SELECT SUM(\"PUBLIC\".\"ORDERS\".\"TOTAL\") AS \"sum\"\nFROM \"PUBLIC\".\"ORDERS\"\nLEFT JOIN \"PUBLIC\".\"PRODUCTS\" ON \"PUBLIC\".\"ORDERS\".\"PRODUCT_ID\" = \"PUBLIC\".\"PRODUCTS\".\"ID\"\nWHERE \"PUBLIC\".\"PRODUCTS\".\"CATEGORY\" = 'Widget'"
+}

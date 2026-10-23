@@ -1,0 +1,15 @@
+semantic-to-agent-context
+Copyright 2026 Supaboard
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+--------------------
+
+fixtures/power-bi/sales-pbip/model/
+  From https://github.com/microsoft/Analysis-Services
+  MIT License, Copyright (c) 2016 Microsoft (fixtures/power-bi/sales-pbip/LICENSE)
+
+fixtures/power-bi/bank-churn-directlake/model/
+  From https://github.com/microsoft/fabric-samples
+  MIT License, Copyright (c) Microsoft Corporation (fixtures/power-bi/bank-churn-directlake/LICENSE)

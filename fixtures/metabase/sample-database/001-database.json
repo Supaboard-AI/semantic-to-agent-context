@@ -1,0 +1,8 @@
+[
+  {
+    "id": 1,
+    "name": "Sample Database",
+    "engine": "h2",
+    "description": "Sample Company's orders, products, customers and reviews."
+  }
+]

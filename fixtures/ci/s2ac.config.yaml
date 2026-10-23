@@ -1,0 +1,7 @@
+# Build config for the CI determinism check (scripts/check-determinism.ts).
+# Add each sample model as a source once its driver lands, so every driver is covered.
+version: 1
+output:
+  dir: ../../context
+  profile: default
+sources: []

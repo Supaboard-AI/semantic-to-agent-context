@@ -1,0 +1,168 @@
+{
+  "coverage": [
+    {
+      "counts": {
+        "datasets": 5,
+        "fields": 28,
+        "metrics": 5,
+        "metrics_by_ir": {
+          "complete": 4,
+          "opaque": 1,
+          "partial": 0
+        },
+        "metrics_with_native_query": 5,
+        "relationships": 4,
+        "reports": 0,
+        "roles": 0,
+        "verified_queries": 2,
+        "visuals": 0
+      },
+      "entries": [],
+      "platform": "metabase",
+      "source": "sample"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 1412,
+      "est_tokens": 353,
+      "kind": "index",
+      "path": "INDEX.md",
+      "sha256": "877413ce4fcc030ab181f85a61c3cadb8ebf28a6586629795b3143fd84afeb1d"
+    },
+    {
+      "bytes": 2408,
+      "est_tokens": 602,
+      "id": "sample",
+      "kind": "domain",
+      "path": "domains/sample.md",
+      "sha256": "dcf107e3992b86771c530558ca92a38ffed7a37c02d0ad7420df040346c6da32"
+    },
+    {
+      "bytes": 707,
+      "est_tokens": 177,
+      "id": "sample/customer_lifetime_value",
+      "kind": "entity",
+      "path": "entities/sample/customer_lifetime_value.md",
+      "sha256": "2519a4cb654349f5866ffb02faf47a6aace119ae35c42e51d375c14dc2a9beae"
+    },
+    {
+      "bytes": 1028,
+      "est_tokens": 257,
+      "id": "sample/orders",
+      "kind": "entity",
+      "path": "entities/sample/orders.md",
+      "sha256": "9daab6709b04e2b24657063804d1ad61f5c3f9222428f6f7dff1bab241ae3785"
+    },
+    {
+      "bytes": 697,
+      "est_tokens": 175,
+      "id": "sample/people",
+      "kind": "entity",
+      "path": "entities/sample/people.md",
+      "sha256": "a6ed7737319426aa5bbffe2384fa9e38b7fb19343194b6b016732c5f284eb767"
+    },
+    {
+      "bytes": 689,
+      "est_tokens": 173,
+      "id": "sample/products",
+      "kind": "entity",
+      "path": "entities/sample/products.md",
+      "sha256": "6f66db851f593dbf4b5c6e480d9cc232a4d006b8ca7be8cd99ba6e2eaea56120"
+    },
+    {
+      "bytes": 510,
+      "est_tokens": 128,
+      "id": "sample/reviews",
+      "kind": "entity",
+      "path": "entities/sample/reviews.md",
+      "sha256": "ae1c02f1d67e6afeece78ddfa385da3f1a2bc3154bbc2df9f245d869c4df5e9f"
+    },
+    {
+      "bytes": 525,
+      "est_tokens": 132,
+      "id": "sample/orders_by_customer_source",
+      "kind": "example",
+      "path": "examples/sample/orders_by_customer_source.md",
+      "sha256": "4b0510ca8e4bb252c334b44fa847a5c45328f3f4e5017e84fdcadb78ecdd310a"
+    },
+    {
+      "bytes": 566,
+      "est_tokens": 142,
+      "id": "sample/revenue_by_product_category",
+      "kind": "example",
+      "path": "examples/sample/revenue_by_product_category.md",
+      "sha256": "79fbf0f4f1923ad9f7fbd734e6cb0f9091fdd9e959dd3af6cfcc2d7ac8c35461"
+    },
+    {
+      "bytes": 10005,
+      "est_tokens": 2502,
+      "kind": "ir_spec",
+      "path": "ir-spec.md",
+      "sha256": "94e3068bca805299d3ee7a11c4cfe8d1befb714471bc3abec4fcb42a0f710a50"
+    },
+    {
+      "bytes": 1122,
+      "est_tokens": 281,
+      "id": "sample/average_order_value",
+      "kind": "metric",
+      "path": "metrics/sample/average_order_value.md",
+      "sha256": "b5768df6d8e681bcb7877f546782a1bd8f4b004261951497cbeda338890bf5db"
+    },
+    {
+      "bytes": 694,
+      "est_tokens": 174,
+      "id": "sample/order_count",
+      "kind": "metric",
+      "path": "metrics/sample/order_count.md",
+      "sha256": "ac72cd7a8d33baa2c9fc2b901e21637eda8444c1e8cdeeedb81d6620217e3c68"
+    },
+    {
+      "bytes": 712,
+      "est_tokens": 178,
+      "id": "sample/repeat_customer_rate",
+      "kind": "metric",
+      "path": "metrics/sample/repeat_customer_rate.md",
+      "sha256": "ce7d16d467df6c5cdb50fb3efd878fdd469aeaa6ae214360ce372a14a72c72ab"
+    },
+    {
+      "bytes": 922,
+      "est_tokens": 231,
+      "id": "sample/revenue",
+      "kind": "metric",
+      "path": "metrics/sample/revenue.md",
+      "sha256": "ae6233f341512d368b0d148b6e579d459c682e67888c85075436c903bb2be9ae"
+    },
+    {
+      "bytes": 1355,
+      "est_tokens": 339,
+      "id": "sample/widget_revenue",
+      "kind": "metric",
+      "path": "metrics/sample/widget_revenue.md",
+      "sha256": "2906f11687c1a8eea8c70881b56c0664d6e822d89154c62616ae7722a63d3bd3"
+    }
+  ],
+  "ir_spec": {
+    "sections": [
+      "reading",
+      "fields",
+      "null-semantics",
+      "aggregate",
+      "field",
+      "literal",
+      "divide",
+      "comparisons",
+      "opaque"
+    ],
+    "version": "1.0"
+  },
+  "ir_version": 1,
+  "manifest_version": 1,
+  "profile": "supaboard",
+  "schema_version": 1,
+  "sources": [],
+  "tool": {
+    "name": "s2ac",
+    "version": "0.0.0-test"
+  }
+}

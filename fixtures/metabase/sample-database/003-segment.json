@@ -1,0 +1,21 @@
+[
+  {
+    "id": 1,
+    "name": "Large orders",
+    "description": "Orders over $100.",
+    "table_id": 2,
+    "definition": {
+      "source-table": 2,
+      "filter": [
+        ">",
+        [
+          "field",
+          13,
+          null
+        ],
+        100
+      ]
+    },
+    "archived": false
+  }
+]

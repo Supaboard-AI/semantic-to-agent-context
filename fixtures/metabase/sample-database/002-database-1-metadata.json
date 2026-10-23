@@ -1,0 +1,346 @@
+{
+  "id": 1,
+  "tables": [
+    {
+      "id": 2,
+      "name": "ORDERS",
+      "schema": "PUBLIC",
+      "display_name": "Orders",
+      "description": "One row per order.",
+      "entity_type": "entity/TransactionTable",
+      "visibility_type": null,
+      "fields": [
+        {
+          "id": 9,
+          "name": "ID",
+          "display_name": "ID",
+          "description": null,
+          "base_type": "type/BigInteger",
+          "semantic_type": "type/PK",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 0
+        },
+        {
+          "id": 10,
+          "name": "USER_ID",
+          "display_name": "User ID",
+          "description": null,
+          "base_type": "type/Integer",
+          "semantic_type": "type/FK",
+          "fk_target_field_id": 40,
+          "visibility_type": "normal",
+          "position": 1
+        },
+        {
+          "id": 11,
+          "name": "PRODUCT_ID",
+          "display_name": "Product ID",
+          "description": null,
+          "base_type": "type/Integer",
+          "semantic_type": "type/FK",
+          "fk_target_field_id": 25,
+          "visibility_type": "normal",
+          "position": 2
+        },
+        {
+          "id": 12,
+          "name": "SUBTOTAL",
+          "display_name": "Subtotal",
+          "description": "Price before tax and discounts.",
+          "base_type": "type/Float",
+          "semantic_type": "type/Currency",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 3
+        },
+        {
+          "id": 14,
+          "name": "TAX",
+          "display_name": "Tax",
+          "description": null,
+          "base_type": "type/Float",
+          "semantic_type": "type/Currency",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 4
+        },
+        {
+          "id": 13,
+          "name": "TOTAL",
+          "display_name": "Total",
+          "description": "Amount billed, including tax.",
+          "base_type": "type/Float",
+          "semantic_type": "type/Currency",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 5
+        },
+        {
+          "id": 15,
+          "name": "DISCOUNT",
+          "display_name": "Discount",
+          "description": null,
+          "base_type": "type/Float",
+          "semantic_type": "type/Discount",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 6
+        },
+        {
+          "id": 16,
+          "name": "CREATED_AT",
+          "display_name": "Created At",
+          "description": "When the order was placed.",
+          "base_type": "type/DateTime",
+          "semantic_type": "type/CreationTimestamp",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 7
+        },
+        {
+          "id": 17,
+          "name": "QUANTITY",
+          "display_name": "Quantity",
+          "description": null,
+          "base_type": "type/Integer",
+          "semantic_type": "type/Quantity",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 8
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "PEOPLE",
+      "schema": "PUBLIC",
+      "display_name": "People",
+      "description": "One row per customer account.",
+      "entity_type": "entity/UserTable",
+      "visibility_type": null,
+      "fields": [
+        {
+          "id": 40,
+          "name": "ID",
+          "display_name": "ID",
+          "description": null,
+          "base_type": "type/BigInteger",
+          "semantic_type": "type/PK",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 0
+        },
+        {
+          "id": 41,
+          "name": "NAME",
+          "display_name": "Name",
+          "description": null,
+          "base_type": "type/Text",
+          "semantic_type": "type/Name",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 1
+        },
+        {
+          "id": 46,
+          "name": "PASSWORD",
+          "display_name": "Password",
+          "description": null,
+          "base_type": "type/Text",
+          "semantic_type": null,
+          "fk_target_field_id": null,
+          "visibility_type": "sensitive",
+          "position": 2
+        },
+        {
+          "id": 42,
+          "name": "CITY",
+          "display_name": "City",
+          "description": null,
+          "base_type": "type/Text",
+          "semantic_type": "type/City",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 3
+        },
+        {
+          "id": 43,
+          "name": "STATE",
+          "display_name": "State",
+          "description": null,
+          "base_type": "type/Text",
+          "semantic_type": "type/State",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 4
+        },
+        {
+          "id": 44,
+          "name": "SOURCE",
+          "display_name": "Source",
+          "description": "The channel the customer signed up through.",
+          "base_type": "type/Text",
+          "semantic_type": "type/Source",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 5
+        },
+        {
+          "id": 45,
+          "name": "CREATED_AT",
+          "display_name": "Created At",
+          "description": null,
+          "base_type": "type/DateTime",
+          "semantic_type": "type/CreationTimestamp",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "PRODUCTS",
+      "schema": "PUBLIC",
+      "display_name": "Products",
+      "description": "One row per product in the catalog.",
+      "entity_type": "entity/ProductTable",
+      "visibility_type": null,
+      "fields": [
+        {
+          "id": 25,
+          "name": "ID",
+          "display_name": "ID",
+          "description": null,
+          "base_type": "type/BigInteger",
+          "semantic_type": "type/PK",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 0
+        },
+        {
+          "id": 26,
+          "name": "EAN",
+          "display_name": "Ean",
+          "description": null,
+          "base_type": "type/Text",
+          "semantic_type": null,
+          "fk_target_field_id": null,
+          "visibility_type": "details-only",
+          "position": 1
+        },
+        {
+          "id": 27,
+          "name": "TITLE",
+          "display_name": "Title",
+          "description": null,
+          "base_type": "type/Text",
+          "semantic_type": "type/Title",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 2
+        },
+        {
+          "id": 29,
+          "name": "CATEGORY",
+          "display_name": "Category",
+          "description": "One of Doohickey, Gadget, Gizmo or Widget.",
+          "base_type": "type/Text",
+          "semantic_type": "type/Category",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 3
+        },
+        {
+          "id": 28,
+          "name": "VENDOR",
+          "display_name": "Vendor",
+          "description": null,
+          "base_type": "type/Text",
+          "semantic_type": "type/Company",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 4
+        },
+        {
+          "id": 30,
+          "name": "PRICE",
+          "display_name": "Price",
+          "description": null,
+          "base_type": "type/Float",
+          "semantic_type": "type/Currency",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 5
+        },
+        {
+          "id": 31,
+          "name": "RATING",
+          "display_name": "Rating",
+          "description": null,
+          "base_type": "type/Float",
+          "semantic_type": "type/Score",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "REVIEWS",
+      "schema": "PUBLIC",
+      "display_name": "Reviews",
+      "description": "One row per product review.",
+      "entity_type": "entity/GenericTable",
+      "visibility_type": null,
+      "fields": [
+        {
+          "id": 50,
+          "name": "ID",
+          "display_name": "ID",
+          "description": null,
+          "base_type": "type/BigInteger",
+          "semantic_type": "type/PK",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 0
+        },
+        {
+          "id": 51,
+          "name": "PRODUCT_ID",
+          "display_name": "Product ID",
+          "description": null,
+          "base_type": "type/Integer",
+          "semantic_type": "type/FK",
+          "fk_target_field_id": 25,
+          "visibility_type": "normal",
+          "position": 1
+        },
+        {
+          "id": 52,
+          "name": "RATING",
+          "display_name": "Rating",
+          "description": null,
+          "base_type": "type/Integer",
+          "semantic_type": "type/Score",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 2
+        },
+        {
+          "id": 53,
+          "name": "CREATED_AT",
+          "display_name": "Created At",
+          "description": null,
+          "base_type": "type/DateTime",
+          "semantic_type": "type/CreationTimestamp",
+          "fk_target_field_id": null,
+          "visibility_type": "normal",
+          "position": 3
+        }
+      ]
+    }
+  ]
+}

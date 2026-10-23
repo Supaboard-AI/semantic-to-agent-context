@@ -1,0 +1,3 @@
+{
+  "query": "SELECT \"PUBLIC\".\"PEOPLE\".\"SOURCE\", COUNT(*) AS \"count\"\nFROM \"PUBLIC\".\"ORDERS\"\nLEFT JOIN \"PUBLIC\".\"PEOPLE\" ON \"PUBLIC\".\"ORDERS\".\"USER_ID\" = \"PUBLIC\".\"PEOPLE\".\"ID\"\nGROUP BY \"PUBLIC\".\"PEOPLE\".\"SOURCE\"\nORDER BY \"PUBLIC\".\"PEOPLE\".\"SOURCE\""
+}

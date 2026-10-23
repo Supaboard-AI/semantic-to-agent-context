@@ -1,0 +1,19 @@
+{
+  "name": "semantic-to-agent-context",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Turn BI semantic layers (Power BI, Metabase, Tableau, ...) into compact, deterministic context for AI agents",
+  "type": "module",
+  "bin": {
+    "s2ac": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/cli.ts"
+  },
+  "dependencies": {
+    "@s2ac/context-builder": "workspace:*",
+    "@s2ac/core": "workspace:*",
+    "@s2ac/metabase": "workspace:*",
+    "@s2ac/platforms-shared": "workspace:*"
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "coverage": [
+    {
+      "counts": {
+        "datasets": 6,
+        "fields": 20,
+        "metrics": 16,
+        "metrics_by_ir": {
+          "complete": 15,
+          "opaque": 1,
+          "partial": 0
+        },
+        "metrics_with_native_query": 0,
+        "relationships": 5,
+        "reports": 1,
+        "roles": 1,
+        "verified_queries": 1,
+        "visuals": 2
+      },
+      "entries": [
+        {
+          "code": "context.not_rendered",
+          "kind": "unsupported",
+          "level": "warning",
+          "message": "not rendered in the markdown context yet; agents won't see it",
+          "object": {
+            "id": "time_intelligence",
+            "name": "Time Intelligence",
+            "type": "calculation_group"
+          }
+        }
+      ],
+      "platform": "power-bi",
+      "source": "sales"
+    },
+    {
+      "counts": {
+        "datasets": 5,
+        "fields": 28,
+        "metrics": 5,
+        "metrics_by_ir": {
+          "complete": 4,
+          "opaque": 1,
+          "partial": 0
+        },
+        "metrics_with_native_query": 5,
+        "relationships": 4,
+        "reports": 0,
+        "roles": 0,
+        "verified_queries": 2,
+        "visuals": 0
+      },
+      "entries": [],
+      "platform": "metabase",
+      "source": "sample"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 3260,
+      "est_tokens": 815,
+      "kind": "index",
+      "path": "INDEX.md",
+      "sha256": "b9fcb449c62abe9b4b4995a3f069cb7ac7e1adef1b5be112f1520acbd4e4b6a2"
+    },
+    {
+      "bytes": 3313,
+      "est_tokens": 829,
+      "id": "sales",
+      "kind": "domain",
+      "path": "domains/sales.md",
+      "sha256": "37584d24fc90a396afcfc8024e3f01ba39e0c3fb8ba7cd8ecf4cbe0d0d1817f6"
+    },
+    {
+      "bytes": 2408,
+      "est_tokens": 602,
+      "id": "sample",
+      "kind": "domain",
+      "path": "domains/sample.md",
+      "sha256": "dcf107e3992b86771c530558ca92a38ffed7a37c02d0ad7420df040346c6da32"
+    },
+    {
+      "bytes": 570,
+      "est_tokens": 143,
+      "id": "sales/calendar",
+      "kind": "entity",
+      "path": "entities/sales/calendar.md",
+      "sha256": "9408cc5a00c246d1c1590ed7b125e85870471b36fb0924eb6d8f61d434bd51ef"
+    },
+    {
+      "bytes": 474,
+      "est_tokens": 119,
+      "id": "sales/customer",
+      "kind": "entity",
+      "path": "entities/sales/customer.md",
+      "sha256": "07ba6e254766e94bc27f665bd9ea3ad410f48b8fbfd2f8bcd071079d0f234d8b"
+    },
+    {
+      "bytes": 531,
+      "est_tokens": 133,
+      "id": "sales/product",
+      "kind": "entity",
+      "path": "entities/sales/product.md",
+      "sha256": "d4433c0ff1d84fc457d3f4123d5b847b5ce9a15ff01ce0c7885b31ba3efbb418"
+    },
+    {
+      "bytes": 1283,
+      "est_tokens": 321,
+      "id": "sales/sales",
+      "kind": "entity",
+      "path": "entities/sales/sales.md",
+      "sha256": "580fcc15f5f305b10f8966461c03a186cb15a4f252c03583b1c901d356e4eb5c"
+    },
+    {
+      "bytes": 446,
+      "est_tokens": 112,
+      "id": "sales/store",
+      "kind": "entity",
+      "path": "entities/sales/store.md",
+      "sha256": "dbe437d436a931002b70a6dc010ab6849a01c5eba11af195dc1adc5654601160"
+    },
+    {
+      "bytes": 317,
+      "est_tokens": 80,
+      "id": "sales/time_intelligence",
+      "kind": "entity",
+      "path": "entities/sales/time_intelligence.md",
+      "sha256": "51f1c8d4869803e1fc8668ba258ed588493487699821aa467098f438fc8f6cd0"
+    },
+    {
+      "bytes": 707,
+      "est_tokens": 177,
+      "id": "sample/customer_lifetime_value",
+      "kind": "entity",
+      "path": "entities/sample/customer_lifetime_value.md",
+      "sha256": "2519a4cb654349f5866ffb02faf47a6aace119ae35c42e51d375c14dc2a9beae"
+    },
+    {
+      "bytes": 1028,
+      "est_tokens": 257,
+      "id": "sample/orders",
+      "kind": "entity",
+      "path": "entities/sample/orders.md",
+      "sha256": "9daab6709b04e2b24657063804d1ad61f5c3f9222428f6f7dff1bab241ae3785"
+    },
+    {
+      "bytes": 697,
+      "est_tokens": 175,
+      "id": "sample/people",
+      "kind": "entity",
+      "path": "entities/sample/people.md",
+      "sha256": "a6ed7737319426aa5bbffe2384fa9e38b7fb19343194b6b016732c5f284eb767"
+    },
+    {
+      "bytes": 689,
+      "est_tokens": 173,
+      "id": "sample/products",
+      "kind": "entity",
+      "path": "entities/sample/products.md",
+      "sha256": "6f66db851f593dbf4b5c6e480d9cc232a4d006b8ca7be8cd99ba6e2eaea56120"
+    },
+    {
+      "bytes": 510,
+      "est_tokens": 128,
+      "id": "sample/reviews",
+      "kind": "entity",
+      "path": "entities/sample/reviews.md",
+      "sha256": "ae1c02f1d67e6afeece78ddfa385da3f1a2bc3154bbc2df9f245d869c4df5e9f"
+    },
+    {
+      "bytes": 179,
+      "est_tokens": 45,
+      "id": "sales/sales_last_year",
+      "kind": "example",
+      "path": "examples/sales/sales_last_year.md",
+      "sha256": "6718b5a3e1b5a640f089df515d3bbad812464d8b2cfc60ff709e36ecc89926e5"
+    },
+    {
+      "bytes": 525,
+      "est_tokens": 132,
+      "id": "sample/orders_by_customer_source",
+      "kind": "example",
+      "path": "examples/sample/orders_by_customer_source.md",
+      "sha256": "4b0510ca8e4bb252c334b44fa847a5c45328f3f4e5017e84fdcadb78ecdd310a"
+    },
+    {
+      "bytes": 566,
+      "est_tokens": 142,
+      "id": "sample/revenue_by_product_category",
+      "kind": "example",
+      "path": "examples/sample/revenue_by_product_category.md",
+      "sha256": "79fbf0f4f1923ad9f7fbd734e6cb0f9091fdd9e959dd3af6cfcc2d7ac8c35461"
+    },
+    {
+      "bytes": 110,
+      "est_tokens": 28,
+      "kind": "glossary",
+      "path": "glossary.md",
+      "sha256": "30447fe3a7e2725c9f2f24a0fa209aa142fea9d1dde5c4c952b263c6c716475c"
+    },
+    {
+      "bytes": 20757,
+      "est_tokens": 5190,
+      "kind": "ir_spec",
+      "path": "ir-spec.md",
+      "sha256": "b3a89d262916048ef3f1280da5795443bcf581bfc5f9bae5e89cd1d5944c4c9d"
+    },
+    {
+      "bytes": 440,
+      "est_tokens": 110,
+      "id": "sales/count_customers",
+      "kind": "metric",
+      "path": "metrics/sales/count_customers.md",
+      "sha256": "84344da4e21462871ebc48863097831b918a96708607f5763d521515c25cb1e2"
+    },
+    {
+      "bytes": 709,
+      "est_tokens": 178,
+      "id": "sales/count_customers_with_sales",
+      "kind": "metric",
+      "path": "metrics/sales/count_customers_with_sales.md",
+      "sha256": "d57b88126883d71aa4688679287e937ad4dab9b577dc33d705b72c6344ed8dae"
+    },
+    {
+      "bytes": 1001,
+      "est_tokens": 251,
+      "id": "sales/margin",
+      "kind": "metric",
+      "path": "metrics/sales/margin.md",
+      "sha256": "71092a0f06994cc33fb17587f45db9fc9d437d3cfe60e899b3f4d6aac14fe1fe"
+    },
+    {
+      "bytes": 679,
+      "est_tokens": 170,
+      "id": "sales/margin_pct",
+      "kind": "metric",
+      "path": "metrics/sales/margin_pct.md",
+      "sha256": "2b6bb7c86e7e2cdc4c78babfa6560cd7f02a9fce9cc2b4f5bcc181264e2edefd"
+    },
+    {
+      "bytes": 856,
+      "est_tokens": 214,
+      "id": "sales/margin_pct_overall",
+      "kind": "metric",
+      "path": "metrics/sales/margin_pct_overall.md",
+      "sha256": "2896c37a0831c323d6dfceb97398f889499f94aea6197094e1ca711fddd3b959"
+    },
+    {
+      "bytes": 1015,
+      "est_tokens": 254,
+      "id": "sales/red_sales",
+      "kind": "metric",
+      "path": "metrics/sales/red_sales.md",
+      "sha256": "ed1d0533892b8bd5dbed2e96c3b6e8e3c7e99d9f5d20c13b483d25c1c4129aae"
+    },
+    {
+      "bytes": 1093,
+      "est_tokens": 274,
+      "id": "sales/sales_amount",
+      "kind": "metric",
+      "path": "metrics/sales/sales_amount.md",
+      "sha256": "f9ee4446b03fdc93f77b5d2980c1c7cd613181bc213c3bed97042d3d88a8616d"
+    },
+    {
+      "bytes": 726,
+      "est_tokens": 182,
+      "id": "sales/sales_amount_12m_average",
+      "kind": "metric",
+      "path": "metrics/sales/sales_amount_12m_average.md",
+      "sha256": "51a3aa56ab0cef3a31f27be909bc7b54aaf5be83f25b478734e81c4b71cce886"
+    },
+    {
+      "bytes": 796,
+      "est_tokens": 199,
+      "id": "sales/sales_amount_avg_per_day",
+      "kind": "metric",
+      "path": "metrics/sales/sales_amount_avg_per_day.md",
+      "sha256": "4722060deedb343bead97d86bdcb6a1f8d154fe61b462f14d285bbca1b37aa4a"
+    },
+    {
+      "bytes": 740,
+      "est_tokens": 185,
+      "id": "sales/sales_amount_delta_ly",
+      "kind": "metric",
+      "path": "metrics/sales/sales_amount_delta_ly.md",
+      "sha256": "17a531562587b72c63c1069985c6bb5155bca2a589996b5b80125c3949f3de4f"
+    },
+    {
+      "bytes": 959,
+      "est_tokens": 240,
+      "id": "sales/sales_amount_ly",
+      "kind": "metric",
+      "path": "metrics/sales/sales_amount_ly.md",
+      "sha256": "9e75fc9c5cd078448046d862ea1edefd6731ec32a73734261ff4c0ddcc9c2172"
+    },
+    {
+      "bytes": 1047,
+      "est_tokens": 262,
+      "id": "sales/sales_amount_pct_delta_ly",
+      "kind": "metric",
+      "path": "metrics/sales/sales_amount_pct_delta_ly.md",
+      "sha256": "c6cb7f430d2392e0f9e042d575c996aad365f64cc4f0bb01e9959de9fd7fd88f"
+    },
+    {
+      "bytes": 855,
+      "est_tokens": 214,
+      "id": "sales/sales_amount_ytd",
+      "kind": "metric",
+      "path": "metrics/sales/sales_amount_ytd.md",
+      "sha256": "a574a81dfac769e76b4261dc0e64219794fae2ebf24d61dd4e5f44c7c2aa3511"
+    },
+    {
+      "bytes": 946,
+      "est_tokens": 237,
+      "id": "sales/sales_amount_ytd_ly",
+      "kind": "metric",
+      "path": "metrics/sales/sales_amount_ytd_ly.md",
+      "sha256": "0c62200c56bedf96e2e469cea13e2001440a0f728ad88308e8c673e96574a763"
+    },
+    {
+      "bytes": 592,
+      "est_tokens": 148,
+      "id": "sales/sales_qty",
+      "kind": "metric",
+      "path": "metrics/sales/sales_qty.md",
+      "sha256": "547deaf42e52c5f3085b3f595e3d0fa2a697ba7ce9fee6f445ea5866e4e22851"
+    },
+    {
+      "bytes": 1038,
+      "est_tokens": 260,
+      "id": "sales/sales_qty_by_delivery_date",
+      "kind": "metric",
+      "path": "metrics/sales/sales_qty_by_delivery_date.md",
+      "sha256": "eb5d2319880666053cad0a020ed05f0903d9acb64ce8f8bf840600bda4f59d2b"
+    },
+    {
+      "bytes": 1122,
+      "est_tokens": 281,
+      "id": "sample/average_order_value",
+      "kind": "metric",
+      "path": "metrics/sample/average_order_value.md",
+      "sha256": "b5768df6d8e681bcb7877f546782a1bd8f4b004261951497cbeda338890bf5db"
+    },
+    {
+      "bytes": 694,
+      "est_tokens": 174,
+      "id": "sample/order_count",
+      "kind": "metric",
+      "path": "metrics/sample/order_count.md",
+      "sha256": "ac72cd7a8d33baa2c9fc2b901e21637eda8444c1e8cdeeedb81d6620217e3c68"
+    },
+    {
+      "bytes": 712,
+      "est_tokens": 178,
+      "id": "sample/repeat_customer_rate",
+      "kind": "metric",
+      "path": "metrics/sample/repeat_customer_rate.md",
+      "sha256": "ce7d16d467df6c5cdb50fb3efd878fdd469aeaa6ae214360ce372a14a72c72ab"
+    },
+    {
+      "bytes": 922,
+      "est_tokens": 231,
+      "id": "sample/revenue",
+      "kind": "metric",
+      "path": "metrics/sample/revenue.md",
+      "sha256": "ae6233f341512d368b0d148b6e579d459c682e67888c85075436c903bb2be9ae"
+    },
+    {
+      "bytes": 1355,
+      "est_tokens": 339,
+      "id": "sample/widget_revenue",
+      "kind": "metric",
+      "path": "metrics/sample/widget_revenue.md",
+      "sha256": "2906f11687c1a8eea8c70881b56c0664d6e822d89154c62616ae7722a63d3bd3"
+    }
+  ],
+  "ir_spec": {
+    "sections": [
+      "reading",
+      "fields",
+      "null-semantics",
+      "aggregate",
+      "field",
+      "literal",
+      "arithmetic",
+      "divide",
+      "function",
+      "metric",
+      "selected-metric",
+      "in-context",
+      "remove-filters",
+      "set-filter",
+      "use-relationship",
+      "time",
+      "time-to-date",
+      "time-shift",
+      "iterate",
+      "comparisons",
+      "opaque"
+    ],
+    "version": "1.0"
+  },
+  "ir_version": 1,
+  "manifest_version": 1,
+  "profile": "default",
+  "schema_version": 1,
+  "sources": [],
+  "tool": {
+    "name": "s2ac",
+    "version": "0.0.0-test"
+  }
+}

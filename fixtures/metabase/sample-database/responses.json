@@ -1,0 +1,12 @@
+{
+  "GET https://metabase.test/api/database": "001-database.json",
+  "GET https://metabase.test/api/database/1/metadata": "002-database-1-metadata.json",
+  "GET https://metabase.test/api/segment": "003-segment.json",
+  "GET https://metabase.test/api/card?f=all": "004-card.json",
+  "POST https://metabase.test/api/dataset/native body:e23f2d3d58047af8": "005-dataset-native.json",
+  "POST https://metabase.test/api/dataset/native body:80bd9377e1d39ad5": "006-dataset-native.json",
+  "POST https://metabase.test/api/dataset/native body:832d7381d915eb3d": "007-dataset-native.json",
+  "POST https://metabase.test/api/dataset/native body:b58abca28d57477d": "008-dataset-native.json",
+  "POST https://metabase.test/api/dataset/native body:58904337c7e30ddb": "009-dataset-native.json",
+  "POST https://metabase.test/api/dataset/native body:9546c9a517172879": "010-dataset-native.json"
+}
