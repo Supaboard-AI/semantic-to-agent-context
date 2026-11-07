@@ -9,7 +9,7 @@ const base: Manifest = {
   profile: "default",
   schema_version: SCHEMA_VERSION,
   ir_version: IR_VERSION,
-  ir_spec: { version: "1.0", sections: ["reading", "fields"] },
+  ir_spec: { version: "2.0", sections: ["reading", "fields"] },
   sources: [
     { id: "zeta", platform: "metabase", input: { kind: "api", origin: "https://mb.example.com" } },
     { id: "alpha", platform: "power-bi", input: { kind: "files", path: "models/sales" } },

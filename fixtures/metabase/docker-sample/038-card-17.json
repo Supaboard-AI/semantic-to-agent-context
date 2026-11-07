@@ -1,0 +1,42 @@
+{
+  "id": 17,
+  "name": "Revenue goal for this quarter",
+  "description": "Compares total revenue this quarter to our goal",
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "metric",
+          9
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "time-interval",
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime"
+          }
+        ],
+        "current",
+        "quarter"
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "sum",
+      "display_name": "Sum of Total",
+      "base_type": "type/Float",
+      "semantic_type": null
+    }
+  ]
+}

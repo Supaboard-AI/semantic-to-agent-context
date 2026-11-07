@@ -63,7 +63,7 @@ bun run ci                 # typecheck, lint, tests and the determinism check, a
 | `platforms/power-bi/` | `@s2ac/power-bi` | Power BI driver and DAX parser |
 | `platforms/metabase/` | `@s2ac/metabase` | Metabase driver |
 | `context-builder/` | `@s2ac/context-builder` | Markdown context, token budgets, `ir-spec.md`, `manifest.json` |
-| `exporters/supaboard/` | `@s2ac/exporter-supaboard` | Supaboard bundle, loader and dashboard prompts |
+| `exporters/supaboard/` | `@s2ac/exporter-supaboard` | Supaboard hand-off (`supaboard-context.md`) and dashboard prompts |
 | `cli/` | `semantic-to-agent-context` | The `s2ac` command: config loading and the build pipeline |
 | `fixtures/` | | Saved sample inputs for offline tests (see [fixtures/README.md](./fixtures/README.md)) |
 | `docs/` | | Research, architecture decisions and plans (start with [docs/README.md](./docs/README.md)) |

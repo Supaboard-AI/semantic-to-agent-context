@@ -1,0 +1,29 @@
+{
+  "id": 41,
+  "name": "Order count",
+  "description": null,
+  "type": "metric",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "source-table": 2,
+      "aggregation": [
+        [
+          "count"
+        ]
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "count",
+      "display_name": "Count",
+      "base_type": "type/Integer",
+      "semantic_type": "type/Quantity"
+    }
+  ]
+}

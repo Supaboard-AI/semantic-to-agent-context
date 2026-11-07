@@ -111,7 +111,7 @@
       "est_tokens": 5190,
       "kind": "ir_spec",
       "path": "ir-spec.md",
-      "sha256": "b3a89d262916048ef3f1280da5795443bcf581bfc5f9bae5e89cd1d5944c4c9d"
+      "sha256": "b3bce470f0147975a5f2154d489f90643bb4e0b6c392464b43bc55dbbdef9e95"
     },
     {
       "bytes": 440,
@@ -266,9 +266,9 @@
       "comparisons",
       "opaque"
     ],
-    "version": "1.0"
+    "version": "2.0"
   },
-  "ir_version": 1,
+  "ir_version": 2,
   "manifest_version": 1,
   "profile": "default",
   "schema_version": 1,

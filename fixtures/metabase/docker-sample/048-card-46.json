@@ -1,0 +1,46 @@
+{
+  "id": 46,
+  "name": "Revenue by product category",
+  "description": null,
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "metric",
+          40
+        ]
+      ],
+      "source-table": 2,
+      "breakout": [
+        [
+          "field",
+          18,
+          {
+            "base-type": "type/Text",
+            "source-field": 14
+          }
+        ]
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "CATEGORY",
+      "display_name": "Product → Category",
+      "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+      "base_type": "type/Text",
+      "semantic_type": "type/Category"
+    },
+    {
+      "name": "sum",
+      "display_name": "Revenue",
+      "base_type": "type/Float"
+    }
+  ]
+}

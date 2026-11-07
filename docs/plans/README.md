@@ -7,7 +7,7 @@ Plans for each package go here. Written so far: [core.md](./core.md), [ir-spec.m
 - [`ir-spec.md`](./ir-spec.md): the IR specification shipped to agents: construct semantics, SQL and MongoDB translation patterns, versioning, and generation from the `core` types
 - [`context-builder.md`](./context-builder.md): output layout, file templates, worked examples, byte budgets, manifest, profiles; shaped and tested Metabase-first
 - `exporters.md`: Ossie YAML and ktx outputs
-- `supaboard.md`: `supaboard-bundle.json` schema, the `supaboard-load` command, bindings (`bindings.yaml`), the security report, and the `supaboard` output profile (ADR-9, 10, 13, 14)
+- `supaboard.md`: the one-file hand-off (`supaboard-context.md`), the security report, and the `supaboard` output profile (ADR-9, 13, 14)
 - `dashboard-prompt-spec.md`: the visual spec, the dashboard prompt template and its sections, versioning, and the post-build verification check (ADR-11)
 - `benchmark.md`: the evaluation harness. It shows the output helps, and measures IR → agent query → result accuracy on sample data (SQL and MongoDB)
 

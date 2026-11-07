@@ -1,0 +1,69 @@
+{
+  "id": 9,
+  "name": "Revenue",
+  "description": "Canonical metric for revenue across all product lines",
+  "type": "metric",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "sum",
+          [
+            "field",
+            5,
+            {
+              "base-type": "type/Float"
+            }
+          ]
+        ]
+      ],
+      "breakout": [
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime",
+            "temporal-unit": "quarter"
+          }
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "time-interval",
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime"
+          }
+        ],
+        -12,
+        "quarter",
+        {
+          "include-current": true
+        }
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "CREATED_AT",
+      "display_name": "Created At: Quarter",
+      "description": "The date and time an order was submitted.",
+      "base_type": "type/DateTime",
+      "semantic_type": "type/CreationTimestamp",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "sum",
+      "display_name": "Sum of Total",
+      "base_type": "type/Float",
+      "semantic_type": "type/Currency"
+    }
+  ]
+}

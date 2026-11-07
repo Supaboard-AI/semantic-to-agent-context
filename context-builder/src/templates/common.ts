@@ -12,12 +12,31 @@ import {
   parseFieldRef,
   type Relationship,
   type SemanticModel,
+  SlugAllocator,
   sortBy,
   type VerifiedQuery,
 } from "@s2ac/core";
 import { pickExamples } from "../examples.ts";
 import { domainPath, entityPath, examplePath, link, metricPath } from "../layout.ts";
 import { CARDINALITY_TEXT, FENCE_LANG, fence, PLATFORM_NAMES } from "../md.ts";
+
+/**
+ * One domain file's content (docs/plans/context-builder.md §4). A model is one domain unless the
+ * driver set `domain` on its datasets or metrics; then there is one per domain name.
+ */
+export interface DomainView {
+  /** `<model>` for a whole model, `<model>/<slug>` for a split one (manifest ID). */
+  id: string;
+  name: string;
+  path: string;
+  /** Anchor at the top of the domain file. */
+  anchor: string;
+  datasets: Dataset[];
+  metrics: Metric[];
+  examples: VerifiedQuery[];
+  /** True when the model is split, so the file covers only part of it. */
+  partial: boolean;
+}
 
 /** One model with indexes, plus what the outputs render from it. */
 export class ModelView {
@@ -26,6 +45,9 @@ export class ModelView {
   readonly metrics: Metric[];
   /** Verified queries rendered as worked examples (`examples/<model>/<id>.md`). */
   readonly examples: VerifiedQuery[];
+  /** Sorted by name; one entry when the model isn't split. */
+  readonly domains: DomainView[];
+  readonly #domainByName = new Map<string, DomainView>();
   readonly #datasets: Map<string, Dataset>;
   readonly #metrics: Map<string, Metric>;
   readonly #datasources: Map<string, DataSource>;
@@ -37,12 +59,75 @@ export class ModelView {
     this.#datasources = new Map(model.datasources.map((d) => [d.id, d]));
     this.#referenced = referenced(model);
     this.metrics = sortBy(model.metrics, (m) => m.id);
-    this.examples = pickExamples(model);
     // Hidden objects stay out unless something the agent reads points at them.
     this.datasets = sortBy(
       model.datasets.filter((d) => !d.hidden || this.#referenced.datasets.has(d.id)),
       (d) => d.id,
     );
+    const split =
+      model.datasets.some((d) => d.domain !== undefined) ||
+      model.metrics.some((m) => m.domain !== undefined);
+    if (!split) {
+      const examples = pickExamples(model);
+      this.examples = examples;
+      this.domains = [
+        {
+          id: model.id,
+          name: model.name,
+          path: domainPath(model.id),
+          anchor: model.id,
+          datasets: this.datasets,
+          metrics: this.metrics,
+          examples,
+          partial: false,
+        },
+      ];
+      for (const d of this.domains) this.#domainByName.set(d.name, d);
+      return;
+    }
+    const names = new Set<string>();
+    for (const d of this.datasets) names.add(this.#domainName(d));
+    for (const m of this.metrics) names.add(this.#domainName(m));
+    const slugs = new SlugAllocator();
+    this.domains = [...names].sort().map((name) => {
+      const slug = slugs.allocate(name);
+      const datasets = this.datasets.filter((d) => this.#domainName(d) === name);
+      const metrics = this.metrics.filter((m) => this.#domainName(m) === name);
+      const queries = model.verified_queries.filter((q) => this.#domainName(q) === name);
+      return {
+        id: `${model.id}/${slug}`,
+        name,
+        path: domainPath(model.id, slug),
+        anchor: slug,
+        datasets,
+        metrics,
+        examples: pickExamples({ ...model, verified_queries: queries }),
+        partial: true,
+      };
+    });
+    for (const d of this.domains) this.#domainByName.set(d.name, d);
+    this.examples = sortBy(
+      this.domains.flatMap((d) => d.examples),
+      (q) => q.id,
+    );
+  }
+
+  /** A dataset's domain; a metric's own, else its dataset's; a query's first metric's. */
+  #domainName(object: Dataset | Metric | VerifiedQuery): string {
+    if ("question" in object) {
+      const first = object.metrics[0];
+      const metric = first === undefined ? undefined : this.#metrics.get(first);
+      return metric === undefined ? this.model.name : this.#domainName(metric);
+    }
+    if (object.domain !== undefined) return object.domain;
+    if ("primary_key" in object) return this.model.name;
+    const home = object.dataset === undefined ? undefined : this.#datasets.get(object.dataset);
+    return home?.domain ?? this.model.name;
+  }
+
+  /** The domain an object is listed in. */
+  domainOf(object: Dataset | Metric | VerifiedQuery): DomainView {
+    return (this.#domainByName.get(this.#domainName(object)) ?? this.domains[0]) as DomainView;
   }
 
   get platform(): string {
@@ -109,8 +194,9 @@ export class ModelView {
     return this.bindingText(field.binding, dataset.native_query !== undefined);
   }
 
-  domainLink(from: string): string {
-    return link(this.model.name, from, domainPath(this.model.id));
+  domainLink(from: string, object: Dataset | Metric | VerifiedQuery): string {
+    const domain = this.domainOf(object);
+    return link(domain.name, from, domain.path);
   }
 
   entityLink(from: string, dataset: Dataset, text = dataset.name): string {

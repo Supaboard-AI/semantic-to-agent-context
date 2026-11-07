@@ -13,5 +13,5 @@ One row per product review.
 | --- | --- | --- | --- |
 | `id` | integer |  | primary key |
 | `product_id` | integer |  | → products.id |
-| `rating` | integer |  | score |
+| `rating` | integer |  | score; values: 1, 2, 3, 4, 5 |
 | `created_at` | datetime |  | creation timestamp |

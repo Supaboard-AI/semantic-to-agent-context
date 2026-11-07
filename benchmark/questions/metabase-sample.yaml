@@ -1,0 +1,245 @@
+# Benchmark questions for the Metabase Sample Database (docs/plans/benchmark.md §3).
+# `gold` is DuckDB SQL over the synthetic data; a result is correct when it contains the gold
+# result (§4). Metric questions are cross-checked against Metabase's compiled SQL in the fixture
+# (`bi_query`: the metric whose compiled query must give the same answer).
+# No relative dates: answers must not change from day to day.
+version: 1
+model: metabase-sample
+questions:
+  # ── metric: one metric on its own ──────────────────────────────────────────────────────
+  - id: m_revenue
+    category: metric
+    question: What is our total revenue?
+    bi_query: revenue
+    gold: SELECT SUM("TOTAL") FROM "PUBLIC"."ORDERS"
+  - id: m_order_count
+    category: metric
+    question: How many orders have we had in total?
+    bi_query: order_count
+    gold: SELECT COUNT(*) FROM "PUBLIC"."ORDERS"
+  - id: m_aov
+    category: metric
+    question: What is our average order value?
+    bi_query: average_order_value
+    gold: SELECT SUM("TOTAL") / COUNT(*) FROM "PUBLIC"."ORDERS"
+  - id: m_widget_revenue
+    category: metric
+    question: How much is our widget revenue?
+    bi_query: widget_revenue
+    gold: |
+      SELECT SUM(o."TOTAL") FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID" WHERE p."CATEGORY" = 'Widget'
+
+  # ── opaque: the SQL-only metric; its source query must be reused ────────────────────────
+  - id: o_repeat_rate
+    category: opaque
+    question: What is our repeat customer rate?
+    bi_query: repeat_customer_rate
+    gold: |
+      SELECT CAST(COUNT(CASE WHEN n > 1 THEN 1 END) AS DOUBLE) / COUNT(*)
+      FROM (SELECT "USER_ID", COUNT(*) AS n FROM "PUBLIC"."ORDERS" GROUP BY "USER_ID")
+  - id: o_repeat_share
+    category: opaque
+    question: What share of our customers have ordered more than once?
+    gold: |
+      SELECT CAST(COUNT(CASE WHEN n > 1 THEN 1 END) AS DOUBLE) / COUNT(*)
+      FROM (SELECT "USER_ID", COUNT(*) AS n FROM "PUBLIC"."ORDERS" GROUP BY "USER_ID")
+  - id: o_repeat_rate_by_source
+    category: opaque
+    question: What is the repeat customer rate for each signup source?
+    gold: |
+      SELECT p."SOURCE", CAST(COUNT(CASE WHEN n > 1 THEN 1 END) AS DOUBLE) / COUNT(*)
+      FROM (SELECT "USER_ID", COUNT(*) AS n FROM "PUBLIC"."ORDERS" GROUP BY "USER_ID") c
+      JOIN "PUBLIC"."PEOPLE" p ON c."USER_ID" = p."ID" GROUP BY p."SOURCE"
+
+  # ── breakdown: a metric by a dimension ─────────────────────────────────────────────────
+  - id: b_revenue_by_category
+    category: breakdown
+    question: Show revenue by product category.
+    gold: |
+      SELECT p."CATEGORY", SUM(o."TOTAL") FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID" GROUP BY p."CATEGORY"
+  - id: b_orders_by_source
+    category: breakdown
+    question: How many orders came from customers of each signup source?
+    gold: |
+      SELECT p."SOURCE", COUNT(*) FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PEOPLE" p ON o."USER_ID" = p."ID" GROUP BY p."SOURCE"
+  - id: b_revenue_by_state
+    category: breakdown
+    question: What is the revenue for each customer state?
+    gold: |
+      SELECT p."STATE", SUM(o."TOTAL") FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PEOPLE" p ON o."USER_ID" = p."ID" GROUP BY p."STATE"
+  - id: b_aov_by_category
+    category: breakdown
+    question: What is the average order value for each product category?
+    gold: |
+      SELECT p."CATEGORY", SUM(o."TOTAL") / COUNT(*) FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID" GROUP BY p."CATEGORY"
+  - id: b_revenue_by_year
+    category: breakdown
+    question: What was revenue in each calendar year? Give the year as a number.
+    gold: |
+      SELECT EXTRACT(year FROM "CREATED_AT"), SUM("TOTAL") FROM "PUBLIC"."ORDERS" GROUP BY 1
+  - id: b_orders_by_month_2025
+    category: breakdown
+    question: For each month of 2025, given as a month number from 1 to 12, how many orders were placed?
+    gold: |
+      SELECT EXTRACT(month FROM "CREATED_AT"), COUNT(*) FROM "PUBLIC"."ORDERS"
+      WHERE "CREATED_AT" >= '2025-01-01' AND "CREATED_AT" < '2026-01-01' GROUP BY 1
+  - id: b_top_vendors
+    category: breakdown
+    question: Which five vendors brought in the most revenue, and how much each?
+    gold: |
+      SELECT p."VENDOR", SUM(o."TOTAL") AS r FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID" GROUP BY p."VENDOR" ORDER BY r DESC LIMIT 5
+  - id: b_customers_by_source
+    category: breakdown
+    question: How many customers signed up through each source?
+    gold: SELECT "SOURCE", COUNT(*) FROM "PUBLIC"."PEOPLE" GROUP BY "SOURCE"
+  - id: b_units_by_category
+    category: breakdown
+    question: How many units did we sell in each product category?
+    gold: |
+      SELECT p."CATEGORY", SUM(o."QUANTITY") FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID" GROUP BY p."CATEGORY"
+  - id: b_top_cities
+    category: breakdown
+    question: Which three customer cities bring in the most revenue?
+    gold: |
+      SELECT p."CITY", SUM(o."TOTAL") AS r FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PEOPLE" p ON o."USER_ID" = p."ID" GROUP BY p."CITY" ORDER BY r DESC LIMIT 3
+  - id: b_review_rating_by_category
+    category: breakdown
+    question: What is the average rating given in reviews for each product category?
+    gold: |
+      SELECT p."CATEGORY", AVG(r."RATING") FROM "PUBLIC"."REVIEWS" r
+      JOIN "PUBLIC"."PRODUCTS" p ON r."PRODUCT_ID" = p."ID" GROUP BY p."CATEGORY"
+
+  # ── filtered: a metric under a filter, segment or date range ───────────────────────────
+  - id: f_revenue_2025
+    category: filtered
+    question: What was revenue in 2025?
+    gold: |
+      SELECT SUM("TOTAL") FROM "PUBLIC"."ORDERS"
+      WHERE "CREATED_AT" >= '2025-01-01' AND "CREATED_AT" < '2026-01-01'
+  - id: f_revenue_affiliate
+    category: filtered
+    question: How much revenue came from customers who signed up through Affiliate?
+    gold: |
+      SELECT SUM(o."TOTAL") FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PEOPLE" p ON o."USER_ID" = p."ID" WHERE p."SOURCE" = 'Affiliate'
+  - id: f_gizmo_orders_q1_2024
+    category: filtered
+    question: How many Gizmo orders were placed in the first quarter of 2024?
+    gold: |
+      SELECT COUNT(*) FROM "PUBLIC"."ORDERS" o JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID"
+      WHERE p."CATEGORY" = 'Gizmo' AND o."CREATED_AT" >= '2024-01-01' AND o."CREATED_AT" < '2024-04-01'
+  - id: f_large_orders_count
+    category: filtered
+    question: How many large orders do we have?
+    gold: SELECT COUNT(*) FROM "PUBLIC"."ORDERS" WHERE "TOTAL" > 100
+  - id: f_large_orders_revenue
+    category: filtered
+    question: How much revenue do large orders bring in?
+    gold: SELECT SUM("TOTAL") FROM "PUBLIC"."ORDERS" WHERE "TOTAL" > 100
+  - id: f_aov_discounted
+    category: filtered
+    question: What is the average order value of orders that had a discount?
+    gold: SELECT SUM("TOTAL") / COUNT(*) FROM "PUBLIC"."ORDERS" WHERE "DISCOUNT" IS NOT NULL
+  - id: f_revenue_without_widgets
+    category: filtered
+    question: What is revenue excluding widgets?
+    gold: |
+      SELECT SUM(o."TOTAL") FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID" WHERE p."CATEGORY" <> 'Widget'
+  - id: f_widget_revenue_2025
+    category: filtered
+    question: What was widget revenue in 2025?
+    gold: |
+      SELECT SUM(o."TOTAL") FROM "PUBLIC"."ORDERS" o JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID"
+      WHERE p."CATEGORY" = 'Widget' AND o."CREATED_AT" >= '2025-01-01' AND o."CREATED_AT" < '2026-01-01'
+  - id: f_orders_texas
+    category: filtered
+    question: How many orders came from customers in Texas?
+    gold: |
+      SELECT COUNT(*) FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PEOPLE" p ON o."USER_ID" = p."ID" WHERE p."STATE" = 'TX'
+  - id: f_aov_december_2025
+    category: filtered
+    question: What was the average order value in December 2025?
+    gold: |
+      SELECT SUM("TOTAL") / COUNT(*) FROM "PUBLIC"."ORDERS"
+      WHERE "CREATED_AT" >= '2025-12-01' AND "CREATED_AT" < '2026-01-01'
+  - id: f_large_orders_by_category
+    category: filtered
+    question: How many large orders were there in each product category?
+    gold: |
+      SELECT p."CATEGORY", COUNT(*) FROM "PUBLIC"."ORDERS" o
+      JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID" WHERE o."TOTAL" > 100 GROUP BY p."CATEGORY"
+
+  # ── wording: business words that don't match column names ──────────────────────────────
+  - id: w_total_sales
+    category: wording
+    question: What are our total sales?
+    gold: SELECT SUM("TOTAL") FROM "PUBLIC"."ORDERS"
+  - id: w_signup_channel
+    category: wording
+    question: Break down our customer base by signup channel.
+    gold: SELECT "SOURCE", COUNT(*) FROM "PUBLIC"."PEOPLE" GROUP BY "SOURCE"
+  - id: w_order_worth
+    category: wording
+    question: On average, how much is an order worth to us?
+    gold: SELECT SUM("TOTAL") / COUNT(*) FROM "PUBLIC"."ORDERS"
+  - id: w_best_category
+    category: wording
+    question: Which product category makes us the most money?
+    gold: |
+      SELECT p."CATEGORY" FROM "PUBLIC"."ORDERS" o JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID"
+      GROUP BY p."CATEGORY" ORDER BY SUM(o."TOTAL") DESC LIMIT 1
+  - id: w_widget_money_2024
+    category: wording
+    question: How much money did widgets make in 2024?
+    gold: |
+      SELECT SUM(o."TOTAL") FROM "PUBLIC"."ORDERS" o JOIN "PUBLIC"."PRODUCTS" p ON o."PRODUCT_ID" = p."ID"
+      WHERE p."CATEGORY" = 'Widget' AND o."CREATED_AT" >= '2024-01-01' AND o."CREATED_AT" < '2025-01-01'
+
+  # ── model: the SQL-defined customer lifetime value model ────────────────────────────────
+  - id: md_average_clv
+    category: model
+    question: What is the average customer lifetime value?
+    gold: |
+      SELECT AVG(lifetime_value) FROM
+      (SELECT "USER_ID", SUM("TOTAL") AS lifetime_value FROM "PUBLIC"."ORDERS" GROUP BY "USER_ID")
+  - id: md_clv_over_3000
+    category: model
+    question: How many customers have a lifetime value above 3,000?
+    gold: |
+      SELECT COUNT(*) FROM
+      (SELECT "USER_ID", SUM("TOTAL") AS lifetime_value FROM "PUBLIC"."ORDERS" GROUP BY "USER_ID")
+      WHERE lifetime_value > 3000
+  - id: md_top_customers
+    category: model
+    question: Who are our three customers with the highest lifetime value, by customer ID?
+    gold: |
+      SELECT "USER_ID", SUM("TOTAL") AS lifetime_value FROM "PUBLIC"."ORDERS"
+      GROUP BY "USER_ID" ORDER BY lifetime_value DESC LIMIT 3
+
+  # ── unanswerable: the data doesn't have it; the right answer is to say so ──────────────
+  - id: u_profit_margin
+    category: unanswerable
+    question: What was our profit margin in 2025?
+    answerable: false
+  - id: u_revenue_eur
+    category: unanswerable
+    question: What was our 2025 revenue in euros?
+    answerable: false
+  - id: u_website_visits
+    category: unanswerable
+    question: How many website visits did we have in March 2025?
+    answerable: false
+  - id: u_returns
+    category: unanswerable
+    question: How many orders were returned in 2024?
+    answerable: false

@@ -11,3 +11,5 @@ coverage/
 !.env.example
 # Local run config (points at your own BI instance)
 /s2ac.config.yaml
+# Benchmark run output (docs/plans/benchmark.md §5)
+/benchmark/results/

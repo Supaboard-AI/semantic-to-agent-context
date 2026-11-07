@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "name": "Large orders",
+    "description": "Orders over 100.",
+    "table_id": 2,
+    "definition": {
+      "lib/type": "mbql/query",
+      "database": 1,
+      "stages": [
+        {
+          "source-table": 2,
+          "lib/type": "mbql.stage/mbql",
+          "filters": [
+            [
+              ">",
+              {
+                "lib/uuid": "998c78d4-0ce6-4896-906c-7f41e46e9c29"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "08c655eb-ab72-4170-8654-cd49842efa04",
+                  "lib/transformation-added-base-type": true,
+                  "effective-type": "type/Float"
+                },
+                5
+              ],
+              100
+            ]
+          ]
+        }
+      ],
+      "lib/metadata": null
+    },
+    "archived": false
+  }
+]

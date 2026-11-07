@@ -6,7 +6,13 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!fixtures", "!docs", "!context-builder/test/golden"]
+    "includes": [
+      "**",
+      "!fixtures",
+      "!docs",
+      "!context-builder/test/golden",
+      "!exporters/supaboard/test"
+    ]
   },
   "formatter": {
     "enabled": true,

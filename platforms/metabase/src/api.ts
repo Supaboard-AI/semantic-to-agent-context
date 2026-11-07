@@ -24,6 +24,19 @@ export interface MbField {
   fk_target_field_id?: number | null;
   visibility_type?: string | null;
   position?: number;
+  /** `list` when Metabase keeps the field's distinct values (`GET /api/field/:id/values`). */
+  has_field_values?: string | null;
+}
+
+/** At most this many values are kept per field. */
+export const MAX_FIELD_VALUES = 20;
+
+/** `GET /api/field/:id/values`, trimmed to text, at most `MAX_FIELD_VALUES`. */
+export interface MbFieldValues {
+  field_id: number;
+  values: string[];
+  /** Metabase has more values than were kept. */
+  more?: boolean;
 }
 
 export interface MbTable {
@@ -84,11 +97,33 @@ export interface MbCompiled {
   collection?: string;
 }
 
+/** A Data Studio measure (0.59+): a saved aggregation on a table, stored as MBQL 5. */
+export interface MbMeasure {
+  id: number;
+  name: string;
+  description?: string | null;
+  table_id: number;
+  definition: unknown;
+  archived?: boolean;
+}
+
+/** A glossary term (0.59+). */
+export interface MbGlossaryTerm {
+  id: number;
+  term: string;
+  definition?: string | null;
+}
+
 /** The raw bundle payload. */
 export interface MetabasePayload {
   databases: Array<MbDatabase & { tables: MbTable[] }>;
   segments: MbSegment[];
   cards: MbCard[];
+  /** Distinct values of `list` fields, by field ID. */
+  field_values?: Record<string, MbFieldValues>;
+  /** Absent before 0.59, or when the instance has no Data Studio content. */
+  measures?: MbMeasure[];
+  glossary?: MbGlossaryTerm[];
   /** Compiled queries by card ID. */
   compiled: Record<string, MbCompiled>;
 }
@@ -115,6 +150,7 @@ const FIELD_KEYS = [
   "fk_target_field_id",
   "visibility_type",
   "position",
+  "has_field_values",
 ] as const;
 const TABLE_KEYS = [
   "id",
@@ -195,6 +231,39 @@ export function trimCards(body: unknown): MbCard[] {
   return ((body as unknown[]) ?? []).map(trimCard);
 }
 
+/**
+ * `{field_id, values: [[v] | [v, remapped]], has_more_values}`. Idempotent: an already trimmed
+ * body (`values` as strings, `more`) passes through unchanged, so saved samples replay.
+ */
+export function trimFieldValues(body: unknown): MbFieldValues {
+  const b = (body ?? {}) as AnyRecord;
+  const raw = Array.isArray(b["values"]) ? (b["values"] as unknown[]) : [];
+  const values = raw
+    .map((v) => (Array.isArray(v) ? v[0] : v))
+    .filter((v) => v !== null && v !== undefined)
+    .map(String);
+  const more =
+    b["has_more_values"] === true || b["more"] === true || values.length > MAX_FIELD_VALUES;
+  return {
+    field_id: b["field_id"] as number,
+    values: values.slice(0, MAX_FIELD_VALUES),
+    ...(more ? { more: true } : {}),
+  };
+}
+
+/** `GET /api/measure`: a bare array, unarchived only. */
+export function trimMeasures(body: unknown): MbMeasure[] {
+  return ((body as unknown[]) ?? []).map((m) =>
+    pick<MbMeasure>(m, ["id", "name", "description", "table_id", "definition", "archived"]),
+  );
+}
+
+/** `GET /api/glossary`: `{data, can_write}`; creators are dropped. */
+export function trimGlossary(body: unknown): MbGlossaryTerm[] {
+  const list = Array.isArray(body) ? body : (((body as AnyRecord)?.["data"] as unknown[]) ?? []);
+  return list.map((g) => pick<MbGlossaryTerm>(g, ["id", "term", "definition"]));
+}
+
 export function trimCompiled(body: unknown): MbCompiled {
   return pick<MbCompiled>(body, ["query", "collection"]);
 }
@@ -206,7 +275,94 @@ export function trimResponse(method: string, path: string, body: unknown): unkno
   if (path === "/api/database") return trimDatabases(body);
   if (/^\/api\/database\/\d+\/metadata$/.test(path)) return trimMetadata(body);
   if (path === "/api/segment") return trimSegments(body);
+  if (path === "/api/measure") return trimMeasures(body);
+  if (/^\/api\/field\/\d+\/values$/.test(path)) return trimFieldValues(body);
+  if (path === "/api/glossary") return trimGlossary(body);
   if (path === "/api/card") return trimCards(body);
   if (/^\/api\/card\/\d+$/.test(path)) return trimCard(body);
+  if (path === "/api/dashboard") return trimDashboards(body);
+  if (/^\/api\/dashboard\/\d+$/.test(path)) return trimDashboard(body);
   throw new Error(`no trim function for ${method} ${path}`);
+}
+
+// ── Dashboards (extractPresentation) ────────────────────────────────────────────────────────
+
+export interface MbDashcard {
+  id: number;
+  card_id?: number | null;
+  dashboard_tab_id?: number | null;
+  row: number;
+  col: number;
+  size_x: number;
+  size_y: number;
+  card?: { id?: number; name?: string; display?: string; type?: string; dataset_query?: unknown };
+  parameter_mappings?: Array<{ parameter_id: string; card_id?: number; target?: unknown }>;
+  /** Only the title override and a virtual card's display are kept. */
+  visualization_settings?: { "card.title"?: string; virtual_card?: { display?: string } };
+}
+
+export interface MbDashboard {
+  id: number;
+  name: string;
+  description?: string | null;
+  view_count?: number | null;
+  tabs?: Array<{ id: number; name: string; position?: number }>;
+  parameters?: Array<{ id: string; name: string; slug?: string; type: string }>;
+  dashcards: MbDashcard[];
+}
+
+export interface MetabasePresentationPayload {
+  dashboards: MbDashboard[];
+}
+
+/** `GET /api/dashboard`: id and archived flag only; details come from `GET /api/dashboard/:id`. */
+export function trimDashboards(
+  body: unknown,
+): Array<{ id: number; name: string; archived?: boolean }> {
+  const list = Array.isArray(body) ? body : (((body as AnyRecord)?.["data"] as unknown[]) ?? []);
+  return list.map((d) => pick(d, ["id", "name", "archived"]));
+}
+
+/** `GET /api/dashboard/:id`. Parameter defaults and card results are dropped (they hold data). */
+export function trimDashboard(body: unknown): MbDashboard {
+  const d = body as AnyRecord;
+  const out = pick<MbDashboard>(d, ["id", "name", "description", "view_count"]);
+  const tabs = d["tabs"];
+  if (Array.isArray(tabs) && tabs.length > 0) {
+    out.tabs = tabs.map((t) => pick(t, ["id", "name", "position"]));
+  }
+  const parameters = d["parameters"];
+  if (Array.isArray(parameters) && parameters.length > 0) {
+    out.parameters = parameters.map((p) => pick(p, ["id", "name", "slug", "type"]));
+  }
+  out.dashcards = (((d["dashcards"] ?? d["ordered_cards"]) as unknown[]) ?? []).map((c) => {
+    const card = c as AnyRecord;
+    const dc = pick<MbDashcard>(card, [
+      "id",
+      "card_id",
+      "dashboard_tab_id",
+      "row",
+      "col",
+      "size_x",
+      "size_y",
+    ]);
+    if (card["card"] && card["card_id"] != null) {
+      dc.card = pick(card["card"], ["id", "name", "display", "type", "dataset_query"]);
+    }
+    const mappings = card["parameter_mappings"];
+    if (Array.isArray(mappings) && mappings.length > 0) {
+      dc.parameter_mappings = mappings.map((m) => pick(m, ["parameter_id", "card_id", "target"]));
+    }
+    const settings = (card["visualization_settings"] ?? {}) as AnyRecord;
+    const title = settings["card.title"];
+    const virtual = (settings["virtual_card"] as AnyRecord | undefined)?.["display"];
+    if (typeof title === "string" || typeof virtual === "string") {
+      dc.visualization_settings = {
+        ...(typeof title === "string" ? { "card.title": title } : {}),
+        ...(typeof virtual === "string" ? { virtual_card: { display: virtual } } : {}),
+      };
+    }
+    return dc;
+  });
+  return out;
 }

@@ -1,0 +1,47 @@
+{
+  "id": 43,
+  "name": "Widget revenue",
+  "description": null,
+  "type": "metric",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "sum",
+          [
+            "field",
+            5,
+            {
+              "base-type": "type/Float"
+            }
+          ]
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "=",
+        [
+          "field",
+          18,
+          {
+            "base-type": "type/Text",
+            "source-field": 14
+          }
+        ],
+        "Widget"
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "sum",
+      "display_name": "Sum of Total",
+      "base_type": "type/Float"
+    }
+  ]
+}

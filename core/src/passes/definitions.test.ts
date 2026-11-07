@@ -167,4 +167,9 @@ test("relative periods read the way people say them", () => {
   expect(relativePeriod("week", -4, -2)).toBe(
     "in the weeks -4 to -2 counted from the current week",
   );
+  expect(relativePeriod("day", -30)).toBe("in or after the day 30 days before today");
+  expect(relativePeriod("month", undefined, -1)).toBe(
+    "in or before the month 1 month before the current month",
+  );
+  expect(relativePeriod("month", undefined, 0)).toBe("in or before the current month");
 });

@@ -1,0 +1,295 @@
+{
+  "id": 2,
+  "name": "Sales overview",
+  "description": "Revenue and orders at a glance.",
+  "view_count": 0,
+  "tabs": [
+    {
+      "id": 4,
+      "name": "Overview",
+      "position": 0
+    },
+    {
+      "id": 5,
+      "name": "Orders",
+      "position": 1
+    }
+  ],
+  "parameters": [
+    {
+      "id": "p1",
+      "name": "Category",
+      "slug": "category",
+      "type": "string/="
+    },
+    {
+      "id": "p2",
+      "name": "Order date",
+      "slug": "order_date",
+      "type": "date/relative"
+    }
+  ],
+  "dashcards": [
+    {
+      "id": 37,
+      "card_id": 40,
+      "dashboard_tab_id": 4,
+      "row": 0,
+      "col": 0,
+      "size_x": 6,
+      "size_y": 3,
+      "card": {
+        "id": 40,
+        "name": "Revenue",
+        "display": "scalar",
+        "type": "metric",
+        "dataset_query": {
+          "stages": [
+            {
+              "source-table": 2,
+              "lib/type": "mbql.stage/mbql",
+              "aggregation": [
+                [
+                  "sum",
+                  {
+                    "lib/uuid": "5eb0b3f4-6478-4fd8-818d-df50f3ca6cc1"
+                  },
+                  [
+                    "field",
+                    {
+                      "base-type": "type/Float",
+                      "lib/uuid": "5b7c9a8f-b2db-4e88-ab9a-d893bcd6fe7e",
+                      "effective-type": "type/Float"
+                    },
+                    5
+                  ]
+                ]
+              ]
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 1
+        }
+      },
+      "parameter_mappings": [
+        {
+          "parameter_id": "p2",
+          "card_id": 40,
+          "target": [
+            "dimension",
+            [
+              "field",
+              13,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "card_id": 46,
+      "dashboard_tab_id": 4,
+      "row": 0,
+      "col": 6,
+      "size_x": 12,
+      "size_y": 6,
+      "card": {
+        "id": 46,
+        "name": "Revenue by product category",
+        "display": "bar",
+        "type": "question",
+        "dataset_query": {
+          "stages": [
+            {
+              "aggregation": [
+                [
+                  "metric",
+                  {
+                    "lib/uuid": "28603d66-dcff-49c5-8670-592fbb1a8a2a"
+                  },
+                  40
+                ]
+              ],
+              "lib/type": "mbql.stage/mbql",
+              "source-table": 2,
+              "breakout": [
+                [
+                  "field",
+                  {
+                    "base-type": "type/Text",
+                    "source-field": 14,
+                    "lib/uuid": "b4b70175-da7f-46c5-9891-4c0432cb0001",
+                    "effective-type": "type/Text"
+                  },
+                  18
+                ]
+              ]
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 1
+        }
+      },
+      "parameter_mappings": [
+        {
+          "parameter_id": "p1",
+          "card_id": 46,
+          "target": [
+            "dimension",
+            [
+              "field",
+              18,
+              {
+                "source-field": 14
+              }
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p2",
+          "card_id": 46,
+          "target": [
+            "dimension",
+            [
+              "field",
+              13,
+              null
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {
+        "card.title": "Revenue by category"
+      }
+    },
+    {
+      "id": 39,
+      "card_id": null,
+      "dashboard_tab_id": 4,
+      "row": 3,
+      "col": 0,
+      "size_x": 6,
+      "size_y": 3,
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "text"
+        }
+      }
+    },
+    {
+      "id": 40,
+      "card_id": 48,
+      "dashboard_tab_id": 5,
+      "row": 0,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 8,
+      "card": {
+        "id": 48,
+        "name": "Recent orders",
+        "display": "table",
+        "type": "question",
+        "dataset_query": {
+          "stages": [
+            {
+              "order-by": [
+                [
+                  "desc",
+                  {
+                    "lib/uuid": "7f1719a8-ee67-441c-b151-b616c4f9535e"
+                  },
+                  [
+                    "field",
+                    {
+                      "base-type": "type/DateTime",
+                      "lib/uuid": "cee2f383-86f2-49df-96b1-85433c91ed87",
+                      "effective-type": "type/DateTime"
+                    },
+                    13
+                  ]
+                ]
+              ],
+              "lib/type": "mbql.stage/mbql",
+              "source-table": 2,
+              "limit": 10
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 1
+        }
+      }
+    },
+    {
+      "id": 41,
+      "card_id": 47,
+      "dashboard_tab_id": 5,
+      "row": 8,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "card": {
+        "id": 47,
+        "name": "Orders by customer source",
+        "display": "row",
+        "type": "question",
+        "dataset_query": {
+          "stages": [
+            {
+              "aggregation": [
+                [
+                  "metric",
+                  {
+                    "lib/uuid": "fcb676cd-367c-43a7-b152-991ff2fb1f41"
+                  },
+                  41
+                ]
+              ],
+              "lib/type": "mbql.stage/mbql",
+              "source-table": 2,
+              "breakout": [
+                [
+                  "field",
+                  {
+                    "base-type": "type/Text",
+                    "source-field": 11,
+                    "lib/uuid": "1c476097-c94c-4a03-a414-849e8c3660fc",
+                    "effective-type": "type/Text"
+                  },
+                  30
+                ]
+              ]
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 1
+        }
+      }
+    },
+    {
+      "id": 42,
+      "card_id": 45,
+      "dashboard_tab_id": 5,
+      "row": 8,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "card": {
+        "id": 45,
+        "name": "Customer lifetime value",
+        "display": "table",
+        "type": "model",
+        "dataset_query": {
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT \"USER_ID\", SUM(\"TOTAL\") AS \"LIFETIME_VALUE\"\nFROM \"PUBLIC\".\"ORDERS\"\nGROUP BY \"USER_ID\""
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 1
+        }
+      }
+    }
+  ]
+}

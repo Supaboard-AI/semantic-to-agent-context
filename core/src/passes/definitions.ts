@@ -413,10 +413,15 @@ function sentence(text: string): string {
  * What follows "is" for a `relative_period`: `in the 30 days before today`, `today or in the 30
  * days before it`, `in the previous month`, …
  */
-export function relativePeriod(period: TimePeriod, start: number, end: number): string {
+export function relativePeriod(period: TimePeriod, start?: number, end?: number): string {
   const anchor = period === "day" ? "today" : `the current ${period}`;
   const now = period === "day" ? "today" : `in the current ${period}`;
   const n = (k: number) => `${k} ${period}${k === 1 ? "" : "s"}`;
+  // Open-ended: "in or after the period 30 days before today", "in or before the current month".
+  const at = (k: number) =>
+    k === 0 ? anchor : `the ${period} ${n(Math.abs(k))} ${k < 0 ? "before" : "after"} ${anchor}`;
+  if (end === undefined) return `in or after ${at(start ?? 0)}`;
+  if (start === undefined) return `in or before ${at(end)}`;
   if (start === end && Math.abs(start) <= 1) {
     if (start === 0) return now;
     if (period === "day") return start < 0 ? "yesterday" : "tomorrow";

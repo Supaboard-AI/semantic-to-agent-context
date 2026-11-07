@@ -1,0 +1,4664 @@
+[
+  {
+    "id": 37,
+    "name": "Aerodynamic Copper Knife trend",
+    "description": "Compares the total number of orders placed for this product this month with the previous period",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "38c3805e-758e-44cc-9189-f5bd0e3f930d"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "4039b488-77c6-4e1a-bf26-13f2b08e51a8",
+                  "effective-type": "type/Integer"
+                },
+                2
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "month",
+                "lib/uuid": "7ce21dd7-fecb-42f2-93f3-6a24f3cab551",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "between",
+              {
+                "lib/uuid": "de60f4c6-6da8-4767-a90f-7555aace9b71"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "e04ffd52-c62d-4aa7-9ad8-9469b06a5d51",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              "2024-01-01",
+              "2027-01-23"
+            ],
+            [
+              "=",
+              {
+                "lib/uuid": "1a0c267c-4b37-4422-9c4d-b12da45dcf40"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "9f84a4c0-1fd8-49e1-8a70-5f347f228b40",
+                  "effective-type": "type/Integer"
+                },
+                14
+              ],
+              165
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Month",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Quantity",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "All subscriptions in table view",
+    "description": "More complete look at all recent subscriptions",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "order-by": [
+            [
+              "desc",
+              {
+                "lib/uuid": "0695a17e-e32e-4396-8c56-c9a90a8f4abf"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "b42d1e82-5180-4287-8f9a-e0199047af97",
+                  "effective-type": "type/DateTime"
+                },
+                31
+              ]
+            ]
+          ],
+          "fields": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "lib/uuid": "e36aab1a-ae0b-470a-8106-73945a3aaa03",
+                "effective-type": "type/BigInteger"
+              },
+              24
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "cb7139ae-d641-4192-bdee-3abdea83eedc",
+                "effective-type": "type/Text"
+              },
+              37
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "e63ba178-ead8-4068-bca1-d8b99a1a9f6e",
+                "effective-type": "type/Text"
+              },
+              36
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "d963f3d4-b497-4523-8492-e7f1ef4ea084",
+                "effective-type": "type/Text"
+              },
+              43
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "7a1201e8-48fa-44a8-997d-75e1afc42e6a",
+                "effective-type": "type/Text"
+              },
+              41
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "lib/uuid": "caff7724-aa19-45aa-a986-86c04106fce2",
+                "effective-type": "type/DateTime"
+              },
+              31
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "lib/uuid": "93f5cdfc-8816-4e53-8c9b-0b3ee9daf41c",
+                "effective-type": "type/DateTime"
+              },
+              40
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "lib/uuid": "2f0b1824-2a79-46ca-9ff7-885572e979df",
+                "effective-type": "type/DateTime"
+              },
+              39
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Boolean",
+                "lib/uuid": "c2f8c18a-55ca-4fb5-9737-5eec4b3c5115",
+                "effective-type": "type/Boolean"
+              },
+              38
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Boolean",
+                "lib/uuid": "a326174e-6540-4f8e-8a3b-fcab7128713d",
+                "effective-type": "type/Boolean"
+              },
+              42
+            ]
+          ],
+          "source-table": 6,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "lib/uuid": "b999d934-dac3-4368-ac50-6059768d4c08"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "eeb667bb-71d3-45cf-a0fd-e195a669b55c",
+                  "effective-type": "type/DateTime"
+                },
+                31
+              ],
+              -12,
+              "month"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "ID",
+        "display_name": "ID",
+        "description": null,
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/PK",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "FIRST_NAME",
+        "display_name": "First Name",
+        "description": null,
+        "base_type": "type/Text",
+        "semantic_type": "type/Name",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "LAST_NAME",
+        "display_name": "Last Name",
+        "description": null,
+        "base_type": "type/Text",
+        "semantic_type": "type/Name",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "PLAN",
+        "display_name": "Plan",
+        "description": null,
+        "base_type": "type/Text",
+        "semantic_type": "type/Category",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "SOURCE",
+        "display_name": "Source",
+        "description": null,
+        "base_type": "type/Text",
+        "semantic_type": "type/Source",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At",
+        "description": null,
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "TRIAL_ENDS_AT",
+        "display_name": "Trial Ends At",
+        "description": null,
+        "base_type": "type/DateTime",
+        "semantic_type": null,
+        "fk_target_field_id": null
+      },
+      {
+        "name": "CANCELED_AT",
+        "display_name": "Canceled At",
+        "description": null,
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CancelationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "TRIAL_CONVERTED",
+        "display_name": "Trial Converted",
+        "description": null,
+        "base_type": "type/Boolean",
+        "semantic_type": "type/Category",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "ACTIVE_SUBSCRIPTION",
+        "display_name": "Active Subscription",
+        "description": null,
+        "base_type": "type/Boolean",
+        "semantic_type": "type/Category",
+        "fk_target_field_id": null
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Average order value",
+    "description": null,
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "source-table": 2,
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "/",
+              {
+                "lib/uuid": "b941bfd4-8e67-4a1b-874b-82d0a432d51e"
+              },
+              [
+                "sum",
+                {
+                  "lib/uuid": "7a85a2e6-c410-42fe-ba23-6abdd33b2b05"
+                },
+                [
+                  "field",
+                  {
+                    "base-type": "type/Float",
+                    "lib/uuid": "fa08233d-c907-48f8-8bbe-85006324262c",
+                    "effective-type": "type/Float"
+                  },
+                  5
+                ]
+              ],
+              [
+                "count",
+                {
+                  "lib/uuid": "a175aeb4-20d4-4e28-8d61-35714501e76f"
+                }
+              ]
+            ]
+          ]
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "expression",
+        "display_name": "Sum of Total ÷ Count",
+        "base_type": "type/Float"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Average product rating",
+    "description": "Indicates the average customer review of our products",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "avg",
+              {
+                "lib/uuid": "f0a04189-3dba-4119-bfd8-e150bcaf7806"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "27ba9cd2-7f10-4def-8165-d21f490d9804",
+                  "effective-type": "type/Float"
+                },
+                16
+              ]
+            ]
+          ],
+          "source-table": 3
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "avg",
+        "display_name": "Average of Rating",
+        "base_type": "type/Float",
+        "semantic_type": "type/Score"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Best selling products",
+    "description": "An ordered list of our most successful products",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "order-by": [
+            [
+              "desc",
+              {
+                "lib/uuid": "d059ceaf-14b5-4a60-99aa-121b5771a9d6"
+              },
+              [
+                "aggregation",
+                {
+                  "lib/uuid": "1dc06c32-e52e-4b22-ab31-dca55f1f7045"
+                },
+                "e29214f7-6553-43b3-8b97-d1a4ef85cde9"
+              ]
+            ]
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "e29214f7-6553-43b3-8b97-d1a4ef85cde9"
+              }
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "b7a71f78-d8ca-4152-b7d6-0dfb88809e06",
+                "effective-type": "type/Text"
+              },
+              17
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "fe5908bc-e575-46e2-b9bb-490445b768a8",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "!=",
+              {
+                "lib/uuid": "c5c25fae-d24f-4aad-8954-07e917dba5c5"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "source-field": 14,
+                  "lib/uuid": "d1fea504-93ac-40af-90e3-f994f0a5312f",
+                  "effective-type": "type/Text"
+                },
+                17
+              ],
+              "Incredible Aluminum Knife"
+            ]
+          ]
+        },
+        {
+          "lib/type": "mbql.stage/mbql",
+          "filters": [
+            [
+              ">=",
+              {
+                "lib/uuid": "5f584637-1635-4a27-9419-9ce4f7703aad"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "ec0d4940-7a56-4db1-bcde-b2b059dbb51c"
+                },
+                "count"
+              ],
+              110
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "TITLE",
+        "display_name": "Product → Title",
+        "description": "The name of the product as it should be displayed to customers.",
+        "base_type": "type/Text",
+        "semantic_type": "type/Title"
+      },
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Checkout funnel",
+    "description": "Flow from viewing our website (empty) to checkout and subscribe",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "709b5d3d-269d-4af5-8445-8680a287e8b9",
+                "effective-type": "type/Text"
+              },
+              29
+            ]
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "5a9f43e3-05be-4169-bad5-8d173da08247"
+              }
+            ]
+          ],
+          "source-table": 7
+        },
+        {
+          "lib/type": "mbql.stage/mbql",
+          "filters": [
+            [
+              "not-empty",
+              {
+                "lib/uuid": "472252db-eb20-43a9-8a84-0f7d7aebccf3"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "lib/uuid": "3ea56241-4589-4784-b1b7-96bb3ee8b8f3"
+                },
+                "BUTTON_LABEL"
+              ]
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "BUTTON_LABEL",
+        "display_name": "Button Label",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Checkout funnel - Modified",
+    "description": "Flow from viewing our website (empty) to checkout and subscribe",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "76ad5944-2b07-451f-8455-4a5095376ee0",
+                "effective-type": "type/Text"
+              },
+              29
+            ]
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "7db87f9b-307a-47a3-875d-3f03d744498f"
+              }
+            ]
+          ],
+          "source-table": 7
+        },
+        {
+          "lib/type": "mbql.stage/mbql",
+          "filters": [
+            [
+              "not-empty",
+              {
+                "lib/uuid": "316f0aa7-2d11-493c-9a08-3d16304cdf9d"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "lib/uuid": "78a5cafd-156a-4583-80f0-2ea2d78cc796"
+                },
+                "BUTTON_LABEL"
+              ]
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "BUTTON_LABEL",
+        "display_name": "Button Label",
+        "description": null,
+        "base_type": "type/Text",
+        "semantic_type": "type/Category",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Customer lifetime value",
+    "description": "Total spend per customer.",
+    "type": "model",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "lib/type": "mbql.stage/native",
+          "native": "SELECT \"USER_ID\", SUM(\"TOTAL\") AS \"LIFETIME_VALUE\"\nFROM \"PUBLIC\".\"ORDERS\"\nGROUP BY \"USER_ID\""
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0
+  },
+  {
+    "id": 3,
+    "name": "Customer satisfaction per category",
+    "description": "Shows the distribution of the product categories along the scale of customer ratings",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "order-by": [
+            [
+              "desc",
+              {
+                "lib/uuid": "197c4951-e186-4943-9110-7387302b6264"
+              },
+              [
+                "field",
+                {
+                  "source-field": 14,
+                  "base-type": "type/Float",
+                  "binning": {
+                    "strategy": "default"
+                  },
+                  "lib/uuid": "e10d23bc-5f79-4bfb-93fe-4c2fa87dfc5e",
+                  "effective-type": "type/Float"
+                },
+                16
+              ]
+            ]
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "095f734e-dc7a-4929-abc3-fa2f82d53e9c"
+              }
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Float",
+                "source-field": 14,
+                "lib/uuid": "dde3ec71-d8d9-4977-b169-792d19175a7e",
+                "effective-type": "type/Float"
+              },
+              16
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "9acb61d7-50fc-48a3-a45a-41227022363c",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "!=",
+              {
+                "lib/uuid": "890aae54-c89d-4bb7-b9f5-5f80dbf288eb"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "source-field": 14,
+                  "lib/uuid": "aa7212e7-36f3-4dc0-9385-106d58e34688",
+                  "effective-type": "type/Text"
+                },
+                17
+              ],
+              "Incredible Aluminum Knife"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "RATING",
+        "display_name": "Product → Rating",
+        "description": "The average rating users have given the product. This ranges from 1 - 5",
+        "base_type": "type/Float",
+        "semantic_type": "type/Score"
+      },
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Customer survey responses",
+    "description": "Feedback on our products via weekly survey",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "order-by": [
+            [
+              "desc",
+              {
+                "lib/uuid": "5db3d564-6bc9-4d10-b363-f584a47ef56e"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "ae17fadb-5813-4348-acbe-a863dd9ea03f",
+                  "effective-type": "type/DateTime"
+                },
+                27
+              ]
+            ]
+          ],
+          "source-table": 5,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "lib/uuid": "9cff66fc-edbd-4b5a-b567-7be2bac36bdc"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "5f4aa70a-927e-4a55-be9a-75bd9c14ba51",
+                  "effective-type": "type/DateTime"
+                },
+                27
+              ],
+              -12,
+              "month"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "ID",
+        "display_name": "ID",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/PK"
+      },
+      {
+        "name": "ACCOUNT_ID",
+        "display_name": "Account ID",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/FK",
+        "fk_target_field_id": 24
+      },
+      {
+        "name": "EMAIL",
+        "display_name": "Email",
+        "base_type": "type/Text",
+        "semantic_type": "type/Email"
+      },
+      {
+        "name": "DATE_RECEIVED",
+        "display_name": "Date Received",
+        "base_type": "type/DateTime",
+        "semantic_type": null
+      },
+      {
+        "name": "RATING",
+        "display_name": "Rating",
+        "base_type": "type/Integer",
+        "semantic_type": "type/Score"
+      },
+      {
+        "name": "RATING_MAPPED",
+        "display_name": "Rating Mapped",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "BODY",
+        "display_name": "Body",
+        "base_type": "type/Text",
+        "semantic_type": null
+      },
+      {
+        "name": "EMAIL_2",
+        "display_name": "Account ID",
+        "base_type": "type/Text",
+        "semantic_type": "type/Email"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Discounts given per quarter",
+    "description": "Total amount of discounts last quarter compared to the previous",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "8f547e37-8892-4a24-81ba-754ed06de5cd"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "3683f829-7dfc-4bc9-8409-3e7bdd99fa63",
+                  "effective-type": "type/Float"
+                },
+                3
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter",
+                "lib/uuid": "6dcbe65c-7a79-43b9-b5e9-13ecadf61e89",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "include-current": false,
+                "lib/uuid": "dced3d55-ec63-4017-9d32-d84c07906347"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "550ffefb-0b72-4a60-927d-e76e8274e537",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -2,
+              "quarter"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Discount",
+        "base_type": "type/Float",
+        "semantic_type": "type/Discount"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Enormous Wool Car trend",
+    "description": "Compares the total number of orders placed for this product this month with the previous period",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "d047a045-93a6-475c-860f-08b6ff35ea3d"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "e7f5d5a7-4a90-4df3-ac9d-f881794429e6",
+                  "effective-type": "type/Integer"
+                },
+                2
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "month",
+                "lib/uuid": "8ff26806-b555-44cb-8ab2-7e1eb9131bba",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "between",
+              {
+                "lib/uuid": "d54ca22e-a090-4616-836c-cc1c9afe2a60"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "fc962cfd-c243-452f-9fe4-a0123ba0d5a7",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              "2024-01-01",
+              "2027-01-23"
+            ],
+            [
+              "=",
+              {
+                "lib/uuid": "d64883b2-2b86-47f0-9160-fe2ad7ed492a"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "1f8a2b88-3eae-452e-95fb-986a92737f76",
+                  "effective-type": "type/Integer"
+                },
+                14
+              ],
+              17
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Month",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Quantity",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Heavy-Duty Silk Chair trend",
+    "description": "Compares the total number of orders placed for this product this month with the previous period",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "e6757ef7-5571-4068-a1fd-3c72383433c3"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "7d3b22bc-d445-461b-8d27-bab28f0279b7",
+                  "effective-type": "type/Integer"
+                },
+                2
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "month",
+                "lib/uuid": "93263090-7da3-453c-803f-a1f612b34c02",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "between",
+              {
+                "lib/uuid": "db67d5ae-eaef-4fff-a5a6-074d5f2281d3"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "b5c3a009-9424-40b4-baea-c5644de5b1a3",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              "2024-01-01",
+              "2027-01-23"
+            ],
+            [
+              "=",
+              {
+                "lib/uuid": "9ebb0c3a-d6cd-4309-baf5-a42618dbb748"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "d007fad3-a144-476c-b0ba-140765be7c44",
+                  "effective-type": "type/Integer"
+                },
+                14
+              ],
+              86
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Month",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Quantity",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Large orders in the last 30 days",
+    "description": null,
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "3ef764fc-faf2-4e8f-a38f-8881ae63b7ca"
+              }
+            ]
+          ],
+          "lib/type": "mbql.stage/mbql",
+          "source-table": 2,
+          "filters": [
+            [
+              "segment",
+              {
+                "lib/uuid": "14cce792-89d1-4d28-b325-c295d42135ca"
+              },
+              1
+            ],
+            [
+              "time-interval",
+              {
+                "lib/uuid": "9f0fe87f-a671-4d6e-a0b3-53ad8b458302"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "fd071f9d-4ea5-44aa-bb6b-5eecd86c23e5",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -30,
+              "day"
+            ]
+          ]
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/Integer",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Most recent subscription",
+    "description": "The most recent subscription in our database",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "order-by": [
+            [
+              "desc",
+              {
+                "lib/uuid": "d73d5010-e8f8-4492-8241-aa31e6e1dd5c"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "49ed3631-1f3a-45ea-b36a-3f31bb7e348a",
+                  "effective-type": "type/DateTime"
+                },
+                31
+              ]
+            ]
+          ],
+          "fields": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "lib/uuid": "794bc263-042a-4da6-9012-3c9d5d65e036",
+                "effective-type": "type/BigInteger"
+              },
+              24
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "a30cf4d3-7140-46ab-b040-ab17e80c55a7",
+                "effective-type": "type/Text"
+              },
+              37
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "b96382ca-1ea4-4b4c-a4a2-1d0256936a6c",
+                "effective-type": "type/Text"
+              },
+              36
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "4ba42743-315f-441f-b0d1-a483fed14c7d",
+                "effective-type": "type/Text"
+              },
+              43
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "2af665ef-2d5d-459d-9ebc-0371c42d082f",
+                "effective-type": "type/Text"
+              },
+              41
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "lib/uuid": "208df6c4-e055-49ac-8ad8-52581af4c2ff",
+                "effective-type": "type/DateTime"
+              },
+              31
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "lib/uuid": "cf864cc0-7310-4e81-b49e-f5699a8f4439",
+                "effective-type": "type/DateTime"
+              },
+              40
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "lib/uuid": "3da267ca-9f66-4f39-9cc3-b0e21d47bc67",
+                "effective-type": "type/DateTime"
+              },
+              39
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Boolean",
+                "lib/uuid": "becba4fe-0841-4fde-890a-697b1fb9acd5",
+                "effective-type": "type/Boolean"
+              },
+              38
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Boolean",
+                "lib/uuid": "59170c6a-092a-467a-8002-229c8755ab61",
+                "effective-type": "type/Boolean"
+              },
+              42
+            ]
+          ],
+          "source-table": 6,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "lib/uuid": "6da71f9d-52b5-4d25-9907-59832ef9bb5d"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "ec047f80-59d3-44e5-bfc2-bb7629b7a290",
+                  "effective-type": "type/DateTime"
+                },
+                31
+              ],
+              -12,
+              "month"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "ID",
+        "display_name": "ID",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/PK"
+      },
+      {
+        "name": "FIRST_NAME",
+        "display_name": "First Name",
+        "base_type": "type/Text",
+        "semantic_type": "type/Name"
+      },
+      {
+        "name": "LAST_NAME",
+        "display_name": "Last Name",
+        "base_type": "type/Text",
+        "semantic_type": "type/Name"
+      },
+      {
+        "name": "PLAN",
+        "display_name": "Plan",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "SOURCE",
+        "display_name": "Source",
+        "base_type": "type/Text",
+        "semantic_type": "type/Source"
+      },
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "TRIAL_ENDS_AT",
+        "display_name": "Trial Ends At",
+        "base_type": "type/DateTime",
+        "semantic_type": null
+      },
+      {
+        "name": "CANCELED_AT",
+        "display_name": "Canceled At",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CancelationTimestamp"
+      },
+      {
+        "name": "TRIAL_CONVERTED",
+        "display_name": "Trial Converted",
+        "base_type": "type/Boolean",
+        "semantic_type": null
+      },
+      {
+        "name": "ACTIVE_SUBSCRIPTION",
+        "display_name": "Active Subscription",
+        "base_type": "type/Boolean",
+        "semantic_type": null
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Number of Orders",
+    "description": "Canonical metric for number of orders placed",
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "88af5904-b43e-4d8e-acca-d74214d8803b"
+              }
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "month",
+                "lib/uuid": "3528cd3b-23f1-41b6-a874-8338a480d58e",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "include-current": true,
+                "lib/uuid": "23eb1e62-935c-4ecd-a830-c418f0407bb4"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "5773a0d5-0bf4-461b-9b98-cd5eec8b5d70",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -3,
+              "year"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Month",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Number of subscriptions",
+    "description": "Customers that signed up for our monthly subscription",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "73c70f2c-4587-4a43-a8d4-0f903c635a54",
+                "effective-type": "type/Text"
+              },
+              29
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "month",
+                "lib/uuid": "25c86549-6426-4992-a5c9-120d6dd11609",
+                "effective-type": "type/DateTime"
+              },
+              35
+            ]
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "3d0af304-7b9c-4b3f-8762-dc8eba0f619a"
+              }
+            ]
+          ],
+          "source-table": 7
+        },
+        {
+          "lib/type": "mbql.stage/mbql",
+          "filters": [
+            [
+              "=",
+              {
+                "lib/uuid": "6805defd-d2ee-4cb7-a364-9b3799a5f0d1"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "lib/uuid": "9fe36916-c800-4acf-b287-fd64fbf06319"
+                },
+                "BUTTON_LABEL"
+              ],
+              "Subscribe"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "BUTTON_LABEL",
+        "display_name": "Button Label",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "TIMESTAMP",
+        "display_name": "Timestamp: Month",
+        "base_type": "type/DateTime",
+        "semantic_type": null
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Order count",
+    "description": null,
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "source-table": 2,
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "bb75bee6-92b3-465b-bb91-5f903a133e58"
+              }
+            ]
+          ]
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/Integer",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Order value distribution by category",
+    "description": "Order total distribution by category (median, IQR, outliers) to see which categories tend to drive bigger revenue.",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "filters": [
+            [
+              "time-interval",
+              {
+                "lib/uuid": "73441961-63e5-4db5-a0cf-a9afaad57154"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "effective-type": "type/DateTime",
+                  "lib/uuid": "7e00f294-640f-4788-b5ba-136ab51bac10"
+                },
+                13
+              ],
+              -12,
+              "month"
+            ],
+            [
+              "in",
+              {
+                "lib/uuid": "d841c58f-e3c2-4424-ae53-2f39d3bf0e95"
+              },
+              [
+                "field",
+                {
+                  "effective-type": "type/Text",
+                  "lib/uuid": "57b9b720-7fd7-415e-b0c2-1e4725982cbf",
+                  "base-type": "type/Text",
+                  "source-field": 14
+                },
+                18
+              ],
+              "Doohickey",
+              "Gadget",
+              "Gizmo",
+              "Widget"
+            ],
+            [
+              "in",
+              {
+                "lib/uuid": "2eecee50-25e7-473f-814b-785feade45d8"
+              },
+              [
+                "field",
+                {
+                  "effective-type": "type/Text",
+                  "lib/uuid": "b409012c-aad0-45d3-8dfd-3a4a4f079138",
+                  "base-type": "type/Text",
+                  "source-field": 14
+                },
+                18
+              ],
+              "Doohickey",
+              "Gizmo",
+              "Gadget",
+              "Widget"
+            ]
+          ],
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "97e6db75-ac92-4530-83ef-d1be55b5472b"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "effective-type": "type/Float",
+                  "lib/uuid": "c701b004-99b5-4d69-b8c4-103e7471cb93"
+                },
+                5
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "effective-type": "type/Text",
+                "lib/uuid": "b1f85891-fff0-49da-9658-8dbd21d2586c",
+                "base-type": "type/Text",
+                "source-field": 14
+              },
+              18
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "effective-type": "type/BigInteger",
+                "lib/uuid": "6130941a-75d5-42b1-bf16-96243dc747c0"
+              },
+              9
+            ]
+          ],
+          "fields": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "effective-type": "type/BigInteger",
+                "lib/uuid": "94b0a266-9e08-41a5-9b18-f640f5b0efa0"
+              },
+              9
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Integer",
+                "effective-type": "type/Integer",
+                "lib/uuid": "20d5ca81-67eb-43cc-9a81-24333ebd7150"
+              },
+              14
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Float",
+                "effective-type": "type/Float",
+                "lib/uuid": "22e39977-62a1-47f0-b996-47cbe799f2e2"
+              },
+              5
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "effective-type": "type/DateTime",
+                "lib/uuid": "18ca38cc-0b37-458e-b813-0e148fb83e35"
+              },
+              13
+            ]
+          ],
+          "source-table": 2
+        }
+      ]
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "ID",
+        "display_name": "ID",
+        "description": "This is a unique ID for the product. It is also called the “Invoice number” or “Confirmation number” in customer facing emails and screens.",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/PK"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": null
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Orders + People",
+    "description": "Sample orders joined with products",
+    "type": "model",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "joins": [
+            {
+              "alias": "People - User",
+              "fields": [
+                [
+                  "field",
+                  {
+                    "base-type": "type/Text",
+                    "join-alias": "People - User",
+                    "lib/uuid": "79789752-3741-4445-bb2d-4a6d34e7ceb1",
+                    "effective-type": "type/Text"
+                  },
+                  7
+                ],
+                [
+                  "field",
+                  {
+                    "base-type": "type/Text",
+                    "join-alias": "People - User",
+                    "lib/uuid": "4cde6610-c782-4293-8f03-8c193b3ced45",
+                    "effective-type": "type/Text"
+                  },
+                  1
+                ]
+              ],
+              "strategy": "left-join",
+              "conditions": [
+                [
+                  "=",
+                  {
+                    "lib/uuid": "910f5715-8f7d-46c5-9c57-0463d70747a7"
+                  },
+                  [
+                    "field",
+                    {
+                      "base-type": "type/Integer",
+                      "lib/uuid": "093b29be-ad18-41f8-965d-7ee233aef045",
+                      "effective-type": "type/Integer"
+                    },
+                    11
+                  ],
+                  [
+                    "field",
+                    {
+                      "base-type": "type/BigInteger",
+                      "join-alias": "People - User",
+                      "lib/uuid": "d3816de9-649c-4e4c-8fbf-001289f49d0e",
+                      "effective-type": "type/BigInteger"
+                    },
+                    4
+                  ]
+                ]
+              ],
+              "lib/type": "mbql/join",
+              "stages": [
+                {
+                  "lib/type": "mbql.stage/mbql",
+                  "source-table": 1
+                }
+              ]
+            }
+          ],
+          "expressions": [
+            [
+              "datetime-diff",
+              {
+                "lib/uuid": "e55dcd17-511f-48bb-a86c-57e381b8a9c6",
+                "lib/expression-name": "Age"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Date",
+                  "join-alias": "People - User",
+                  "lib/uuid": "49302d51-8738-4b04-9fb2-3a366026f2ab",
+                  "effective-type": "type/Date"
+                },
+                12
+              ],
+              [
+                "now",
+                {
+                  "lib/uuid": "314ad3d9-7849-4ce1-a87f-d397abf5cf37"
+                }
+              ],
+              "year"
+            ]
+          ],
+          "source-table": 2
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "ID",
+        "display_name": "ID",
+        "description": "This is a unique ID for the product. It is also called the “Invoice number” or “Confirmation number” in customer facing emails and screens.",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/PK",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "USER_ID",
+        "display_name": "User ID",
+        "description": "The id of the user who made this order. Note that in some cases where an order was created on behalf of a customer who phoned the order in, this might be the employee who handled the request.",
+        "base_type": "type/Integer",
+        "semantic_type": "type/FK",
+        "fk_target_field_id": 4
+      },
+      {
+        "name": "PRODUCT_ID",
+        "display_name": "Product ID",
+        "description": "The product ID. This is an internal identifier for the product, NOT the SKU.",
+        "base_type": "type/Integer",
+        "semantic_type": "type/FK",
+        "fk_target_field_id": 8
+      },
+      {
+        "name": "SUBTOTAL",
+        "display_name": "Subtotal",
+        "description": "The raw, pre-tax cost of the order. Note that this might be different in the future from the product price due to promotions, credits, etc.",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "TAX",
+        "display_name": "Tax",
+        "description": "This is the amount of local and federal taxes that are collected on the purchase. Note that other governmental fees on some products are not included here, but instead are accounted for in the subtotal.",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "TOTAL",
+        "display_name": "Total",
+        "description": "The total billed amount.",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "DISCOUNT",
+        "display_name": "Discount",
+        "description": "Discount amount.",
+        "base_type": "type/Float",
+        "semantic_type": "type/Discount",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "QUANTITY",
+        "display_name": "Quantity",
+        "description": "Number of products bought.",
+        "base_type": "type/Integer",
+        "semantic_type": "type/Quantity",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "Age",
+        "display_name": "Age",
+        "description": "Age of the customer in years.",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "EMAIL",
+        "display_name": "Customer Email",
+        "description": "The contact email for the account.",
+        "base_type": "type/Text",
+        "semantic_type": "type/Email",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "STATE",
+        "display_name": "State",
+        "description": "The state or province of the account’s billing address.",
+        "base_type": "type/Text",
+        "semantic_type": "type/State",
+        "fk_target_field_id": null
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Orders according to sources per quarter",
+    "description": "Orders placed per quarter broken down by source and formatted to highlight best and worst quarters",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "5ed3bfd4-e4fb-471b-bf62-acdfb950e0f0"
+              },
+              9
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 11,
+                "lib/uuid": "76f30fcc-7321-439c-bd0f-d6b131c57995",
+                "effective-type": "type/Text"
+              },
+              30
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter",
+                "lib/uuid": "d6c73338-b46e-4ee3-b92e-901234d878c8",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "include-current": true,
+                "lib/uuid": "74a270b5-c3a0-4ba7-b1cb-78c40ecf4868"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "9165be58-650a-40c6-9983-0bae302caf3f",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -2,
+              "year"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "SOURCE",
+        "description": "The channel through which we acquired this user. Valid values include: Affiliate, Facebook, Google, Organic and Twitter"
+      },
+      {
+        "name": "CREATED_AT",
+        "description": "The date and time an order was submitted."
+      },
+      {
+        "name": "sum"
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Orders by customer source",
+    "description": null,
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "fcb676cd-367c-43a7-b152-991ff2fb1f41"
+              },
+              41
+            ]
+          ],
+          "lib/type": "mbql.stage/mbql",
+          "source-table": 2,
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 11,
+                "lib/uuid": "1c476097-c94c-4a03-a414-849e8c3660fc",
+                "effective-type": "type/Text"
+              },
+              30
+            ]
+          ]
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "SOURCE",
+        "display_name": "User → Source",
+        "description": "The channel through which we acquired this user. Valid values include: Affiliate, Facebook, Google, Organic and Twitter",
+        "base_type": "type/Text",
+        "semantic_type": "type/Source"
+      },
+      {
+        "name": "count",
+        "display_name": "Order count",
+        "base_type": "type/Integer",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Orders by product category",
+    "description": "Compares the orders of each category quarter over quarter",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "b9292397-cab1-4b05-ae05-c18dc36fa763"
+              },
+              19
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "92cb263b-074f-4d85-8f9a-a112f9b0188e",
+                "effective-type": "type/Text"
+              },
+              18
+            ],
+            [
+              "field",
+              {
+                "temporal-unit": "quarter",
+                "base-type": "type/DateTime",
+                "original-temporal-unit": "month",
+                "lib/uuid": "fbaf26a2-b92e-48c9-a4f1-ce1f6211af8b",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "include-current": true,
+                "lib/uuid": "75befbfd-8dc7-49ad-98d7-1f5b4376e7b1"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "ea400d11-0ceb-4e5d-acbb-43ef4c802f44",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -2,
+              "year"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Orders by source per age group",
+    "description": "Shows a distribution of orders broken down by source across our customers' age groups",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "joins": [
+            {
+              "alias": "Products",
+              "strategy": "left-join",
+              "conditions": [
+                [
+                  "=",
+                  {
+                    "lib/uuid": "995e43d1-cf04-4ef9-9ef3-57578c358657"
+                  },
+                  [
+                    "field",
+                    {
+                      "base-type": "type/Integer",
+                      "lib/uuid": "bae68bbb-edc2-44f1-919f-9f42c7e86be0"
+                    },
+                    "PRODUCT_ID"
+                  ],
+                  [
+                    "field",
+                    {
+                      "base-type": "type/BigInteger",
+                      "join-alias": "Products",
+                      "lib/uuid": "6f554733-168c-4a9e-af92-733d6702d778",
+                      "effective-type": "type/BigInteger"
+                    },
+                    8
+                  ]
+                ]
+              ],
+              "lib/type": "mbql/join",
+              "stages": [
+                {
+                  "lib/type": "mbql.stage/mbql",
+                  "source-table": 3
+                }
+              ]
+            }
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "e798e617-3159-400c-9049-6e17f66dbd46"
+              }
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "binning": {
+                  "strategy": "num-bins",
+                  "num-bins": 10
+                },
+                "lib/uuid": "0b0bd5d7-42de-49a0-ad67-7109db002553"
+              },
+              "Age"
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 11,
+                "lib/uuid": "596e39f9-d8eb-4b0a-ace3-c6c491d60383",
+                "effective-type": "type/Text"
+              },
+              30
+            ]
+          ],
+          "filters": [
+            [
+              "between",
+              {
+                "lib/uuid": "688fd19b-ee24-464b-8bd5-eb36c78955e9"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/BigInteger",
+                  "lib/uuid": "34e34121-3796-4dc8-8f28-b7e23e0782e5"
+                },
+                "Age"
+              ],
+              20,
+              70
+            ]
+          ],
+          "source-card": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "Age",
+        "display_name": "Age",
+        "description": "Age of the customer in years.",
+        "base_type": "type/Decimal",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "SOURCE",
+        "display_name": "User → Source",
+        "description": "The channel through which we acquired this user. Valid values include: Affiliate, Facebook, Google, Organic and Twitter",
+        "base_type": "type/Text",
+        "semantic_type": "type/Source",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Orders by source per individual age",
+    "description": "Shows a distribution of orders broken down by source across our customers' individual age values",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "joins": [
+            {
+              "alias": "Products",
+              "strategy": "left-join",
+              "conditions": [
+                [
+                  "=",
+                  {
+                    "lib/uuid": "a2baef35-905e-4171-9f6a-0a548273b1bb"
+                  },
+                  [
+                    "field",
+                    {
+                      "base-type": "type/Integer",
+                      "lib/uuid": "c14e71b5-f56d-404f-bace-c1958c366193"
+                    },
+                    "PRODUCT_ID"
+                  ],
+                  [
+                    "field",
+                    {
+                      "base-type": "type/BigInteger",
+                      "join-alias": "Products",
+                      "lib/uuid": "97fdc40e-9774-4074-b3d8-adeb2ac3efdb",
+                      "effective-type": "type/BigInteger"
+                    },
+                    8
+                  ]
+                ]
+              ],
+              "lib/type": "mbql/join",
+              "stages": [
+                {
+                  "lib/type": "mbql.stage/mbql",
+                  "source-table": 3
+                }
+              ]
+            }
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "11591667-7db5-49f1-b1cc-ae1ff681304f"
+              }
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "lib/uuid": "5049c23e-1581-41bb-ae14-8687d333b4fc"
+              },
+              "Age"
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 11,
+                "lib/uuid": "b2ed04e6-d978-48f1-81b1-04e63b4e01b3",
+                "effective-type": "type/Text"
+              },
+              30
+            ]
+          ],
+          "source-card": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "Age",
+        "display_name": "Age",
+        "description": "Age of the customer in years.",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "SOURCE",
+        "display_name": "User → Source",
+        "description": "The channel through which we acquired this user. Valid values include: Affiliate, Facebook, Google, Organic and Twitter",
+        "base_type": "type/Text",
+        "semantic_type": "type/Source",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "People with age",
+    "description": null,
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "expressions": [
+            [
+              "datetime-diff",
+              {
+                "lib/uuid": "dcaf6ccf-297f-4282-99fb-ac330ff48484",
+                "lib/expression-name": "Age"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Date",
+                  "lib/uuid": "147f8091-d35f-4005-b29e-fbb340e17218",
+                  "effective-type": "type/Date"
+                },
+                12
+              ],
+              [
+                "now",
+                {
+                  "lib/uuid": "b21d0276-4008-4cb4-bfd3-8f3bda6b5f0f"
+                }
+              ],
+              "year"
+            ]
+          ],
+          "source-table": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "ID",
+        "display_name": "ID",
+        "description": "A unique identifier given to each user.",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/PK",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "ADDRESS",
+        "display_name": "Address",
+        "description": "The street address of the account’s billing address",
+        "base_type": "type/Text",
+        "semantic_type": null,
+        "fk_target_field_id": null
+      },
+      {
+        "name": "EMAIL",
+        "display_name": "Email",
+        "description": "The contact email for the account.",
+        "base_type": "type/Text",
+        "semantic_type": "type/Email",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "NAME",
+        "display_name": "Name",
+        "description": "The name of the user who owns an account",
+        "base_type": "type/Text",
+        "semantic_type": "type/Name",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "CITY",
+        "display_name": "City",
+        "description": "The city of the account’s billing address",
+        "base_type": "type/Text",
+        "semantic_type": "type/City",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "LONGITUDE",
+        "display_name": "Longitude",
+        "description": "This is the longitude of the user on sign-up. It might be updated in the future to the last seen location.",
+        "base_type": "type/Float",
+        "semantic_type": "type/Longitude",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "STATE",
+        "display_name": "State",
+        "description": "The state or province of the account’s billing address",
+        "base_type": "type/Text",
+        "semantic_type": "type/State",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "SOURCE",
+        "display_name": "Source",
+        "description": "The channel through which we acquired this user. Valid values include: Affiliate, Facebook, Google, Organic and Twitter",
+        "base_type": "type/Text",
+        "semantic_type": "type/Source",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "BIRTH_DATE",
+        "display_name": "Birth Date",
+        "description": "The date of birth of the user",
+        "base_type": "type/Date",
+        "semantic_type": "type/Birthdate",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "ZIP",
+        "display_name": "Zip",
+        "description": "The postal code of the account’s billing address",
+        "base_type": "type/Text",
+        "semantic_type": "type/ZipCode",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "LATITUDE",
+        "display_name": "Latitude",
+        "description": "This is the latitude of the user on sign-up. It might be updated in the future to the last seen location.",
+        "base_type": "type/Float",
+        "semantic_type": "type/Latitude",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At",
+        "description": "The date the user record was created. Also referred to as the user’s \"join date\"",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "Age",
+        "display_name": "Age",
+        "base_type": "type/BigInteger",
+        "semantic_type": null
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Product breakdown",
+    "description": "Orders for each product, grouped by product category",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "bc15d988-6773-4667-9d7c-e9d0505d250c",
+                "effective-type": "type/Text"
+              },
+              17
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "00a50b73-6798-4f78-8c2a-061de1ea4316",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "407de7ee-d5b6-44c0-a8b8-313fcf4e31d7"
+              }
+            ]
+          ],
+          "source-table": 2
+        },
+        {
+          "lib/type": "mbql.stage/mbql",
+          "filters": [
+            [
+              ">=",
+              {
+                "lib/uuid": "64234459-1de3-43b6-9b55-a793028b44b6"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "b8b0a2a7-7bb3-4533-99b0-3fec77c35529"
+                },
+                "count"
+              ],
+              105
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "TITLE",
+        "display_name": "Product → Title",
+        "description": "The name of the product as it should be displayed to customers.",
+        "base_type": "type/Text",
+        "semantic_type": "type/Title"
+      },
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Product category orders per age",
+    "description": "Shows a distribution of orders broken down by product category across our customers' individual age values",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "joins": [
+            {
+              "alias": "Products",
+              "strategy": "left-join",
+              "conditions": [
+                [
+                  "=",
+                  {
+                    "lib/uuid": "1150b40f-7e11-4174-b051-5feb79f2a061"
+                  },
+                  [
+                    "field",
+                    {
+                      "base-type": "type/Integer",
+                      "lib/uuid": "9f3d7f7b-e5f9-4c1f-afea-c0e550b2cff8"
+                    },
+                    "PRODUCT_ID"
+                  ],
+                  [
+                    "field",
+                    {
+                      "base-type": "type/BigInteger",
+                      "join-alias": "Products",
+                      "lib/uuid": "985d5d69-cb0d-4398-87db-910b4f373742",
+                      "effective-type": "type/BigInteger"
+                    },
+                    8
+                  ]
+                ]
+              ],
+              "lib/type": "mbql/join",
+              "stages": [
+                {
+                  "lib/type": "mbql.stage/mbql",
+                  "source-table": 3
+                }
+              ]
+            }
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "c7fb1843-1c34-4576-afba-205607c5d2d2"
+              }
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "lib/uuid": "de03ea03-832b-4b3e-aa43-5de1826c1354"
+              },
+              "Age"
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "join-alias": "Products",
+                "lib/uuid": "db281481-9977-4e1e-bcf8-efd46e7d3fd0",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "source-card": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "Age",
+        "display_name": "Age",
+        "description": "Age of the customer in years.",
+        "base_type": "type/Decimal",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "CATEGORY",
+        "display_name": "Products → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Product category orders per age group",
+    "description": "Shows a distribution of orders broken down by product categories across our customers' age groups",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "joins": [
+            {
+              "alias": "Products",
+              "strategy": "left-join",
+              "conditions": [
+                [
+                  "=",
+                  {
+                    "lib/uuid": "cef12891-1bf3-419c-a964-91c7b4d578c2"
+                  },
+                  [
+                    "field",
+                    {
+                      "base-type": "type/Integer",
+                      "lib/uuid": "1bcf305a-ffa4-45bd-aec1-75b1809355f1"
+                    },
+                    "PRODUCT_ID"
+                  ],
+                  [
+                    "field",
+                    {
+                      "base-type": "type/BigInteger",
+                      "join-alias": "Products",
+                      "lib/uuid": "2e933f42-ff37-401e-8ec9-d2f710609bc8",
+                      "effective-type": "type/BigInteger"
+                    },
+                    8
+                  ]
+                ]
+              ],
+              "lib/type": "mbql/join",
+              "stages": [
+                {
+                  "lib/type": "mbql.stage/mbql",
+                  "source-table": 3
+                }
+              ]
+            }
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "60c4218b-e05b-4e74-83dc-27a5ae060427"
+              }
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "binning": {
+                  "strategy": "num-bins",
+                  "num-bins": 10
+                },
+                "lib/uuid": "bb02030a-c6da-4eed-a85a-550a99add809"
+              },
+              "Age"
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "join-alias": "Products",
+                "lib/uuid": "a27e2a4c-34f7-4c38-8f68-d539942ec2b5",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "filters": [
+            [
+              "between",
+              {
+                "lib/uuid": "132f7e51-9e4e-49c3-8724-75f61fc116dd"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/BigInteger",
+                  "lib/uuid": "6ad226e9-1253-4aef-825d-e841ace3752f"
+                },
+                "Age"
+              ],
+              20,
+              70
+            ]
+          ],
+          "source-card": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "Age",
+        "display_name": "Age",
+        "description": "Age of the customer in years.",
+        "base_type": "type/Decimal",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "CATEGORY",
+        "display_name": "Products → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Quantity sold per quarter",
+    "description": "Total sum of products sold last quarter compared to the previous",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "30560ca0-040c-4894-9091-2ae1ee1cc0ec"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "67c4b024-8caa-42c0-91aa-b0d5d29ea8b3",
+                  "effective-type": "type/Integer"
+                },
+                2
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter",
+                "lib/uuid": "17069bd3-0517-45ba-888d-411133f7bdcd",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "include-current": false,
+                "lib/uuid": "ffbc01c2-dd78-4f59-8a84-225cb0d5e0b2"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "b4f70de1-07a9-4c43-935a-9f3266e90ebb",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -2,
+              "quarter"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Quantity",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Recent orders",
+    "description": null,
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "order-by": [
+            [
+              "desc",
+              {
+                "lib/uuid": "7f1719a8-ee67-441c-b151-b616c4f9535e"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "cee2f383-86f2-49df-96b1-85433c91ed87",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ]
+            ]
+          ],
+          "lib/type": "mbql.stage/mbql",
+          "source-table": 2,
+          "limit": 10
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "ID",
+        "display_name": "ID",
+        "description": "This is a unique ID for the product. It is also called the “Invoice number” or “Confirmation number” in customer facing emails and screens.",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/PK"
+      },
+      {
+        "name": "USER_ID",
+        "display_name": "User ID",
+        "description": "The id of the user who made this order. Note that in some cases where an order was created on behalf of a customer who phoned the order in, this might be the employee who handled the request.",
+        "base_type": "type/Integer",
+        "semantic_type": "type/FK",
+        "fk_target_field_id": 4
+      },
+      {
+        "name": "PRODUCT_ID",
+        "display_name": "Product ID",
+        "description": "The product ID. This is an internal identifier for the product, NOT the SKU.",
+        "base_type": "type/Integer",
+        "semantic_type": "type/FK",
+        "fk_target_field_id": 8
+      },
+      {
+        "name": "SUBTOTAL",
+        "display_name": "Subtotal",
+        "description": "The raw, pre-tax cost of the order. Note that this might be different in the future from the product price due to promotions, credits, etc.",
+        "base_type": "type/Float"
+      },
+      {
+        "name": "TAX",
+        "display_name": "Tax",
+        "description": "This is the amount of local and federal taxes that are collected on the purchase. Note that other governmental fees on some products are not included here, but instead are accounted for in the subtotal.",
+        "base_type": "type/Float"
+      },
+      {
+        "name": "TOTAL",
+        "display_name": "Total",
+        "description": "The total billed amount.",
+        "base_type": "type/Float"
+      },
+      {
+        "name": "DISCOUNT",
+        "display_name": "Discount",
+        "description": "Discount amount.",
+        "base_type": "type/Float",
+        "semantic_type": "type/Discount"
+      },
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "QUANTITY",
+        "display_name": "Quantity",
+        "description": "Number of products bought.",
+        "base_type": "type/Integer",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "NAME",
+        "display_name": "User ID",
+        "description": "The name of the user who owns an account",
+        "base_type": "type/Text",
+        "semantic_type": "type/Name"
+      },
+      {
+        "name": "TITLE",
+        "display_name": "Product ID",
+        "description": "The name of the product as it should be displayed to customers.",
+        "base_type": "type/Text",
+        "semantic_type": "type/Title"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Revenue",
+    "description": "Canonical metric for revenue across all product lines",
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "eb1ba076-44a2-4c7f-9b69-d3e187260199"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "cc0af8c1-54ae-43b0-ab46-0d93523ee916",
+                  "effective-type": "type/Float"
+                },
+                5
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter",
+                "lib/uuid": "9e95887d-2d5d-4d08-b352-4ceb7a9e90c0",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "include-current": true,
+                "lib/uuid": "b39e537f-c669-449c-a02a-3664bd3a7e7d"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "ad7c2d00-9a82-4e73-8cd0-ecc792034956",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -12,
+              "quarter"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp",
+        "fk_target_field_id": null
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Revenue",
+    "description": "Total billed amount of all orders, including tax.",
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "source-table": 2,
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "5eb0b3f4-6478-4fd8-818d-df50f3ca6cc1"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "5b7c9a8f-b2db-4e88-ab9a-d893bcd6fe7e",
+                  "effective-type": "type/Float"
+                },
+                5
+              ]
+            ]
+          ]
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Revenue and orders over time",
+    "description": "Cumulative revenue overlaid with number of orders placed each month",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "adf3cc3d-4524-46f0-b762-f68c2dc17e26"
+              },
+              9
+            ],
+            [
+              "sum",
+              {
+                "lib/uuid": "f0cf6da5-7f70-4d10-a555-7f52b17a8650"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "ad43f0d4-25ef-4505-9f69-a0289336186e",
+                  "effective-type": "type/Integer"
+                },
+                2
+              ]
+            ],
+            [
+              "sum",
+              {
+                "lib/uuid": "e2750838-4c7e-4bdd-8b52-5658d2ecb1ae"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "949e2bda-e7a5-4f6c-8b35-209823a2f2ae",
+                  "effective-type": "type/Float"
+                },
+                3
+              ]
+            ],
+            [
+              "count",
+              {
+                "lib/uuid": "1d114868-9e9b-4fd9-ad9d-8966d8d1debb"
+              }
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter",
+                "lib/uuid": "804b2a1d-e586-4492-a4db-62929879148a",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "c208a0fa-54cd-4b6b-853e-c404378d1ed9",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "include-current": true,
+                "lib/uuid": "7795047d-d605-459f-a59e-2f7d75b42ca2"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "93430089-1bdf-4e08-9a26-bab9d7e230b7",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -2,
+              "year"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": null
+      },
+      {
+        "name": "sum_2",
+        "display_name": "Sum of Quantity",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "sum_3",
+        "display_name": "Sum of Discount",
+        "base_type": "type/Float",
+        "semantic_type": "type/Discount"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Revenue by product category",
+    "description": "Monthly revenue broken down by products",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "da298bc4-5d6d-4028-9af9-935c5389c817"
+              },
+              9
+            ],
+            [
+              "avg",
+              {
+                "lib/uuid": "3368b718-ffb5-46e5-9c55-c2a4e5a8797e"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "b0d4d909-76c8-4481-b2bf-eac6ca372a95",
+                  "effective-type": "type/Float"
+                },
+                5
+              ]
+            ],
+            [
+              "max",
+              {
+                "lib/uuid": "7afedcfb-7659-4d36-9098-3c2ba84b85c1"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "350df376-9e59-46c7-aee1-97df6b1cfe8b",
+                  "effective-type": "type/Float"
+                },
+                5
+              ]
+            ],
+            [
+              "sum",
+              {
+                "lib/uuid": "9a0ab6a7-817b-4037-a959-a00a010ff6cf"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "465acd47-3f71-4e0b-a819-95c9026e9c6e",
+                  "effective-type": "type/Float"
+                },
+                3
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "temporal-unit": "month",
+                "base-type": "type/DateTime",
+                "original-temporal-unit": "quarter",
+                "lib/uuid": "8d89ff61-2009-4e10-9245-e9dfefe10abe",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "cbf905ae-fb98-4529-9d8e-b5b72252111e",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "lib/uuid": "430d39f6-a85d-479c-8113-51e2cff0301b"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "aeb6eb38-9482-45f1-968d-8108846ca50e",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              -4,
+              "month"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Month",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": null
+      },
+      {
+        "name": "avg",
+        "display_name": "Average of Total",
+        "base_type": "type/Float",
+        "semantic_type": null
+      },
+      {
+        "name": "max",
+        "display_name": "Max of Total",
+        "base_type": "type/Float",
+        "semantic_type": null
+      },
+      {
+        "name": "sum_2",
+        "display_name": "Sum of Discount",
+        "base_type": "type/Float",
+        "semantic_type": "type/Discount"
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Revenue by product category",
+    "description": null,
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "28603d66-dcff-49c5-8670-592fbb1a8a2a"
+              },
+              40
+            ]
+          ],
+          "lib/type": "mbql.stage/mbql",
+          "source-table": 2,
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "b4b70175-da7f-46c5-9891-4c0432cb0001",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ]
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "sum",
+        "display_name": "Revenue",
+        "base_type": "type/Float"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Revenue by state",
+    "description": "Revenue in the US broken down by state",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "9dcba322-d893-4ea6-95dc-e5629775f130"
+              },
+              "STATE"
+            ]
+          ],
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "872adf95-d0aa-4024-8694-d9fd692e76ff"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "5e7a9c04-2e72-49fe-a5f9-7da33cd0cfb1"
+                },
+                "TOTAL"
+              ]
+            ]
+          ],
+          "source-card": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "STATE",
+        "display_name": "State",
+        "description": "The state or province of the account’s billing address.",
+        "base_type": "type/Text",
+        "semantic_type": "type/State"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Revenue goal for this quarter",
+    "description": "Compares total revenue this quarter to our goal",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "3713934b-b4cd-47e7-87dd-8c438b7582f7"
+              },
+              9
+            ]
+          ],
+          "source-table": 2,
+          "filters": [
+            [
+              "time-interval",
+              {
+                "lib/uuid": "750135bf-d84d-418e-9a6e-2f74a5b93862"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "cb4a4b4e-bf50-451e-ad88-141dc4569397",
+                  "effective-type": "type/DateTime"
+                },
+                13
+              ],
+              "current",
+              "quarter"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": null
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Revenue per age group",
+    "description": "Shows the revenue distributed by age group",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "c45dedc6-c180-4bc0-b2d3-1fa42b3d8e0d"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "3d5bf5ae-4265-4498-8eb1-e0702bdf8b4d"
+                },
+                "TOTAL"
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "binning": {
+                  "strategy": "num-bins",
+                  "num-bins": 10
+                },
+                "lib/uuid": "a2624f1c-921b-4dcf-95db-9fd5a4220c77"
+              },
+              "Age"
+            ]
+          ],
+          "filters": [
+            [
+              "between",
+              {
+                "lib/uuid": "88fb1918-e45b-4631-89d8-e3862294598c"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/BigInteger",
+                  "lib/uuid": "9c31d614-dbbb-47e1-9d42-723b1e639e48"
+                },
+                "Age"
+              ],
+              20,
+              70
+            ]
+          ],
+          "source-card": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "Age",
+        "display_name": "Age",
+        "description": "Age of the customer in years.",
+        "base_type": "type/Decimal",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Revenue per individual age",
+    "description": "Shows a distribution of revenue per individual age values",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/BigInteger",
+                "lib/uuid": "6e94d1c5-4423-4f3e-9693-0d79ccac754a"
+              },
+              "Age"
+            ]
+          ],
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "929ec283-e949-4416-9fe0-3be51222fad0"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "d2869d67-4b04-41be-a8ec-8c339d3d0fe3"
+                },
+                "TOTAL"
+              ]
+            ]
+          ],
+          "source-card": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "Age",
+        "display_name": "Age",
+        "description": "Age of the customer in years.",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": "type/Currency"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Revenue per quarter",
+    "description": "Total revenue last quarter compared to the previous",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "filters": [
+            [
+              "in",
+              {
+                "lib/uuid": "af46c8c5-e5be-4517-8b32-86d3e4e1f64a"
+              },
+              [
+                "field",
+                {
+                  "effective-type": "type/Text",
+                  "lib/uuid": "87ac4af1-8780-43a7-a527-2d4ff7cf0ef1",
+                  "base-type": "type/Text",
+                  "source-field": 14
+                },
+                18
+              ],
+              "Doohickey",
+              "Gizmo",
+              "Gadget",
+              "Widget"
+            ]
+          ],
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "217f2201-0f54-48ee-9588-cc3ded68bca3"
+              },
+              9
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "effective-type": "type/DateTime",
+                "lib/uuid": "badb9d5d-68c9-459e-8d6e-0b590901d881",
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter"
+              },
+              13
+            ]
+          ],
+          "source-table": 2
+        }
+      ]
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": null
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Subscription seats over time",
+    "description": "Number of seats in an average subscription, showing increase and decrease",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "temporal-unit": "year",
+                "base-type": "type/DateTime",
+                "original-temporal-unit": "month",
+                "lib/uuid": "9b90b6a6-60b8-481c-84cc-8d7ae4054eb3",
+                "effective-type": "type/DateTime"
+              },
+              31
+            ]
+          ],
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "31d72473-4b8b-4597-9b20-dff99304d38f"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Integer",
+                  "lib/uuid": "b97b7b48-27db-4ac4-b066-bfc5d146605a",
+                  "effective-type": "type/Integer"
+                },
+                33
+              ]
+            ]
+          ],
+          "source-table": 6
+        },
+        {
+          "lib/type": "mbql.stage/mbql",
+          "filters": [
+            [
+              "time-interval",
+              {
+                "include-current": true,
+                "lib/uuid": "e11a7de1-95b4-411d-967c-ed3ba36ce23a"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "inherited-temporal-unit": "year",
+                  "lib/uuid": "2e94880a-49ad-49a9-ad9b-acc7ff630c57"
+                },
+                "CREATED_AT"
+              ],
+              -3,
+              "year"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Year",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Seats",
+        "base_type": "type/BigInteger",
+        "semantic_type": null
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Total order amount vs. discount given",
+    "description": "Analysis of discounts given vs. the size of the order",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter",
+                "lib/uuid": "8c9e49b2-8c70-4e9d-8e86-26827d709f3a",
+                "effective-type": "type/DateTime"
+              },
+              13
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Integer",
+                "binning": {
+                  "strategy": "default"
+                },
+                "lib/uuid": "61fd4f84-8d70-461d-8ffa-e57841105e93",
+                "effective-type": "type/Integer"
+              },
+              2
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "96e67553-8ec6-45ab-9ba5-bf81fc05dadf",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "a94a4b02-1c18-441d-8ead-5a39616e6da2"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "b96bf365-5c35-4c6e-8b46-140a969b07b6",
+                  "effective-type": "type/Float"
+                },
+                5
+              ]
+            ],
+            [
+              "sum",
+              {
+                "lib/uuid": "e0f91016-5d8f-4341-b007-8e84e7e087f9"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "77326b7c-975b-4c3a-999d-5831b792bc0b",
+                  "effective-type": "type/Float"
+                },
+                3
+              ]
+            ],
+            [
+              "count",
+              {
+                "lib/uuid": "a1be9911-c18b-458e-a68d-a13462cd2a45"
+              }
+            ]
+          ],
+          "source-table": 2
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "QUANTITY",
+        "display_name": "Quantity: 8 bins",
+        "description": "Number of products bought.",
+        "base_type": "type/Decimal",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float",
+        "semantic_type": null
+      },
+      {
+        "name": "sum_2",
+        "display_name": "Sum of Discount",
+        "base_type": "type/Float",
+        "semantic_type": "type/Discount"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Total orders by product category",
+    "description": "Breaks down the overall performance of each of the product categories",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "source-field": 14,
+                "lib/uuid": "26b5d7bb-fafd-4683-8662-febe50d2dba6",
+                "effective-type": "type/Text"
+              },
+              18
+            ]
+          ],
+          "aggregation": [
+            [
+              "metric",
+              {
+                "lib/uuid": "1ce60cfa-2a2a-4eda-b960-0e23ae2334fb"
+              },
+              19
+            ]
+          ],
+          "source-table": 2
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CATEGORY",
+        "display_name": "Product → Category",
+        "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Total orders this quarter",
+    "description": "Total number of orders in the current quarter.",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "database": 1,
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "f466596a-a489-4f6d-ab22-6943a17207fc"
+              }
+            ]
+          ],
+          "source-table": 2,
+          "breakout": [
+            [
+              "field",
+              {
+                "lib/uuid": "3d890b37-2691-40d6-9d2e-4848414c32a1",
+                "effective-type": "type/DateTime",
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter"
+              },
+              13
+            ]
+          ],
+          "lib/type": "mbql.stage/mbql",
+          "filters": [
+            [
+              "in",
+              {
+                "lib/uuid": "797e8e68-69d2-4703-b403-a7aeadaae56e"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "lib/uuid": "102ccf96-9fd6-4955-91cc-d8114aad5d74",
+                  "effective-type": "type/Text",
+                  "source-field": 14
+                },
+                18
+              ],
+              "Doohickey",
+              "Gadget",
+              "Gizmo",
+              "Widget"
+            ],
+            [
+              "time-interval",
+              {
+                "lib/uuid": "6cb3eb0a-1096-4ad1-8229-0efe52eaf3b2"
+              },
+              [
+                "field",
+                {
+                  "lib/uuid": "9a2b0699-187b-4710-b451-95ecb1891d70",
+                  "effective-type": "type/DateTime",
+                  "base-type": "type/DateTime"
+                },
+                13
+              ],
+              0,
+              "quarter"
+            ]
+          ]
+        }
+      ]
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Unique customers per month",
+    "description": "Unique customer email addresses last quarter compared to the previous",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "distinct",
+              {
+                "lib/uuid": "cff4f315-1f09-4656-9b85-bd6f51239f4d"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "lib/uuid": "41bd8371-fa4e-4cb8-ba7c-b4c3f1b7b391"
+                },
+                "EMAIL"
+              ]
+            ]
+          ],
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/DateTime",
+                "temporal-unit": "quarter",
+                "lib/uuid": "2ab8edef-20d2-4807-b8b8-9b0c066e2a2f"
+              },
+              "CREATED_AT"
+            ]
+          ],
+          "filters": [
+            [
+              "time-interval",
+              {
+                "lib/uuid": "0bd417f8-4245-45a5-923f-0b9c4b3b7a9a"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/DateTime",
+                  "lib/uuid": "0d4b7b3e-f090-4021-9342-63dd51a85e87"
+                },
+                "CREATED_AT"
+              ],
+              -2,
+              "quarter"
+            ]
+          ],
+          "source-card": 1
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "CREATED_AT",
+        "display_name": "Created At: Quarter",
+        "description": "The date and time an order was submitted.",
+        "base_type": "type/DateTime",
+        "semantic_type": "type/CreationTimestamp"
+      },
+      {
+        "name": "count",
+        "display_name": "Distinct values of Customer Email",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "User flow diagram",
+    "description": "Sankey flow from visiting our website to taking an action",
+    "type": "question",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "lib/type": "mbql.stage/mbql",
+          "breakout": [
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "90adb859-5e90-4414-8e27-7f80816b51fd",
+                "effective-type": "type/Text"
+              },
+              29
+            ],
+            [
+              "field",
+              {
+                "base-type": "type/Text",
+                "lib/uuid": "bcbbd03a-6360-49a6-8e67-ab132383d1c6",
+                "effective-type": "type/Text"
+              },
+              32
+            ]
+          ],
+          "aggregation": [
+            [
+              "count",
+              {
+                "lib/uuid": "d458ecc3-0567-4fc7-83ea-0b71988c890f"
+              }
+            ]
+          ],
+          "source-table": 7
+        },
+        {
+          "lib/type": "mbql.stage/mbql",
+          "expressions": [
+            [
+              "case",
+              {
+                "lib/uuid": "84245424-f62c-4ef1-b360-7e9a80610a40",
+                "lib/expression-name": "Step"
+              },
+              [
+                [
+                  [
+                    "is-null",
+                    {
+                      "lib/uuid": "a061ca3d-9154-4cbc-8355-6559e574a73c"
+                    },
+                    [
+                      "field",
+                      {
+                        "base-type": "type/Text",
+                        "lib/uuid": "2959ac45-2281-43ae-9236-9f514c9a4ede"
+                      },
+                      "BUTTON_LABEL"
+                    ]
+                  ],
+                  "Bounced"
+                ]
+              ],
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "lib/uuid": "42d4cf5d-bfe3-4324-88d0-58b63008ba4c"
+                },
+                "BUTTON_LABEL"
+              ]
+            ]
+          ],
+          "filters": [
+            [
+              "!=",
+              {
+                "lib/uuid": "2b023cc5-b8b3-4be9-8805-664c6237b833"
+              },
+              [
+                "expression",
+                {
+                  "base-type": "type/Text",
+                  "lib/uuid": "48bdb7f2-be2f-4b8e-a2fe-23217990a2cd"
+                },
+                "Step"
+              ],
+              "Bounced"
+            ]
+          ]
+        }
+      ],
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "BUTTON_LABEL",
+        "display_name": "Button Label",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "EVENT",
+        "display_name": "Event",
+        "base_type": "type/Text",
+        "semantic_type": "type/Category"
+      },
+      {
+        "name": "count",
+        "display_name": "Count",
+        "base_type": "type/BigInteger",
+        "semantic_type": "type/Quantity"
+      },
+      {
+        "name": "Step",
+        "display_name": "Step",
+        "base_type": "type/Text",
+        "semantic_type": null
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Widget revenue",
+    "description": null,
+    "type": "metric",
+    "archived": false,
+    "database_id": 1,
+    "dataset_query": {
+      "stages": [
+        {
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "cd8c43c1-10e8-4c1e-80a0-3db163b70e25"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Float",
+                  "lib/uuid": "79affd1e-af6a-4d10-af55-6772d00a8bf4",
+                  "effective-type": "type/Float"
+                },
+                5
+              ]
+            ]
+          ],
+          "lib/type": "mbql.stage/mbql",
+          "source-table": 2,
+          "filters": [
+            [
+              "=",
+              {
+                "lib/uuid": "3d0d7843-2fc3-4987-9fea-faf943fcc026"
+              },
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "source-field": 14,
+                  "lib/uuid": "73848a29-3de6-46f0-899e-15bb64f8d983",
+                  "effective-type": "type/Text"
+                },
+                18
+              ],
+              "Widget"
+            ]
+          ]
+        }
+      ],
+      "lib/type": "mbql/query",
+      "database": 1
+    },
+    "view_count": 0,
+    "result_metadata": [
+      {
+        "name": "sum",
+        "display_name": "Sum of Total",
+        "base_type": "type/Float"
+      }
+    ]
+  }
+]

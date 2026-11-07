@@ -1,0 +1,4406 @@
+{
+  "coverage": [
+    {
+      "code": "mb.questions_skipped",
+      "kind": "note",
+      "level": "info",
+      "message": "30 saved question(s) don't aggregate a metric and were left out",
+      "object": {
+        "name": "saved questions",
+        "type": "card"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "ACCOUNTS.COUNTRY",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "ACCOUNTS.LAST_NAME",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "ACCOUNTS.SEATS",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "FEEDBACK.BODY",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "FEEDBACK.EMAIL",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "ORDERS.QUANTITY",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "PEOPLE.STATE",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "PRODUCTS.EAN",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "PRODUCTS.TITLE",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.values_capped",
+      "kind": "note",
+      "level": "info",
+      "message": "more than 20 distinct values; the first 20 are kept",
+      "object": {
+        "name": "PRODUCTS.VENDOR",
+        "type": "field"
+      }
+    },
+    {
+      "code": "mb.later_stages",
+      "kind": "partial",
+      "level": "warning",
+      "message": "1 later query stage(s), e.g. filters on the aggregated result, are not mapped",
+      "object": {
+        "name": "E-commerce Insights / Best selling products",
+        "type": "visual"
+      }
+    },
+    {
+      "code": "mb.later_stages",
+      "kind": "partial",
+      "level": "warning",
+      "message": "1 later query stage(s), e.g. filters on the aggregated result, are not mapped",
+      "object": {
+        "name": "E-commerce Insights / Checkout funnel",
+        "type": "visual"
+      }
+    },
+    {
+      "code": "mb.later_stages",
+      "kind": "partial",
+      "level": "warning",
+      "message": "1 later query stage(s), e.g. filters on the aggregated result, are not mapped",
+      "object": {
+        "name": "E-commerce Insights / Number of subscriptions",
+        "type": "visual"
+      }
+    },
+    {
+      "code": "mb.later_stages",
+      "kind": "partial",
+      "level": "warning",
+      "message": "1 later query stage(s), e.g. filters on the aggregated result, are not mapped",
+      "object": {
+        "name": "E-commerce Insights / Product breakdown",
+        "type": "visual"
+      }
+    },
+    {
+      "code": "mb.later_stages",
+      "kind": "partial",
+      "level": "warning",
+      "message": "1 later query stage(s), e.g. filters on the aggregated result, are not mapped",
+      "object": {
+        "name": "E-commerce Insights / Subscription seats over time",
+        "type": "visual"
+      }
+    },
+    {
+      "code": "mb.later_stages",
+      "kind": "partial",
+      "level": "warning",
+      "message": "1 later query stage(s), e.g. filters on the aggregated result, are not mapped",
+      "object": {
+        "name": "E-commerce Insights / User flow diagram",
+        "type": "visual"
+      }
+    },
+    {
+      "code": "mb.native_visual",
+      "kind": "note",
+      "level": "info",
+      "message": "a native query card: only its layout is kept",
+      "object": {
+        "name": "Sales overview / Customer lifetime value",
+        "type": "visual"
+      }
+    }
+  ],
+  "model": {
+    "calculation_groups": [],
+    "custom_extensions": [],
+    "datasets": [
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "bound",
+          "table": "ACCOUNTS"
+        },
+        "description": "Information on customer accounts registered with Piespace. Each account represents a new organization signing up for on-demand pies.",
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "column": "ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "field:24"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "column": "EMAIL",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "email",
+            "kind": "column",
+            "name": "Email",
+            "origin": {
+              "key": "field:62"
+            },
+            "semantic_type": "type/Email"
+          },
+          {
+            "binding": {
+              "column": "FIRST_NAME",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "first_name",
+            "kind": "column",
+            "name": "First Name",
+            "origin": {
+              "key": "field:37"
+            },
+            "semantic_type": "type/Name"
+          },
+          {
+            "binding": {
+              "column": "LAST_NAME",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "last_name",
+            "kind": "column",
+            "name": "Last Name",
+            "origin": {
+              "key": "field:36"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ],
+            "semantic_type": "type/Name"
+          },
+          {
+            "binding": {
+              "column": "PLAN",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "plan",
+            "kind": "column",
+            "name": "Plan",
+            "origin": {
+              "key": "field:43"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3"
+            ],
+            "semantic_type": "type/Category"
+          },
+          {
+            "binding": {
+              "column": "SOURCE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "source",
+            "kind": "column",
+            "name": "Source",
+            "origin": {
+              "key": "field:41"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4"
+            ],
+            "semantic_type": "type/Source"
+          },
+          {
+            "binding": {
+              "column": "SEATS",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "seats",
+            "kind": "column",
+            "name": "Seats",
+            "origin": {
+              "key": "field:33"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ]
+          },
+          {
+            "binding": {
+              "column": "CREATED_AT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "datetime",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "created_at",
+            "kind": "column",
+            "name": "Created At",
+            "origin": {
+              "key": "field:31"
+            },
+            "semantic_type": "type/CreationTimestamp"
+          },
+          {
+            "binding": {
+              "column": "TRIAL_ENDS_AT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "datetime",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "trial_ends_at",
+            "kind": "column",
+            "name": "Trial Ends At",
+            "origin": {
+              "key": "field:40"
+            }
+          },
+          {
+            "binding": {
+              "column": "CANCELED_AT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "datetime",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "canceled_at",
+            "kind": "column",
+            "name": "Canceled At",
+            "origin": {
+              "key": "field:39"
+            },
+            "semantic_type": "type/CancelationTimestamp"
+          },
+          {
+            "binding": {
+              "column": "TRIAL_CONVERTED",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "boolean",
+            "expressions": [],
+            "hidden": false,
+            "id": "trial_converted",
+            "kind": "column",
+            "name": "Trial Converted",
+            "origin": {
+              "key": "field:38"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2"
+            ]
+          },
+          {
+            "binding": {
+              "column": "ACTIVE_SUBSCRIPTION",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "boolean",
+            "expressions": [],
+            "hidden": false,
+            "id": "active_subscription",
+            "kind": "column",
+            "name": "Active Subscription",
+            "origin": {
+              "key": "field:42"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2"
+            ]
+          },
+          {
+            "binding": {
+              "column": "LEGACY_PLAN",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "boolean",
+            "expressions": [],
+            "hidden": false,
+            "id": "legacy_plan",
+            "kind": "column",
+            "name": "Legacy Plan",
+            "origin": {
+              "key": "field:47"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2"
+            ]
+          },
+          {
+            "binding": {
+              "column": "LATITUDE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": false,
+            "id": "latitude",
+            "kind": "column",
+            "name": "Latitude",
+            "origin": {
+              "key": "field:57"
+            },
+            "semantic_type": "type/Latitude"
+          },
+          {
+            "binding": {
+              "column": "LONGITUDE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": false,
+            "id": "longitude",
+            "kind": "column",
+            "name": "Longitude",
+            "origin": {
+              "key": "field:21"
+            },
+            "semantic_type": "type/Longitude"
+          },
+          {
+            "binding": {
+              "column": "COUNTRY",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ACCOUNTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "country",
+            "kind": "column",
+            "name": "Country",
+            "origin": {
+              "key": "field:56"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ],
+            "semantic_type": "type/Country"
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "accounts",
+        "name": "Accounts",
+        "origin": {
+          "key": "table:6"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "dimension",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "bound",
+          "table": "ANALYTIC_EVENTS"
+        },
+        "description": "Piespace does some anonymous analytics tracking on how users interact with their platform. They’ve only had time to implement a few events, but you know how it is. Pies come first.",
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "column": "ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ANALYTIC_EVENTS"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "field:60"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "column": "ACCOUNT_ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ANALYTIC_EVENTS"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "account_id",
+            "kind": "column",
+            "name": "Account ID",
+            "origin": {
+              "key": "field:45"
+            },
+            "semantic_type": "type/FK"
+          },
+          {
+            "binding": {
+              "column": "EVENT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ANALYTIC_EVENTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "event",
+            "kind": "column",
+            "name": "Event",
+            "origin": {
+              "key": "field:32"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2"
+            ],
+            "semantic_type": "type/Category"
+          },
+          {
+            "binding": {
+              "column": "TIMESTAMP",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ANALYTIC_EVENTS"
+            },
+            "datatype": "datetime",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "timestamp",
+            "kind": "column",
+            "name": "Timestamp",
+            "origin": {
+              "key": "field:35"
+            }
+          },
+          {
+            "binding": {
+              "column": "PAGE_URL",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ANALYTIC_EVENTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "page_url",
+            "kind": "column",
+            "name": "Page URL",
+            "origin": {
+              "key": "field:49"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5"
+            ],
+            "semantic_type": "type/URL"
+          },
+          {
+            "binding": {
+              "column": "BUTTON_LABEL",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ANALYTIC_EVENTS"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "button_label",
+            "kind": "column",
+            "name": "Button Label",
+            "origin": {
+              "key": "field:29"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5"
+            ],
+            "semantic_type": "type/Category"
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "analytic_events",
+        "name": "Analytic Events",
+        "origin": {
+          "key": "table:7"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "fact",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "bound",
+          "table": "FEEDBACK"
+        },
+        "description": "With each order of pies sent out, Piespace includes a place for customers to submit feedback and review their order.",
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "column": "ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "FEEDBACK"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "field:20"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "column": "ACCOUNT_ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "FEEDBACK"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "account_id",
+            "kind": "column",
+            "name": "Account ID",
+            "origin": {
+              "key": "field:25"
+            },
+            "semantic_type": "type/FK"
+          },
+          {
+            "binding": {
+              "column": "EMAIL",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "FEEDBACK"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "email",
+            "kind": "column",
+            "name": "Email",
+            "origin": {
+              "key": "field:26"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ],
+            "semantic_type": "type/Email"
+          },
+          {
+            "binding": {
+              "column": "DATE_RECEIVED",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "FEEDBACK"
+            },
+            "datatype": "datetime",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "date_received",
+            "kind": "column",
+            "name": "Date Received",
+            "origin": {
+              "key": "field:27"
+            }
+          },
+          {
+            "binding": {
+              "column": "RATING",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "FEEDBACK"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "rating",
+            "kind": "column",
+            "name": "Rating",
+            "origin": {
+              "key": "field:22"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5"
+            ],
+            "semantic_type": "type/Score"
+          },
+          {
+            "binding": {
+              "column": "RATING_MAPPED",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "FEEDBACK"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "rating_mapped",
+            "kind": "column",
+            "name": "Rating Mapped",
+            "origin": {
+              "key": "field:23"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5"
+            ],
+            "semantic_type": "type/Category"
+          },
+          {
+            "binding": {
+              "column": "BODY",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "FEEDBACK"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "body",
+            "kind": "column",
+            "name": "Body",
+            "origin": {
+              "key": "field:28"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ]
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "feedback",
+        "name": "Feedback",
+        "origin": {
+          "key": "table:5"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "unknown",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "bound",
+          "table": "INVOICES"
+        },
+        "description": "Confirmed payments from Piespace’s customers. Most accounts pay for their pie subscription on a monthly basis.",
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "column": "ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "INVOICES"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "field:68"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "column": "ACCOUNT_ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "INVOICES"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "account_id",
+            "kind": "column",
+            "name": "Account ID",
+            "origin": {
+              "key": "field:66"
+            },
+            "semantic_type": "type/FK"
+          },
+          {
+            "binding": {
+              "column": "PAYMENT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "INVOICES"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": false,
+            "id": "payment",
+            "kind": "column",
+            "name": "Payment",
+            "origin": {
+              "key": "field:64"
+            }
+          },
+          {
+            "binding": {
+              "column": "EXPECTED_INVOICE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "INVOICES"
+            },
+            "datatype": "boolean",
+            "expressions": [],
+            "hidden": false,
+            "id": "expected_invoice",
+            "kind": "column",
+            "name": "Expected Invoice",
+            "origin": {
+              "key": "field:70"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2"
+            ]
+          },
+          {
+            "binding": {
+              "column": "PLAN",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "INVOICES"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "plan",
+            "kind": "column",
+            "name": "Plan",
+            "origin": {
+              "key": "field:46"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3"
+            ],
+            "semantic_type": "type/Category"
+          },
+          {
+            "binding": {
+              "column": "DATE_RECEIVED",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "INVOICES"
+            },
+            "datatype": "datetime",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "date_received",
+            "kind": "column",
+            "name": "Date Received",
+            "origin": {
+              "key": "field:71"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "invoices",
+        "name": "Invoices",
+        "origin": {
+          "key": "table:8"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "unknown",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "bound",
+          "table": "ORDERS"
+        },
+        "description": "Confirmed Sample Company orders for a product, from a user.",
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "column": "ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "integer",
+            "description": "This is a unique ID for the product. It is also called the “Invoice number” or “Confirmation number” in customer facing emails and screens.",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "field:9"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "column": "USER_ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "integer",
+            "description": "The id of the user who made this order. Note that in some cases where an order was created on behalf of a customer who phoned the order in, this might be the employee who handled the request.",
+            "expressions": [],
+            "hidden": false,
+            "id": "user_id",
+            "kind": "column",
+            "name": "User ID",
+            "origin": {
+              "key": "field:11"
+            },
+            "semantic_type": "type/FK"
+          },
+          {
+            "binding": {
+              "column": "PRODUCT_ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "integer",
+            "description": "The product ID. This is an internal identifier for the product, NOT the SKU.",
+            "expressions": [],
+            "hidden": false,
+            "id": "product_id",
+            "kind": "column",
+            "name": "Product ID",
+            "origin": {
+              "key": "field:14"
+            },
+            "semantic_type": "type/FK"
+          },
+          {
+            "binding": {
+              "column": "SUBTOTAL",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "decimal",
+            "description": "The raw, pre-tax cost of the order. Note that this might be different in the future from the product price due to promotions, credits, etc.",
+            "expressions": [],
+            "hidden": false,
+            "id": "subtotal",
+            "kind": "column",
+            "name": "Subtotal",
+            "origin": {
+              "key": "field:10"
+            }
+          },
+          {
+            "binding": {
+              "column": "TAX",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "decimal",
+            "description": "This is the amount of local and federal taxes that are collected on the purchase. Note that other governmental fees on some products are not included here, but instead are accounted for in the subtotal.",
+            "expressions": [],
+            "hidden": false,
+            "id": "tax",
+            "kind": "column",
+            "name": "Tax",
+            "origin": {
+              "key": "field:6"
+            }
+          },
+          {
+            "binding": {
+              "column": "TOTAL",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "decimal",
+            "description": "The total billed amount.",
+            "expressions": [],
+            "hidden": false,
+            "id": "total",
+            "kind": "column",
+            "name": "Total",
+            "origin": {
+              "key": "field:5"
+            }
+          },
+          {
+            "binding": {
+              "column": "DISCOUNT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "decimal",
+            "description": "Discount amount.",
+            "expressions": [],
+            "hidden": false,
+            "id": "discount",
+            "kind": "column",
+            "name": "Discount",
+            "origin": {
+              "key": "field:3"
+            },
+            "semantic_type": "type/Discount"
+          },
+          {
+            "binding": {
+              "column": "CREATED_AT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "datetime",
+            "description": "The date and time an order was submitted.",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "created_at",
+            "kind": "column",
+            "name": "Created At",
+            "origin": {
+              "key": "field:13"
+            },
+            "semantic_type": "type/CreationTimestamp"
+          },
+          {
+            "binding": {
+              "column": "QUANTITY",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "ORDERS"
+            },
+            "datatype": "integer",
+            "description": "Number of products bought.",
+            "expressions": [],
+            "hidden": false,
+            "id": "quantity",
+            "kind": "column",
+            "name": "Quantity",
+            "origin": {
+              "key": "field:2"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ],
+            "semantic_type": "type/Quantity"
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "orders",
+        "name": "Orders",
+        "origin": {
+          "key": "table:2"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "fact",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "bound",
+          "table": "PEOPLE"
+        },
+        "description": "Information on the user accounts registered with Sample Company.",
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "column": "ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "integer",
+            "description": "A unique identifier given to each user.",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "field:4"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "column": "ADDRESS",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "string",
+            "description": "The street address of the account’s billing address",
+            "expressions": [],
+            "hidden": false,
+            "id": "address",
+            "kind": "column",
+            "name": "Address",
+            "origin": {
+              "key": "field:51"
+            }
+          },
+          {
+            "binding": {
+              "column": "EMAIL",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "string",
+            "description": "The contact email for the account.",
+            "expressions": [],
+            "hidden": false,
+            "id": "email",
+            "kind": "column",
+            "name": "Email",
+            "origin": {
+              "key": "field:7"
+            },
+            "semantic_type": "type/Email"
+          },
+          {
+            "binding": {
+              "column": "PASSWORD",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "string",
+            "description": "This is the salted password of the user. It should not be visible",
+            "expressions": [],
+            "hidden": false,
+            "id": "password",
+            "kind": "column",
+            "name": "Password",
+            "origin": {
+              "key": "field:54"
+            }
+          },
+          {
+            "binding": {
+              "column": "NAME",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "string",
+            "description": "The name of the user who owns an account",
+            "expressions": [],
+            "hidden": false,
+            "id": "name",
+            "kind": "column",
+            "name": "Name",
+            "origin": {
+              "key": "field:48"
+            },
+            "semantic_type": "type/Name"
+          },
+          {
+            "binding": {
+              "column": "CITY",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "string",
+            "description": "The city of the account’s billing address",
+            "expressions": [],
+            "hidden": false,
+            "id": "city",
+            "kind": "column",
+            "name": "City",
+            "origin": {
+              "key": "field:53"
+            },
+            "semantic_type": "type/City"
+          },
+          {
+            "binding": {
+              "column": "LONGITUDE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "decimal",
+            "description": "This is the longitude of the user on sign-up. It might be updated in the future to the last seen location.",
+            "expressions": [],
+            "hidden": false,
+            "id": "longitude",
+            "kind": "column",
+            "name": "Longitude",
+            "origin": {
+              "key": "field:58"
+            },
+            "semantic_type": "type/Longitude"
+          },
+          {
+            "binding": {
+              "column": "STATE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "string",
+            "description": "The state or province of the account’s billing address",
+            "expressions": [],
+            "hidden": false,
+            "id": "state",
+            "kind": "column",
+            "name": "State",
+            "origin": {
+              "key": "field:1"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ],
+            "semantic_type": "type/State"
+          },
+          {
+            "binding": {
+              "column": "SOURCE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "string",
+            "description": "The channel through which we acquired this user. Valid values include: Affiliate, Facebook, Google, Organic and Twitter",
+            "expressions": [],
+            "hidden": false,
+            "id": "source",
+            "kind": "column",
+            "name": "Source",
+            "origin": {
+              "key": "field:30"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5"
+            ],
+            "semantic_type": "type/Source"
+          },
+          {
+            "binding": {
+              "column": "BIRTH_DATE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "date",
+            "description": "The date of birth of the user",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "birth_date",
+            "kind": "column",
+            "name": "Birth Date",
+            "origin": {
+              "key": "field:12"
+            }
+          },
+          {
+            "binding": {
+              "column": "ZIP",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "string",
+            "description": "The postal code of the account’s billing address",
+            "expressions": [],
+            "hidden": false,
+            "id": "zip",
+            "kind": "column",
+            "name": "Zip",
+            "origin": {
+              "key": "field:61"
+            },
+            "semantic_type": "type/ZipCode"
+          },
+          {
+            "binding": {
+              "column": "LATITUDE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "decimal",
+            "description": "This is the latitude of the user on sign-up. It might be updated in the future to the last seen location.",
+            "expressions": [],
+            "hidden": false,
+            "id": "latitude",
+            "kind": "column",
+            "name": "Latitude",
+            "origin": {
+              "key": "field:52"
+            },
+            "semantic_type": "type/Latitude"
+          },
+          {
+            "binding": {
+              "column": "CREATED_AT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PEOPLE"
+            },
+            "datatype": "datetime",
+            "description": "The date the user record was created. Also referred to as the user’s \"join date\"",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "created_at",
+            "kind": "column",
+            "name": "Created At",
+            "origin": {
+              "key": "field:50"
+            },
+            "semantic_type": "type/CreationTimestamp"
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "people",
+        "name": "People",
+        "origin": {
+          "key": "table:1"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "dimension",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "bound",
+          "table": "PRODUCTS"
+        },
+        "description": "Includes a catalog of all the products ever sold by the famed Sample Company.",
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "column": "ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PRODUCTS"
+            },
+            "datatype": "integer",
+            "description": "The numerical product number. Only used internally. All external communication should use the title or EAN.",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "field:8"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "column": "EAN",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PRODUCTS"
+            },
+            "datatype": "string",
+            "description": "The international article number. A 13 digit number uniquely identifying the product.",
+            "expressions": [],
+            "hidden": false,
+            "id": "ean",
+            "kind": "column",
+            "name": "Ean",
+            "origin": {
+              "key": "field:15"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ]
+          },
+          {
+            "binding": {
+              "column": "TITLE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PRODUCTS"
+            },
+            "datatype": "string",
+            "description": "The name of the product as it should be displayed to customers.",
+            "expressions": [],
+            "hidden": false,
+            "id": "title",
+            "kind": "column",
+            "name": "Title",
+            "origin": {
+              "key": "field:17"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ],
+            "semantic_type": "type/Title"
+          },
+          {
+            "binding": {
+              "column": "CATEGORY",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PRODUCTS"
+            },
+            "datatype": "string",
+            "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+            "expressions": [],
+            "hidden": false,
+            "id": "category",
+            "kind": "column",
+            "name": "Category",
+            "origin": {
+              "key": "field:18"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4"
+            ],
+            "semantic_type": "type/Category"
+          },
+          {
+            "binding": {
+              "column": "VENDOR",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PRODUCTS"
+            },
+            "datatype": "string",
+            "description": "The source of the product.",
+            "expressions": [],
+            "hidden": false,
+            "id": "vendor",
+            "kind": "column",
+            "name": "Vendor",
+            "origin": {
+              "key": "field:34"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5",
+              "value 6",
+              "value 7",
+              "value 8",
+              "value 9",
+              "value 10",
+              "value 11",
+              "value 12",
+              "value 13",
+              "value 14",
+              "value 15",
+              "value 16",
+              "value 17",
+              "value 18",
+              "value 19",
+              "value 20"
+            ],
+            "semantic_type": "type/Company"
+          },
+          {
+            "binding": {
+              "column": "PRICE",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PRODUCTS"
+            },
+            "datatype": "decimal",
+            "description": "The list price of the product. Note that this is not always the price the product sold for due to discounts, promotions, etc.",
+            "expressions": [],
+            "hidden": false,
+            "id": "price",
+            "kind": "column",
+            "name": "Price",
+            "origin": {
+              "key": "field:44"
+            }
+          },
+          {
+            "binding": {
+              "column": "RATING",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PRODUCTS"
+            },
+            "datatype": "decimal",
+            "description": "The average rating users have given the product. This ranges from 1 - 5",
+            "expressions": [],
+            "hidden": false,
+            "id": "rating",
+            "kind": "column",
+            "name": "Rating",
+            "origin": {
+              "key": "field:16"
+            },
+            "semantic_type": "type/Score"
+          },
+          {
+            "binding": {
+              "column": "CREATED_AT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "PRODUCTS"
+            },
+            "datatype": "datetime",
+            "description": "The date the product was added to our catalog.",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "created_at",
+            "kind": "column",
+            "name": "Created At",
+            "origin": {
+              "key": "field:63"
+            },
+            "semantic_type": "type/CreationTimestamp"
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "products",
+        "name": "Products",
+        "origin": {
+          "key": "table:3"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "dimension",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "bound",
+          "table": "REVIEWS"
+        },
+        "description": "Reviews that Sample Company customers have left on our products.",
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "column": "ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "REVIEWS"
+            },
+            "datatype": "integer",
+            "description": "A unique internal identifier for the review. Should not be used externally.",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "field:59"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "column": "PRODUCT_ID",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "REVIEWS"
+            },
+            "datatype": "integer",
+            "description": "The product the review was for",
+            "expressions": [],
+            "hidden": false,
+            "id": "product_id",
+            "kind": "column",
+            "name": "Product ID",
+            "origin": {
+              "key": "field:65"
+            },
+            "semantic_type": "type/FK"
+          },
+          {
+            "binding": {
+              "column": "REVIEWER",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "REVIEWS"
+            },
+            "datatype": "string",
+            "description": "The user who left the review",
+            "expressions": [],
+            "hidden": false,
+            "id": "reviewer",
+            "kind": "column",
+            "name": "Reviewer",
+            "origin": {
+              "key": "field:67"
+            }
+          },
+          {
+            "binding": {
+              "column": "RATING",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "REVIEWS"
+            },
+            "datatype": "integer",
+            "description": "The rating (on a scale of 1-5) the user left.",
+            "expressions": [],
+            "hidden": false,
+            "id": "rating",
+            "kind": "column",
+            "name": "Rating",
+            "origin": {
+              "key": "field:19"
+            },
+            "sample_values": [
+              "value 1",
+              "value 2",
+              "value 3",
+              "value 4",
+              "value 5"
+            ],
+            "semantic_type": "type/Score"
+          },
+          {
+            "binding": {
+              "column": "BODY",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "REVIEWS"
+            },
+            "datatype": "string",
+            "description": "The review the user left. Limited to 2000 characters.",
+            "expressions": [],
+            "hidden": false,
+            "id": "body",
+            "kind": "column",
+            "name": "Body",
+            "origin": {
+              "key": "field:69"
+            },
+            "semantic_type": "type/Description"
+          },
+          {
+            "binding": {
+              "column": "CREATED_AT",
+              "datasource": "sample_database",
+              "status": "bound",
+              "table": "REVIEWS"
+            },
+            "datatype": "datetime",
+            "description": "The day and time a review was written by a user.",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "created_at",
+            "kind": "column",
+            "name": "Created At",
+            "origin": {
+              "key": "field:55"
+            },
+            "semantic_type": "type/CreationTimestamp"
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "reviews",
+        "name": "Reviews",
+        "origin": {
+          "key": "table:4"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "unknown",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "unbound"
+        },
+        "description": "Total spend per customer.",
+        "expressions": [],
+        "fields": [],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "customer_lifetime_value",
+        "name": "Customer lifetime value",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "source",
+          "text": "SELECT \"USER_ID\", SUM(\"TOTAL\") AS \"LIFETIME_VALUE\"\nFROM \"PUBLIC\".\"ORDERS\"\nGROUP BY \"USER_ID\""
+        },
+        "origin": {
+          "key": "card:45"
+        },
+        "primary_key": [],
+        "role": "unknown",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "sample_database",
+          "status": "unbound"
+        },
+        "description": "Sample orders joined with products",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"expressions\":{\"Age\":[\"datetime-diff\",[\"field\",12,{\"base-type\":\"type/Date\",\"join-alias\":\"People - User\"}],[\"now\"],\"year\"]},\"joins\":[{\"alias\":\"People - User\",\"condition\":[\"=\",[\"field\",11,{\"base-type\":\"type/Integer\"}],[\"field\",4,{\"base-type\":\"type/BigInteger\",\"join-alias\":\"People - User\"}]],\"fields\":[[\"field\",7,{\"base-type\":\"type/Text\",\"join-alias\":\"People - User\"}],[\"field\",1,{\"base-type\":\"type/Text\",\"join-alias\":\"People - User\"}]],\"source-table\":1,\"strategy\":\"left-join\"}],\"source-table\":2}"
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "integer",
+            "description": "This is a unique ID for the product. It is also called the “Invoice number” or “Confirmation number” in customer facing emails and screens.",
+            "expressions": [],
+            "hidden": false,
+            "id": "id",
+            "kind": "column",
+            "name": "ID",
+            "origin": {
+              "key": "column:ID"
+            },
+            "semantic_type": "type/PK"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "integer",
+            "description": "The id of the user who made this order. Note that in some cases where an order was created on behalf of a customer who phoned the order in, this might be the employee who handled the request.",
+            "expressions": [],
+            "hidden": false,
+            "id": "user_id",
+            "kind": "column",
+            "name": "User ID",
+            "origin": {
+              "key": "column:USER_ID"
+            },
+            "semantic_type": "type/FK"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "integer",
+            "description": "The product ID. This is an internal identifier for the product, NOT the SKU.",
+            "expressions": [],
+            "hidden": false,
+            "id": "product_id",
+            "kind": "column",
+            "name": "Product ID",
+            "origin": {
+              "key": "column:PRODUCT_ID"
+            },
+            "semantic_type": "type/FK"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "decimal",
+            "description": "The raw, pre-tax cost of the order. Note that this might be different in the future from the product price due to promotions, credits, etc.",
+            "expressions": [],
+            "hidden": false,
+            "id": "subtotal",
+            "kind": "column",
+            "name": "Subtotal",
+            "origin": {
+              "key": "column:SUBTOTAL"
+            },
+            "semantic_type": "type/Currency"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "decimal",
+            "description": "This is the amount of local and federal taxes that are collected on the purchase. Note that other governmental fees on some products are not included here, but instead are accounted for in the subtotal.",
+            "expressions": [],
+            "hidden": false,
+            "id": "tax",
+            "kind": "column",
+            "name": "Tax",
+            "origin": {
+              "key": "column:TAX"
+            },
+            "semantic_type": "type/Currency"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "decimal",
+            "description": "The total billed amount.",
+            "expressions": [],
+            "hidden": false,
+            "id": "total",
+            "kind": "column",
+            "name": "Total",
+            "origin": {
+              "key": "column:TOTAL"
+            },
+            "semantic_type": "type/Currency"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "decimal",
+            "description": "Discount amount.",
+            "expressions": [],
+            "hidden": false,
+            "id": "discount",
+            "kind": "column",
+            "name": "Discount",
+            "origin": {
+              "key": "column:DISCOUNT"
+            },
+            "semantic_type": "type/Discount"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "datetime",
+            "description": "The date and time an order was submitted.",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "hidden": false,
+            "id": "created_at",
+            "kind": "column",
+            "name": "Created At",
+            "origin": {
+              "key": "column:CREATED_AT"
+            },
+            "semantic_type": "type/CreationTimestamp"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "integer",
+            "description": "Number of products bought.",
+            "expressions": [],
+            "hidden": false,
+            "id": "quantity",
+            "kind": "column",
+            "name": "Quantity",
+            "origin": {
+              "key": "column:QUANTITY"
+            },
+            "semantic_type": "type/Quantity"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "integer",
+            "description": "Age of the customer in years.",
+            "expressions": [],
+            "hidden": false,
+            "id": "age",
+            "kind": "column",
+            "name": "Age",
+            "origin": {
+              "key": "column:Age"
+            },
+            "semantic_type": "type/Quantity"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "string",
+            "description": "The contact email for the account.",
+            "expressions": [],
+            "hidden": false,
+            "id": "email",
+            "kind": "column",
+            "name": "Customer Email",
+            "origin": {
+              "key": "column:EMAIL"
+            },
+            "semantic_type": "type/Email"
+          },
+          {
+            "binding": {
+              "status": "unbound"
+            },
+            "datatype": "string",
+            "description": "The state or province of the account’s billing address.",
+            "expressions": [],
+            "hidden": false,
+            "id": "state",
+            "kind": "column",
+            "name": "State",
+            "origin": {
+              "key": "column:STATE"
+            },
+            "semantic_type": "type/State"
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "orders_plus_people",
+        "name": "Orders + People",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  \"ORDERS\".\"ID\" AS \"ID\",\n  \"ORDERS\".\"USER_ID\" AS \"USER_ID\",\n  \"ORDERS\".\"PRODUCT_ID\" AS \"PRODUCT_ID\",\n  \"ORDERS\".\"SUBTOTAL\" AS \"SUBTOTAL\",\n  \"ORDERS\".\"TAX\" AS \"TAX\",\n  \"ORDERS\".\"TOTAL\" AS \"TOTAL\",\n  \"ORDERS\".\"DISCOUNT\" AS \"DISCOUNT\",\n  \"ORDERS\".\"CREATED_AT\" AS \"CREATED_AT\",\n  \"ORDERS\".\"QUANTITY\" AS \"QUANTITY\",\n  (\n    (\n      (\n        (\n          CAST(STRFTIME('%m', DATETIME('now')) AS integer) - CAST(\n            STRFTIME('%m', \"People - User\".\"BIRTH_DATE\") AS integer\n          )\n        ) + (\n          (\n            DATE(DATETIME('now'), 'start of year') - DATE(\"People - User\".\"BIRTH_DATE\", 'start of year')\n          ) * 12\n        )\n      ) + CASE\n        WHEN (\"People - User\".\"BIRTH_DATE\" < DATETIME('now'))\n        AND (\n          CAST(\n            STRFTIME('%d', \"People - User\".\"BIRTH_DATE\") AS integer\n          ) > CAST(STRFTIME('%d', DATETIME('now')) AS integer)\n        ) THEN -1\n        WHEN (\"People - User\".\"BIRTH_DATE\" > DATETIME('now'))\n        AND (\n          CAST(\n            STRFTIME('%d', \"People - User\".\"BIRTH_DATE\") AS integer\n          ) < CAST(STRFTIME('%d', DATETIME('now')) AS integer)\n        ) THEN 1\n        ELSE 0\n      END\n    ) / 12\n  ) AS \"Age\",\n  \"People - User\".\"EMAIL\" AS \"People - User__EMAIL\",\n  \"People - User\".\"STATE\" AS \"People - User__STATE\",\n  \"PEOPLE__via__USER_ID\".\"NAME\" AS \"PEOPLE__via__USER_ID__NAME\",\n  \"PRODUCTS__via__PRODUCT_ID\".\"TITLE\" AS \"PRODUCTS__via__PRODUCT_ID__TITLE\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PEOPLE\".\"ID\" AS \"ID\",\n      \"PEOPLE\".\"ADDRESS\" AS \"ADDRESS\",\n      \"PEOPLE\".\"EMAIL\" AS \"EMAIL\",\n      \"PEOPLE\".\"PASSWORD\" AS \"PASSWORD\",\n      \"PEOPLE\".\"NAME\" AS \"NAME\",\n      \"PEOPLE\".\"CITY\" AS \"CITY\",\n      \"PEOPLE\".\"LONGITUDE\" AS \"LONGITUDE\",\n      \"PEOPLE\".\"STATE\" AS \"STATE\",\n      \"PEOPLE\".\"SOURCE\" AS \"SOURCE\",\n      \"PEOPLE\".\"BIRTH_DATE\" AS \"BIRTH_DATE\",\n      \"PEOPLE\".\"ZIP\" AS \"ZIP\",\n      \"PEOPLE\".\"LATITUDE\" AS \"LATITUDE\",\n      \"PEOPLE\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PEOPLE\"\n  ) AS \"People - User\" ON \"ORDERS\".\"USER_ID\" = \"People - User\".\"ID\"\n  LEFT JOIN (\n    SELECT\n      \"PEOPLE\".\"ID\" AS \"ID\",\n      \"PEOPLE\".\"ADDRESS\" AS \"ADDRESS\",\n      \"PEOPLE\".\"EMAIL\" AS \"EMAIL\",\n      \"PEOPLE\".\"PASSWORD\" AS \"PASSWORD\",\n      \"PEOPLE\".\"NAME\" AS \"NAME\",\n      \"PEOPLE\".\"CITY\" AS \"CITY\",\n      \"PEOPLE\".\"LONGITUDE\" AS \"LONGITUDE\",\n      \"PEOPLE\".\"STATE\" AS \"STATE\",\n      \"PEOPLE\".\"SOURCE\" AS \"SOURCE\",\n      \"PEOPLE\".\"BIRTH_DATE\" AS \"BIRTH_DATE\",\n      \"PEOPLE\".\"ZIP\" AS \"ZIP\",\n      \"PEOPLE\".\"LATITUDE\" AS \"LATITUDE\",\n      \"PEOPLE\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PEOPLE\"\n  ) AS \"PEOPLE__via__USER_ID\" ON \"ORDERS\".\"USER_ID\" = \"PEOPLE__via__USER_ID\".\"ID\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\""
+        },
+        "origin": {
+          "key": "card:1"
+        },
+        "primary_key": [
+          "id"
+        ],
+        "role": "unknown",
+        "tags": [],
+        "unique_keys": []
+      }
+    ],
+    "datasources": [
+      {
+        "id": "sample_database",
+        "kind": "sqlite",
+        "mode": "direct",
+        "name": "Sample Database",
+        "origin": {
+          "key": "database:1"
+        }
+      }
+    ],
+    "description": "Some example data for you to play around with.",
+    "glossary": [
+      {
+        "definition": "Average order value: revenue divided by the number of orders.",
+        "origin": {
+          "key": "glossary:1"
+        },
+        "synonyms": [],
+        "term": "AOV"
+      }
+    ],
+    "id": "sample",
+    "metrics": [
+      {
+        "dataset": "orders",
+        "datatype": "decimal",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"aggregation\":[[\"/\",[\"sum\",[\"field\",5,{\"base-type\":\"type/Float\"}]],[\"count\"]]],\"source-table\":2}"
+          }
+        ],
+        "hidden": false,
+        "id": "average_order_value",
+        "ir": {
+          "denominator": {
+            "agg": "count_rows",
+            "dataset": "orders",
+            "op": "aggregate"
+          },
+          "numerator": {
+            "agg": "sum",
+            "dataset": "orders",
+            "expr": {
+              "field": "orders.total",
+              "op": "field"
+            },
+            "op": "aggregate"
+          },
+          "on_zero": "null",
+          "op": "divide"
+        },
+        "name": "Average order value",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  CAST(SUM(\"ORDERS\".\"TOTAL\") AS double) / NULLIF(CAST(COUNT(*) AS double), 0.0) AS \"expression\"\nFROM\n  \"ORDERS\""
+        },
+        "null_semantics": "sql",
+        "origin": {
+          "key": "card:42"
+        },
+        "tags": [],
+        "usage": {
+          "views": 0
+        },
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "datatype": "integer",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"aggregation\":[[\"count\"]],\"filter\":[\"and\",[\"segment\",1],[\"time-interval\",[\"field\",13,{\"base-type\":\"type/DateTime\"}],-30,\"day\"]],\"source-table\":2}"
+          }
+        ],
+        "hidden": false,
+        "id": "large_orders_in_the_last_30_days",
+        "ir": {
+          "agg": "count_rows",
+          "dataset": "orders",
+          "filter": {
+            "args": [
+              {
+                "cmp": "gt",
+                "field": "orders.total",
+                "op": "compare",
+                "value": {
+                  "op": "literal",
+                  "value": 100
+                }
+              },
+              {
+                "end": -1,
+                "field": "orders.created_at",
+                "op": "relative_period",
+                "period": "day",
+                "start": -30
+              }
+            ],
+            "op": "and"
+          },
+          "op": "aggregate"
+        },
+        "name": "Large orders in the last 30 days",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  COUNT(*) AS \"count\"\nFROM\n  \"ORDERS\"\nWHERE\n  (\"ORDERS\".\"TOTAL\" > 100)\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(DATETIME(DATETIME('now'), '-30 days'))\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(DATETIME('now'))\n  )"
+        },
+        "null_semantics": "sql",
+        "origin": {
+          "key": "card:44"
+        },
+        "tags": [],
+        "usage": {
+          "views": 0
+        },
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "datatype": "integer",
+        "description": "Canonical metric for number of orders placed",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"aggregation\":[[\"count\"]],\"breakout\":[[\"field\",13,{\"base-type\":\"type/DateTime\",\"temporal-unit\":\"month\"}]],\"filter\":[\"time-interval\",[\"field\",13,{\"base-type\":\"type/DateTime\"}],-3,\"year\",{\"include-current\":true}],\"source-table\":2}"
+          }
+        ],
+        "hidden": false,
+        "id": "number_of_orders",
+        "ir": {
+          "agg": "count_rows",
+          "dataset": "orders",
+          "filter": {
+            "end": 0,
+            "field": "orders.created_at",
+            "op": "relative_period",
+            "period": "year",
+            "start": -3
+          },
+          "op": "aggregate"
+        },
+        "name": "Number of Orders",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month') AS \"CREATED_AT\",\n  COUNT(*) AS \"count\"\nFROM\n  \"ORDERS\"\nWHERE\n  (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(\n      DATETIME(DATETIME('now'), '-3 years'),\n      'start of year'\n    )\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(\n      DATETIME(DATETIME('now'), '+1 years'),\n      'start of year'\n    )\n  )\nGROUP BY\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month')\nORDER BY\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month') ASC"
+        },
+        "null_semantics": "sql",
+        "origin": {
+          "key": "card:19"
+        },
+        "tags": [],
+        "usage": {
+          "views": 0
+        },
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "datatype": "integer",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"aggregation\":[[\"count\"]],\"source-table\":2}"
+          }
+        ],
+        "hidden": false,
+        "id": "order_count",
+        "ir": {
+          "agg": "count_rows",
+          "dataset": "orders",
+          "op": "aggregate"
+        },
+        "name": "Order count",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  COUNT(*) AS \"count\"\nFROM\n  \"ORDERS\""
+        },
+        "null_semantics": "sql",
+        "origin": {
+          "key": "card:41"
+        },
+        "tags": [],
+        "usage": {
+          "views": 0
+        },
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "description": "Sum of order totals.",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"aggregation\":[[\"sum\",[\"field\",5,null]]],\"source-table\":2}"
+          }
+        ],
+        "hidden": false,
+        "id": "order_revenue",
+        "ir": {
+          "agg": "sum",
+          "dataset": "orders",
+          "expr": {
+            "field": "orders.total",
+            "op": "field"
+          },
+          "op": "aggregate"
+        },
+        "name": "Order revenue",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  SUM(\"ORDERS\".\"TOTAL\") AS \"sum\"\nFROM\n  \"ORDERS\""
+        },
+        "null_semantics": "sql",
+        "origin": {
+          "key": "measure:1"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "datatype": "decimal",
+        "description": "Canonical metric for revenue across all product lines",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"aggregation\":[[\"sum\",[\"field\",5,{\"base-type\":\"type/Float\"}]]],\"breakout\":[[\"field\",13,{\"base-type\":\"type/DateTime\",\"temporal-unit\":\"quarter\"}]],\"filter\":[\"time-interval\",[\"field\",13,{\"base-type\":\"type/DateTime\"}],-12,\"quarter\",{\"include-current\":true}],\"source-table\":2}"
+          }
+        ],
+        "format": "currency",
+        "hidden": false,
+        "id": "revenue",
+        "ir": {
+          "agg": "sum",
+          "dataset": "orders",
+          "expr": {
+            "field": "orders.total",
+            "op": "field"
+          },
+          "filter": {
+            "end": 0,
+            "field": "orders.created_at",
+            "op": "relative_period",
+            "period": "quarter",
+            "start": -12
+          },
+          "op": "aggregate"
+        },
+        "name": "Revenue",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) AS \"CREATED_AT\",\n  SUM(\"ORDERS\".\"TOTAL\") AS \"sum\"\nFROM\n  \"ORDERS\"\nWHERE\n  (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(\n      DATE(\n        DATETIME(DATETIME('now'), '-36 months'),\n        'start of month'\n      ),\n      '-' || (\n        (\n          STRFTIME('%m', DATETIME(DATETIME('now'), '-36 months')) - 1\n        ) % 3\n      ) || ' months'\n    )\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(\n      DATE(\n        DATETIME(DATETIME('now'), '+3 months'),\n        'start of month'\n      ),\n      '-' || (\n        (\n          STRFTIME('%m', DATETIME(DATETIME('now'), '+3 months')) - 1\n        ) % 3\n      ) || ' months'\n    )\n  )\nGROUP BY\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  )\nORDER BY\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) ASC"
+        },
+        "null_semantics": "sql",
+        "origin": {
+          "key": "card:9"
+        },
+        "tags": [],
+        "usage": {
+          "views": 0
+        },
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "datatype": "decimal",
+        "description": "Total billed amount of all orders, including tax.",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"aggregation\":[[\"sum\",[\"field\",5,{\"base-type\":\"type/Float\"}]]],\"source-table\":2}"
+          }
+        ],
+        "hidden": false,
+        "id": "revenue_2",
+        "ir": {
+          "agg": "sum",
+          "dataset": "orders",
+          "expr": {
+            "field": "orders.total",
+            "op": "field"
+          },
+          "op": "aggregate"
+        },
+        "name": "Revenue",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  SUM(\"ORDERS\".\"TOTAL\") AS \"sum\"\nFROM\n  \"ORDERS\""
+        },
+        "null_semantics": "sql",
+        "origin": {
+          "key": "card:40"
+        },
+        "tags": [],
+        "usage": {
+          "views": 0
+        },
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "datatype": "decimal",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "{\"aggregation\":[[\"sum\",[\"field\",5,{\"base-type\":\"type/Float\"}]]],\"filter\":[\"=\",[\"field\",18,{\"base-type\":\"type/Text\",\"source-field\":14}],\"Widget\"],\"source-table\":2}"
+          }
+        ],
+        "hidden": false,
+        "id": "widget_revenue",
+        "ir": {
+          "agg": "sum",
+          "dataset": "orders",
+          "expr": {
+            "field": "orders.total",
+            "op": "field"
+          },
+          "filter": {
+            "cmp": "eq",
+            "field": "products.category",
+            "op": "compare",
+            "value": {
+              "op": "literal",
+              "value": "Widget"
+            }
+          },
+          "op": "aggregate"
+        },
+        "name": "Widget revenue",
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  SUM(\"ORDERS\".\"TOTAL\") AS \"sum\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\"\nWHERE\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" = 'Widget'"
+        },
+        "null_semantics": "sql",
+        "origin": {
+          "key": "card:43"
+        },
+        "tags": [],
+        "usage": {
+          "views": 0
+        },
+        "variants": []
+      }
+    ],
+    "name": "Sample Database",
+    "named_filters": [
+      {
+        "dataset": "orders",
+        "description": "Orders over 100.",
+        "expressions": [
+          {
+            "dialect": "mbql",
+            "expression": "[\">\",[\"field\",5,null],100]"
+          }
+        ],
+        "id": "large_orders",
+        "name": "Large orders",
+        "origin": {
+          "key": "segment:1"
+        },
+        "predicate": {
+          "cmp": "gt",
+          "field": "orders.total",
+          "op": "compare",
+          "value": {
+            "op": "literal",
+            "value": 100
+          }
+        }
+      }
+    ],
+    "parameters": [],
+    "platform": "metabase",
+    "relationships": [
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "from": "analytic_events",
+        "from_columns": [
+          "account_id"
+        ],
+        "id": "analytic_events_account_id",
+        "to": "accounts",
+        "to_columns": [
+          "id"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "from": "feedback",
+        "from_columns": [
+          "account_id"
+        ],
+        "id": "feedback_account_id",
+        "to": "accounts",
+        "to_columns": [
+          "id"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "from": "invoices",
+        "from_columns": [
+          "account_id"
+        ],
+        "id": "invoices_account_id",
+        "to": "accounts",
+        "to_columns": [
+          "id"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "from": "orders",
+        "from_columns": [
+          "product_id"
+        ],
+        "id": "orders_product_id",
+        "to": "products",
+        "to_columns": [
+          "id"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "from": "orders",
+        "from_columns": [
+          "user_id"
+        ],
+        "id": "orders_user_id",
+        "to": "people",
+        "to_columns": [
+          "id"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "from": "orders_plus_people",
+        "from_columns": [
+          "product_id"
+        ],
+        "id": "orders_plus_people_product_id",
+        "to": "products",
+        "to_columns": [
+          "id"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "from": "orders_plus_people",
+        "from_columns": [
+          "user_id"
+        ],
+        "id": "orders_plus_people_user_id",
+        "to": "people",
+        "to_columns": [
+          "id"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "from": "reviews",
+        "from_columns": [
+          "product_id"
+        ],
+        "id": "reviews_product_id",
+        "to": "products",
+        "to_columns": [
+          "id"
+        ]
+      }
+    ],
+    "schema_version": 1,
+    "security": {
+      "roles": []
+    },
+    "verified_queries": [
+      {
+        "dimensions": [
+          "people.source",
+          "orders.created_at"
+        ],
+        "id": "orders_according_to_sources_per_quarter",
+        "metrics": [
+          "revenue"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  \"PEOPLE__via__USER_ID\".\"SOURCE\" AS \"PEOPLE__via__USER_ID__SOURCE\",\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) AS \"CREATED_AT\",\n  SUM(\n    CASE\n      WHEN (\n        \"ORDERS\".\"CREATED_AT\" >= DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '-36 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '-36 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      )\n      AND (\n        \"ORDERS\".\"CREATED_AT\" < DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '+3 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '+3 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      ) THEN \"ORDERS\".\"TOTAL\"\n    END\n  ) AS \"sum\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PEOPLE\".\"ID\" AS \"ID\",\n      \"PEOPLE\".\"ADDRESS\" AS \"ADDRESS\",\n      \"PEOPLE\".\"EMAIL\" AS \"EMAIL\",\n      \"PEOPLE\".\"PASSWORD\" AS \"PASSWORD\",\n      \"PEOPLE\".\"NAME\" AS \"NAME\",\n      \"PEOPLE\".\"CITY\" AS \"CITY\",\n      \"PEOPLE\".\"LONGITUDE\" AS \"LONGITUDE\",\n      \"PEOPLE\".\"STATE\" AS \"STATE\",\n      \"PEOPLE\".\"SOURCE\" AS \"SOURCE\",\n      \"PEOPLE\".\"BIRTH_DATE\" AS \"BIRTH_DATE\",\n      \"PEOPLE\".\"ZIP\" AS \"ZIP\",\n      \"PEOPLE\".\"LATITUDE\" AS \"LATITUDE\",\n      \"PEOPLE\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PEOPLE\"\n  ) AS \"PEOPLE__via__USER_ID\" ON \"ORDERS\".\"USER_ID\" = \"PEOPLE__via__USER_ID\".\"ID\"\nWHERE\n  (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(\n      DATETIME(DATETIME('now'), '-2 years'),\n      'start of year'\n    )\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(\n      DATETIME(DATETIME('now'), '+1 years'),\n      'start of year'\n    )\n  )\nGROUP BY\n  \"PEOPLE__via__USER_ID\".\"SOURCE\",\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  )\nORDER BY\n  \"PEOPLE__via__USER_ID\".\"SOURCE\" ASC,\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) ASC"
+        },
+        "origin": {
+          "key": "card:10"
+        },
+        "question": "Orders according to sources per quarter",
+        "source": "metabase_question"
+      },
+      {
+        "dimensions": [
+          "people.source"
+        ],
+        "id": "orders_by_customer_source",
+        "metrics": [
+          "order_count"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  \"PEOPLE__via__USER_ID\".\"SOURCE\" AS \"PEOPLE__via__USER_ID__SOURCE\",\n  COUNT(*) AS \"count\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PEOPLE\".\"ID\" AS \"ID\",\n      \"PEOPLE\".\"ADDRESS\" AS \"ADDRESS\",\n      \"PEOPLE\".\"EMAIL\" AS \"EMAIL\",\n      \"PEOPLE\".\"PASSWORD\" AS \"PASSWORD\",\n      \"PEOPLE\".\"NAME\" AS \"NAME\",\n      \"PEOPLE\".\"CITY\" AS \"CITY\",\n      \"PEOPLE\".\"LONGITUDE\" AS \"LONGITUDE\",\n      \"PEOPLE\".\"STATE\" AS \"STATE\",\n      \"PEOPLE\".\"SOURCE\" AS \"SOURCE\",\n      \"PEOPLE\".\"BIRTH_DATE\" AS \"BIRTH_DATE\",\n      \"PEOPLE\".\"ZIP\" AS \"ZIP\",\n      \"PEOPLE\".\"LATITUDE\" AS \"LATITUDE\",\n      \"PEOPLE\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PEOPLE\"\n  ) AS \"PEOPLE__via__USER_ID\" ON \"ORDERS\".\"USER_ID\" = \"PEOPLE__via__USER_ID\".\"ID\"\nGROUP BY\n  \"PEOPLE__via__USER_ID\".\"SOURCE\"\nORDER BY\n  \"PEOPLE__via__USER_ID\".\"SOURCE\" ASC"
+        },
+        "origin": {
+          "key": "card:47"
+        },
+        "question": "Orders by customer source",
+        "source": "metabase_question"
+      },
+      {
+        "dimensions": [
+          "products.category",
+          "orders.created_at"
+        ],
+        "id": "orders_by_product_category",
+        "metrics": [
+          "number_of_orders"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" AS \"PRODUCTS__via__PRODUCT_ID__CATEGORY\",\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) AS \"CREATED_AT\",\n  SUM(\n    CASE\n      WHEN (\n        \"ORDERS\".\"CREATED_AT\" >= DATE(\n          DATETIME(DATETIME('now'), '-3 years'),\n          'start of year'\n        )\n      )\n      AND (\n        \"ORDERS\".\"CREATED_AT\" < DATE(\n          DATETIME(DATETIME('now'), '+1 years'),\n          'start of year'\n        )\n      ) THEN 1\n      ELSE 0\n    END\n  ) AS \"count\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\"\nWHERE\n  (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(\n      DATETIME(DATETIME('now'), '-2 years'),\n      'start of year'\n    )\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(\n      DATETIME(DATETIME('now'), '+1 years'),\n      'start of year'\n    )\n  )\nGROUP BY\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\",\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  )\nORDER BY\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" ASC,\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) ASC"
+        },
+        "origin": {
+          "key": "card:24"
+        },
+        "question": "Orders by product category",
+        "source": "metabase_question"
+      },
+      {
+        "dimensions": [
+          "orders.created_at",
+          "products.category"
+        ],
+        "id": "revenue_and_orders_over_time",
+        "metrics": [
+          "revenue"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) AS \"CREATED_AT\",\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" AS \"PRODUCTS__via__PRODUCT_ID__CATEGORY\",\n  SUM(\n    CASE\n      WHEN (\n        \"ORDERS\".\"CREATED_AT\" >= DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '-36 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '-36 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      )\n      AND (\n        \"ORDERS\".\"CREATED_AT\" < DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '+3 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '+3 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      ) THEN \"ORDERS\".\"TOTAL\"\n    END\n  ) AS \"sum\",\n  SUM(\"ORDERS\".\"QUANTITY\") AS \"sum_2\",\n  SUM(\"ORDERS\".\"DISCOUNT\") AS \"sum_3\",\n  COUNT(*) AS \"count\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\"\nWHERE\n  (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(\n      DATETIME(DATETIME('now'), '-2 years'),\n      'start of year'\n    )\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(\n      DATETIME(DATETIME('now'), '+1 years'),\n      'start of year'\n    )\n  )\nGROUP BY\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ),\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\"\nORDER BY\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) ASC,\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" ASC"
+        },
+        "origin": {
+          "key": "card:12"
+        },
+        "question": "Revenue and orders over time",
+        "source": "metabase_question"
+      },
+      {
+        "dimensions": [
+          "orders.created_at",
+          "products.category"
+        ],
+        "id": "revenue_by_product_category",
+        "metrics": [
+          "revenue"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month') AS \"CREATED_AT\",\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" AS \"PRODUCTS__via__PRODUCT_ID__CATEGORY\",\n  SUM(\n    CASE\n      WHEN (\n        \"ORDERS\".\"CREATED_AT\" >= DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '-36 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '-36 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      )\n      AND (\n        \"ORDERS\".\"CREATED_AT\" < DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '+3 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '+3 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      ) THEN \"ORDERS\".\"TOTAL\"\n    END\n  ) AS \"sum\",\n  AVG(\"ORDERS\".\"TOTAL\") AS \"avg\",\n  MAX(\"ORDERS\".\"TOTAL\") AS \"max\",\n  SUM(\"ORDERS\".\"DISCOUNT\") AS \"sum_2\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\"\nWHERE\n  (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(\n      DATETIME(DATETIME('now'), '-4 months'),\n      'start of month'\n    )\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(DATETIME('now'), 'start of month')\n  )\nGROUP BY\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\"\nORDER BY\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month') ASC,\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" ASC"
+        },
+        "origin": {
+          "key": "card:13"
+        },
+        "question": "Revenue by product category",
+        "source": "metabase_question"
+      },
+      {
+        "dimensions": [
+          "products.category"
+        ],
+        "id": "revenue_by_product_category_2",
+        "metrics": [
+          "revenue_2"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" AS \"PRODUCTS__via__PRODUCT_ID__CATEGORY\",\n  SUM(\"ORDERS\".\"TOTAL\") AS \"sum\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\"\nGROUP BY\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\"\nORDER BY\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" ASC"
+        },
+        "origin": {
+          "key": "card:46"
+        },
+        "question": "Revenue by product category",
+        "source": "metabase_question"
+      },
+      {
+        "dimensions": [],
+        "id": "revenue_goal_for_this_quarter",
+        "metrics": [
+          "revenue"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  SUM(\n    CASE\n      WHEN (\n        \"ORDERS\".\"CREATED_AT\" >= DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '-36 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '-36 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      )\n      AND (\n        \"ORDERS\".\"CREATED_AT\" < DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '+3 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '+3 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      ) THEN \"ORDERS\".\"TOTAL\"\n    END\n  ) AS \"sum\"\nFROM\n  \"ORDERS\"\nWHERE\n  (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(\n      DATE(DATETIME('now'), 'start of month'),\n      '-' || ((STRFTIME('%m', DATETIME('now')) - 1) % 3) || ' months'\n    )\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(\n      DATE(\n        DATETIME(DATETIME('now'), '+3 months'),\n        'start of month'\n      ),\n      '-' || (\n        (\n          STRFTIME('%m', DATETIME(DATETIME('now'), '+3 months')) - 1\n        ) % 3\n      ) || ' months'\n    )\n  )"
+        },
+        "origin": {
+          "key": "card:17"
+        },
+        "question": "Revenue goal for this quarter",
+        "source": "metabase_question"
+      },
+      {
+        "dimensions": [
+          "orders.created_at"
+        ],
+        "id": "revenue_per_quarter",
+        "metrics": [
+          "revenue"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) AS \"CREATED_AT\",\n  SUM(\n    CASE\n      WHEN (\n        \"ORDERS\".\"CREATED_AT\" >= DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '-36 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '-36 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      )\n      AND (\n        \"ORDERS\".\"CREATED_AT\" < DATE(\n          DATE(\n            DATETIME(DATETIME('now'), '+3 months'),\n            'start of month'\n          ),\n          '-' || (\n            (\n              STRFTIME('%m', DATETIME(DATETIME('now'), '+3 months')) - 1\n            ) % 3\n          ) || ' months'\n        )\n      ) THEN \"ORDERS\".\"TOTAL\"\n    END\n  ) AS \"sum\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\"\nWHERE\n  (\n    \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" = 'Doohickey'\n  )\n  OR (\"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" = 'Gizmo')\n  OR (\"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" = 'Gadget')\n  OR (\"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" = 'Widget')\nGROUP BY\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  )\nORDER BY\n  DATE(\n    DATE(\"ORDERS\".\"CREATED_AT\", 'start of month'),\n    '-' || ((STRFTIME('%m', \"ORDERS\".\"CREATED_AT\") - 1) % 3) || ' months'\n  ) ASC"
+        },
+        "origin": {
+          "key": "card:15"
+        },
+        "question": "Revenue per quarter",
+        "source": "metabase_question"
+      },
+      {
+        "dimensions": [
+          "products.category"
+        ],
+        "id": "total_orders_by_product_category",
+        "metrics": [
+          "number_of_orders"
+        ],
+        "native_query": {
+          "dialect": "sqlite",
+          "language": "sql",
+          "origin": "bi_compiled",
+          "text": "SELECT\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" AS \"PRODUCTS__via__PRODUCT_ID__CATEGORY\",\n  SUM(\n    CASE\n      WHEN (\n        \"ORDERS\".\"CREATED_AT\" >= DATE(\n          DATETIME(DATETIME('now'), '-3 years'),\n          'start of year'\n        )\n      )\n      AND (\n        \"ORDERS\".\"CREATED_AT\" < DATE(\n          DATETIME(DATETIME('now'), '+1 years'),\n          'start of year'\n        )\n      ) THEN 1\n      ELSE 0\n    END\n  ) AS \"count\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\"\nGROUP BY\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\"\nORDER BY\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" ASC"
+        },
+        "origin": {
+          "key": "card:20"
+        },
+        "question": "Total orders by product category",
+        "source": "metabase_question"
+      }
+    ]
+  },
+  "presentation": {
+    "reports": [
+      {
+        "description": "Overview of sample data and hypothetical sales",
+        "filters": [],
+        "id": "e_commerce_insights",
+        "name": "E-commerce Insights",
+        "origin": {
+          "key": "dashboard:1"
+        },
+        "pages": [
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "overview",
+            "name": "Overview",
+            "ordinal": 0,
+            "origin": {
+              "key": "tab:1"
+            },
+            "slicers": [
+              {
+                "field": "orders.created_at",
+                "id": "date_range",
+                "mode": "relative_date",
+                "title": "Date Range"
+              },
+              {
+                "field": "orders.created_at",
+                "id": "date_grouping",
+                "mode": "unknown",
+                "title": "Date Grouping"
+              },
+              {
+                "field": "products.category",
+                "id": "product_category",
+                "mode": "multi",
+                "title": "Product Category"
+              },
+              {
+                "field": "products.vendor",
+                "id": "vendor",
+                "mode": "multi",
+                "title": "Vendor"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "heading_7",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 0
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:7"
+                },
+                "sort": [],
+                "source_type": "heading",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "text_16",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 1
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:16"
+                },
+                "sort": [],
+                "source_type": "text",
+                "type": "text"
+              },
+              {
+                "dimensions": [
+                  "orders.created_at"
+                ],
+                "filters": [
+                  {
+                    "field": "products.category",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Doohickey"
+                      },
+                      {
+                        "op": "literal",
+                        "value": "Gizmo"
+                      },
+                      {
+                        "op": "literal",
+                        "value": "Gadget"
+                      },
+                      {
+                        "op": "literal",
+                        "value": "Widget"
+                      }
+                    ]
+                  }
+                ],
+                "id": "revenue_per_quarter",
+                "layout": {
+                  "height": 4,
+                  "width": 8,
+                  "x": 0,
+                  "y": 2
+                },
+                "measures": [
+                  {
+                    "metric": "revenue"
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:8"
+                },
+                "sort": [],
+                "source_type": "smartscalar",
+                "title": "Revenue per quarter",
+                "type": "kpi"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "end": 0,
+                    "field": "orders.created_at",
+                    "op": "relative_period",
+                    "period": "quarter",
+                    "start": 0
+                  }
+                ],
+                "id": "revenue_goal_for_this_quarter",
+                "layout": {
+                  "height": 4,
+                  "width": 9,
+                  "x": 8,
+                  "y": 2
+                },
+                "measures": [
+                  {
+                    "metric": "revenue"
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:9"
+                },
+                "sort": [],
+                "source_type": "progress",
+                "title": "Revenue goal for this quarter",
+                "type": "gauge"
+              },
+              {
+                "dimensions": [
+                  "orders.created_at"
+                ],
+                "filters": [
+                  {
+                    "args": [
+                      {
+                        "field": "products.category",
+                        "op": "in",
+                        "values": [
+                          {
+                            "op": "literal",
+                            "value": "Doohickey"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Gadget"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Gizmo"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Widget"
+                          }
+                        ]
+                      },
+                      {
+                        "end": 0,
+                        "field": "orders.created_at",
+                        "op": "relative_period",
+                        "period": "quarter",
+                        "start": 0
+                      }
+                    ],
+                    "op": "and"
+                  }
+                ],
+                "id": "total_orders_this_quarter",
+                "layout": {
+                  "height": 4,
+                  "width": 7,
+                  "x": 17,
+                  "y": 2
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "orders",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:36"
+                },
+                "sort": [],
+                "source_type": "scalar",
+                "title": "Total orders this quarter",
+                "type": "card"
+              },
+              {
+                "dimensions": [
+                  "orders.created_at",
+                  "products.category"
+                ],
+                "filters": [
+                  {
+                    "end": 0,
+                    "field": "orders.created_at",
+                    "op": "relative_period",
+                    "period": "year",
+                    "start": -2
+                  }
+                ],
+                "id": "revenue_and_orders_over_time",
+                "layout": {
+                  "height": 8,
+                  "width": 24,
+                  "x": 0,
+                  "y": 6
+                },
+                "measures": [
+                  {
+                    "metric": "revenue"
+                  },
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.quantity",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  },
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.discount",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  },
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "orders",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:6"
+                },
+                "sort": [],
+                "source_type": "combo",
+                "title": "Revenue and orders over time",
+                "type": "combo"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "heading_11",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 14
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:11"
+                },
+                "sort": [],
+                "source_type": "heading",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "text_18",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 15
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:18"
+                },
+                "sort": [],
+                "source_type": "text",
+                "type": "text"
+              },
+              {
+                "dimensions": [
+                  "products.category"
+                ],
+                "filters": [],
+                "id": "total_orders_by_product_category",
+                "layout": {
+                  "height": 7,
+                  "width": 12,
+                  "x": 0,
+                  "y": 16
+                },
+                "measures": [
+                  {
+                    "metric": "number_of_orders"
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:13"
+                },
+                "sort": [],
+                "source_type": "pie",
+                "title": "Total orders by product category",
+                "type": "pie"
+              },
+              {
+                "dimensions": [
+                  "orders.created_at",
+                  "products.category"
+                ],
+                "filters": [
+                  {
+                    "end": -1,
+                    "field": "orders.created_at",
+                    "op": "relative_period",
+                    "period": "month",
+                    "start": -4
+                  }
+                ],
+                "id": "revenue_by_product_category",
+                "layout": {
+                  "height": 7,
+                  "width": 12,
+                  "x": 12,
+                  "y": 16
+                },
+                "measures": [
+                  {
+                    "metric": "revenue"
+                  },
+                  {
+                    "ir": {
+                      "agg": "avg",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.total",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  },
+                  {
+                    "ir": {
+                      "agg": "max",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.total",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  },
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.discount",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:10"
+                },
+                "sort": [],
+                "source_type": "bar",
+                "title": "Revenue by product category",
+                "type": "column"
+              },
+              {
+                "dimensions": [
+                  "products.category",
+                  "orders.created_at"
+                ],
+                "filters": [
+                  {
+                    "end": 0,
+                    "field": "orders.created_at",
+                    "op": "relative_period",
+                    "period": "year",
+                    "start": -2
+                  }
+                ],
+                "id": "orders_by_product_category",
+                "layout": {
+                  "height": 7,
+                  "width": 24,
+                  "x": 0,
+                  "y": 23
+                },
+                "measures": [
+                  {
+                    "metric": "number_of_orders"
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:2"
+                },
+                "sort": [],
+                "source_type": "line",
+                "title": "Orders by product category",
+                "type": "line"
+              },
+              {
+                "dimensions": [
+                  "people.source",
+                  "orders.created_at"
+                ],
+                "filters": [
+                  {
+                    "end": 0,
+                    "field": "orders.created_at",
+                    "op": "relative_period",
+                    "period": "year",
+                    "start": -2
+                  }
+                ],
+                "id": "orders_according_to_sources_per_quarter",
+                "layout": {
+                  "height": 8,
+                  "width": 24,
+                  "x": 0,
+                  "y": 30
+                },
+                "measures": [
+                  {
+                    "metric": "revenue"
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:12"
+                },
+                "sort": [],
+                "source_type": "pivot",
+                "title": "Orders according to sources per quarter",
+                "type": "matrix"
+              }
+            ]
+          },
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "portfolio_performance",
+            "name": "Portfolio Performance",
+            "ordinal": 1,
+            "origin": {
+              "key": "tab:2"
+            },
+            "slicers": [
+              {
+                "field": "products.category",
+                "id": "product_category",
+                "mode": "multi",
+                "title": "Product Category"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "heading_14",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 0
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:14"
+                },
+                "sort": [],
+                "source_type": "heading",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "text_17",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 1
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:17"
+                },
+                "sort": [],
+                "source_type": "text",
+                "type": "text"
+              },
+              {
+                "dimensions": [
+                  "products.title",
+                  "products.category"
+                ],
+                "filters": [],
+                "id": "product_breakdown",
+                "layout": {
+                  "height": 8,
+                  "width": 12,
+                  "x": 0,
+                  "y": 2
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "orders",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:15"
+                },
+                "sort": [],
+                "source_type": "pie",
+                "title": "Product breakdown",
+                "type": "pie"
+              },
+              {
+                "dimensions": [
+                  "products.category",
+                  "orders.id"
+                ],
+                "filters": [
+                  {
+                    "args": [
+                      {
+                        "end": -1,
+                        "field": "orders.created_at",
+                        "op": "relative_period",
+                        "period": "month",
+                        "start": -12
+                      },
+                      {
+                        "field": "products.category",
+                        "op": "in",
+                        "values": [
+                          {
+                            "op": "literal",
+                            "value": "Doohickey"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Gadget"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Gizmo"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Widget"
+                          }
+                        ]
+                      },
+                      {
+                        "field": "products.category",
+                        "op": "in",
+                        "values": [
+                          {
+                            "op": "literal",
+                            "value": "Doohickey"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Gizmo"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Gadget"
+                          },
+                          {
+                            "op": "literal",
+                            "value": "Widget"
+                          }
+                        ]
+                      }
+                    ],
+                    "op": "and"
+                  }
+                ],
+                "id": "order_value_distribution_by_category",
+                "layout": {
+                  "height": 8,
+                  "width": 12,
+                  "x": 12,
+                  "y": 2
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.total",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:35"
+                },
+                "sort": [],
+                "source_type": "boxplot",
+                "title": "Order value distribution by category",
+                "type": "other"
+              },
+              {
+                "dimensions": [
+                  "products.title",
+                  "products.category"
+                ],
+                "filters": [
+                  {
+                    "cmp": "ne",
+                    "field": "products.title",
+                    "op": "compare",
+                    "value": {
+                      "op": "literal",
+                      "value": "Incredible Aluminum Knife"
+                    }
+                  }
+                ],
+                "id": "best_selling_products",
+                "layout": {
+                  "height": 8,
+                  "width": 12,
+                  "x": 0,
+                  "y": 10
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "orders",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:1"
+                },
+                "sort": [],
+                "source_type": "row",
+                "title": "Best selling products",
+                "type": "bar"
+              },
+              {
+                "dimensions": [
+                  "orders_plus_people.state"
+                ],
+                "filters": [],
+                "id": "revenue_by_state",
+                "layout": {
+                  "height": 8,
+                  "width": 12,
+                  "x": 12,
+                  "y": 10
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "orders_plus_people",
+                      "expr": {
+                        "field": "orders_plus_people.total",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:4"
+                },
+                "sort": [],
+                "source_type": "map",
+                "title": "Revenue by state",
+                "type": "map"
+              },
+              {
+                "dimensions": [
+                  "orders.created_at",
+                  "orders.quantity",
+                  "products.category"
+                ],
+                "filters": [],
+                "id": "total_order_amount_vs_discount_given",
+                "layout": {
+                  "height": 8,
+                  "width": 24,
+                  "x": 0,
+                  "y": 18
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.total",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  },
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.discount",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  },
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "orders",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:19"
+                },
+                "sort": [],
+                "source_type": "scatter",
+                "title": "Total order amount vs. discount given",
+                "type": "scatter"
+              },
+              {
+                "dimensions": [
+                  "orders_plus_people.age",
+                  "products.category"
+                ],
+                "filters": [],
+                "id": "product_category_orders_per_age",
+                "layout": {
+                  "height": 6,
+                  "width": 24,
+                  "x": 0,
+                  "y": 26
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "orders_plus_people",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:5"
+                },
+                "sort": [],
+                "source_type": "bar",
+                "title": "Product category orders per age",
+                "type": "column"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "heading_20",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 32
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:20"
+                },
+                "sort": [],
+                "source_type": "heading",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "text_21",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 33
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:21"
+                },
+                "sort": [],
+                "source_type": "text",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "average_product_rating",
+                "layout": {
+                  "height": 7,
+                  "width": 10,
+                  "x": 0,
+                  "y": 34
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "avg",
+                      "dataset": "products",
+                      "expr": {
+                        "field": "products.rating",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:3"
+                },
+                "sort": [],
+                "source_type": "gauge",
+                "title": "Average product rating",
+                "type": "gauge"
+              },
+              {
+                "dimensions": [
+                  "products.rating",
+                  "products.category"
+                ],
+                "filters": [
+                  {
+                    "cmp": "ne",
+                    "field": "products.title",
+                    "op": "compare",
+                    "value": {
+                      "op": "literal",
+                      "value": "Incredible Aluminum Knife"
+                    }
+                  }
+                ],
+                "id": "customer_satisfaction_per_category",
+                "layout": {
+                  "height": 7,
+                  "width": 14,
+                  "x": 10,
+                  "y": 34
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "orders",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:22"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "products.rating"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "bar",
+                "title": "Customer satisfaction per category",
+                "type": "column"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "end": -1,
+                    "field": "feedback.date_received",
+                    "op": "relative_period",
+                    "period": "month",
+                    "start": -12
+                  }
+                ],
+                "id": "customer_survey_responses",
+                "layout": {
+                  "height": 10,
+                  "width": 24,
+                  "x": 0,
+                  "y": 41
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:25"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "feedback.date_received"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "table",
+                "title": "Customer survey responses",
+                "type": "table"
+              }
+            ]
+          },
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "website_analysis",
+            "name": "Website Analysis",
+            "ordinal": 2,
+            "origin": {
+              "key": "tab:3"
+            },
+            "slicers": [
+              {
+                "field": "accounts.created_at",
+                "id": "date_range",
+                "mode": "relative_date",
+                "title": "Date Range"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "heading_23",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 0
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:23"
+                },
+                "sort": [],
+                "source_type": "heading",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "text_24",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 1
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:24"
+                },
+                "sort": [],
+                "source_type": "text",
+                "type": "text"
+              },
+              {
+                "dimensions": [
+                  "analytic_events.button_label",
+                  "analytic_events.event"
+                ],
+                "filters": [],
+                "id": "user_flow_diagram",
+                "layout": {
+                  "height": 7,
+                  "width": 24,
+                  "x": 0,
+                  "y": 2
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "analytic_events",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:30"
+                },
+                "sort": [],
+                "source_type": "sankey",
+                "title": "User flow diagram",
+                "type": "other"
+              },
+              {
+                "dimensions": [
+                  "analytic_events.button_label"
+                ],
+                "filters": [],
+                "id": "checkout_funnel",
+                "layout": {
+                  "height": 7,
+                  "width": 14,
+                  "x": 0,
+                  "y": 9
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "analytic_events",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:26"
+                },
+                "sort": [],
+                "source_type": "funnel",
+                "title": "Checkout funnel",
+                "type": "funnel"
+              },
+              {
+                "dimensions": [
+                  "analytic_events.button_label",
+                  "analytic_events.timestamp"
+                ],
+                "filters": [],
+                "id": "number_of_subscriptions",
+                "layout": {
+                  "height": 7,
+                  "width": 10,
+                  "x": 14,
+                  "y": 9
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "count_rows",
+                      "dataset": "analytic_events",
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:27"
+                },
+                "sort": [],
+                "source_type": "area",
+                "title": "Number of subscriptions",
+                "type": "area"
+              },
+              {
+                "dimensions": [
+                  "accounts.created_at"
+                ],
+                "filters": [],
+                "id": "subscription_seats_over_time",
+                "layout": {
+                  "height": 7,
+                  "width": 14,
+                  "x": 0,
+                  "y": 16
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "accounts",
+                      "expr": {
+                        "field": "accounts.seats",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    }
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:34"
+                },
+                "sort": [],
+                "source_type": "waterfall",
+                "title": "Subscription seats over time",
+                "type": "waterfall"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "end": -1,
+                    "field": "accounts.created_at",
+                    "op": "relative_period",
+                    "period": "month",
+                    "start": -12
+                  }
+                ],
+                "id": "most_recent_subscription",
+                "layout": {
+                  "height": 6,
+                  "width": 10,
+                  "x": 14,
+                  "y": 16
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:28"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "accounts.created_at"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "object",
+                "title": "Most recent subscription",
+                "type": "table"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "link_29",
+                "layout": {
+                  "height": 1,
+                  "width": 10,
+                  "x": 14,
+                  "y": 22
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:29"
+                },
+                "sort": [],
+                "source_type": "link",
+                "type": "other"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "heading_33",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 23
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:33"
+                },
+                "sort": [],
+                "source_type": "heading",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "text_32",
+                "layout": {
+                  "height": 1,
+                  "width": 24,
+                  "x": 0,
+                  "y": 24
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:32"
+                },
+                "sort": [],
+                "source_type": "text",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "iframe_31",
+                "layout": {
+                  "height": 10,
+                  "width": 24,
+                  "x": 0,
+                  "y": 25
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:31"
+                },
+                "sort": [],
+                "source_type": "iframe",
+                "type": "other"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "views": 0
+        }
+      },
+      {
+        "description": "Revenue and orders at a glance.",
+        "filters": [],
+        "id": "sales_overview",
+        "name": "Sales overview",
+        "origin": {
+          "key": "dashboard:2"
+        },
+        "pages": [
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "overview",
+            "name": "Overview",
+            "ordinal": 0,
+            "origin": {
+              "key": "tab:4"
+            },
+            "slicers": [
+              {
+                "field": "products.category",
+                "id": "category",
+                "mode": "multi",
+                "title": "Category"
+              },
+              {
+                "field": "orders.created_at",
+                "id": "order_date",
+                "mode": "relative_date",
+                "title": "Order date"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "revenue",
+                "layout": {
+                  "height": 3,
+                  "width": 6,
+                  "x": 0,
+                  "y": 0
+                },
+                "measures": [
+                  {
+                    "metric": "revenue_2"
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:37"
+                },
+                "sort": [],
+                "source_type": "scalar",
+                "title": "Revenue",
+                "type": "card"
+              },
+              {
+                "dimensions": [
+                  "products.category"
+                ],
+                "filters": [],
+                "id": "revenue_by_category",
+                "layout": {
+                  "height": 6,
+                  "width": 12,
+                  "x": 6,
+                  "y": 0
+                },
+                "measures": [
+                  {
+                    "metric": "revenue_2"
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:38"
+                },
+                "sort": [],
+                "source_type": "bar",
+                "title": "Revenue by category",
+                "type": "column"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "text_39",
+                "layout": {
+                  "height": 3,
+                  "width": 6,
+                  "x": 0,
+                  "y": 3
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:39"
+                },
+                "sort": [],
+                "source_type": "text",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "orders",
+            "name": "Orders",
+            "ordinal": 1,
+            "origin": {
+              "key": "tab:5"
+            },
+            "slicers": [],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "recent_orders",
+                "layout": {
+                  "height": 8,
+                  "width": 24,
+                  "x": 0,
+                  "y": 0
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:40"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "orders.created_at"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "table",
+                "title": "Recent orders",
+                "top_n": {
+                  "n": 10
+                },
+                "type": "table"
+              },
+              {
+                "dimensions": [
+                  "people.source"
+                ],
+                "filters": [],
+                "id": "orders_by_customer_source",
+                "layout": {
+                  "height": 6,
+                  "width": 12,
+                  "x": 0,
+                  "y": 8
+                },
+                "measures": [
+                  {
+                    "metric": "order_count"
+                  }
+                ],
+                "origin": {
+                  "key": "dashcard:41"
+                },
+                "sort": [],
+                "source_type": "row",
+                "title": "Orders by customer source",
+                "type": "bar"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "customer_lifetime_value",
+                "layout": {
+                  "height": 6,
+                  "width": 12,
+                  "x": 12,
+                  "y": 8
+                },
+                "measures": [],
+                "origin": {
+                  "key": "dashcard:42"
+                },
+                "sort": [],
+                "source_type": "table",
+                "title": "Customer lifetime value",
+                "type": "table"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "views": 0
+        }
+      }
+    ]
+  }
+}
+

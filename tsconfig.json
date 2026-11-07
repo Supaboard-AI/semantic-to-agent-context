@@ -24,6 +24,15 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
   },
-  "include": ["core", "platforms", "context-builder", "exporters", "cli", "scripts", "tests"],
+  "include": [
+    "core",
+    "platforms",
+    "context-builder",
+    "exporters",
+    "cli",
+    "scripts",
+    "tests",
+    "benchmark"
+  ],
   "exclude": ["**/node_modules", "fixtures"]
 }

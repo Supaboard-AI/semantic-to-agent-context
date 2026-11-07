@@ -11,7 +11,8 @@
     "platforms/*",
     "context-builder",
     "exporters/*",
-    "cli"
+    "cli",
+    "benchmark"
   ],
   "scripts": {
     "s2ac": "bun cli/src/main.ts",
@@ -23,7 +24,8 @@
     "check:determinism": "bun scripts/check-determinism.ts",
     "gen:ir-spec": "bun scripts/generate-ir-spec.ts",
     "gen:golden": "bun scripts/generate-golden.ts",
-    "ci": "bun run typecheck && bun run lint && bun run test && bun run check:determinism"
+    "ci": "bun run typecheck && bun run lint && bun run test && bun run check:determinism",
+    "bench": "bun benchmark/src/run.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",

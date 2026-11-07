@@ -14,7 +14,7 @@ One row per product in the catalog.
 | --- | --- | --- | --- |
 | `id` | integer |  | primary key |
 | `title` | string |  | title |
-| `category` | string | One of Doohickey, Gadget, Gizmo or Widget. | category |
+| `category` | string | One of Doohickey, Gadget, Gizmo or Widget. | category; values: Doohickey, Gadget, Gizmo, Widget |
 | `vendor` | string |  | company |
 | `price` | decimal |  | currency |
 | `rating` | decimal |  | score |

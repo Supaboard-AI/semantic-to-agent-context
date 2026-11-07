@@ -1,0 +1,14 @@
+{
+  "name": "@s2ac/benchmark",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Measures whether s2ac context makes agents answer correctly (docs/plans/benchmark.md)",
+  "type": "module",
+  "dependencies": {
+    "@s2ac/context-builder": "workspace:*",
+    "@s2ac/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@duckdb/node-api": "1.5.6-r.1"
+  }
+}

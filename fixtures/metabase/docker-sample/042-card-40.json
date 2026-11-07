@@ -1,0 +1,35 @@
+{
+  "id": 40,
+  "name": "Revenue",
+  "description": "Total billed amount of all orders, including tax.",
+  "type": "metric",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "source-table": 2,
+      "aggregation": [
+        [
+          "sum",
+          [
+            "field",
+            5,
+            {
+              "base-type": "type/Float"
+            }
+          ]
+        ]
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "sum",
+      "display_name": "Sum of Total",
+      "base_type": "type/Float"
+    }
+  ]
+}

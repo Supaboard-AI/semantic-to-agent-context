@@ -1,0 +1,3 @@
+{
+  "query": "SELECT\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month') AS \"CREATED_AT\",\n  COUNT(*) AS \"count\"\nFROM\n  \"ORDERS\"\nWHERE\n  (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(\n      DATETIME(DATETIME('now'), '-3 years'),\n      'start of year'\n    )\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(\n      DATETIME(DATETIME('now'), '+1 years'),\n      'start of year'\n    )\n  )\nGROUP BY\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month')\nORDER BY\n  DATE(\"ORDERS\".\"CREATED_AT\", 'start of month') ASC"
+}

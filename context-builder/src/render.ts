@@ -13,7 +13,6 @@ import {
 } from "@s2ac/core";
 import { byteLength, checkBudgets, estimateTokens } from "./budget.ts";
 import {
-  domainPath,
   entityPath,
   examplePath,
   GLOSSARY_PATH,
@@ -72,7 +71,14 @@ export function renderContext(input: RenderInput): Map<string, string> {
 
   for (const view of views) {
     const model = view.model.id;
-    files.push({ path: domainPath(model), kind: "domain", id: model, text: renderDomain(view) });
+    for (const domain of view.domains) {
+      files.push({
+        path: domain.path,
+        kind: "domain",
+        id: domain.id,
+        text: renderDomain(view, domain),
+      });
+    }
     for (const d of view.datasets) {
       files.push({
         path: entityPath(model, d.id),

@@ -76,9 +76,9 @@ export function parseConfig(raw: unknown, configDir: string, file = "config"): C
 
   if (raw["version"] !== 1) issue("version", "must be 1");
 
-  const output = {
+  const output: Config["output"] = {
     dir: resolve(configDir, DEFAULT_OUTPUT_DIR),
-    profile: "default" as ProfileId,
+    profile: "default",
   };
   const rawOutput = raw["output"];
   if (rawOutput !== undefined) {
@@ -154,27 +154,40 @@ function parseSource(
     else input = { kind: "api", url: url.href };
   }
 
-  const credentials: Record<string, CredentialRef> = {};
-  const rawCredentials = raw["credentials"];
-  if (rawCredentials !== undefined) {
-    if (!isRecord(rawCredentials)) fail("credentials", "expected a mapping of name: { env: VAR }");
-    else {
-      for (const [name, ref] of Object.entries(rawCredentials)) {
-        const at = `credentials.${name}`;
-        if (!isRecord(ref) || Object.keys(ref).join() !== "env") {
-          fail(
-            at,
-            "inline credentials are not allowed; reference an environment variable: { env: VAR }",
-          );
-        } else if (typeof ref["env"] !== "string" || !ENV_NAME_PATTERN.test(ref["env"])) {
-          fail(`${at}.env`, "expected an environment variable name such as METABASE_API_KEY");
-        } else credentials[name] = { env: ref["env"] };
-      }
-    }
-  }
+  const credentials = parseCredentials(raw["credentials"], `${path}.credentials`, issue);
+  if (credentials === undefined) ok = false;
 
-  if (!ok || input === undefined) return undefined;
+  if (!ok || input === undefined || credentials === undefined) return undefined;
   return { id: id as string, platform: platform as PlatformId, input, credentials };
+}
+
+/** `{name: {env: VAR}}`; inline values are rejected. Undefined (with issues) when invalid. */
+function parseCredentials(
+  raw: unknown,
+  path: string,
+  issue: (path: string, message: string) => void,
+): Record<string, CredentialRef> | undefined {
+  const credentials: Record<string, CredentialRef> = {};
+  if (raw === undefined) return credentials;
+  if (!isRecord(raw)) {
+    issue(path, "expected a mapping of name: { env: VAR }");
+    return undefined;
+  }
+  let ok = true;
+  for (const [name, ref] of Object.entries(raw)) {
+    const at = `${path}.${name}`;
+    if (!isRecord(ref) || Object.keys(ref).join() !== "env") {
+      issue(
+        at,
+        "inline credentials are not allowed; reference an environment variable: { env: VAR }",
+      );
+      ok = false;
+    } else if (typeof ref["env"] !== "string" || !ENV_NAME_PATTERN.test(ref["env"])) {
+      issue(`${at}.env`, "expected an environment variable name such as METABASE_API_KEY");
+      ok = false;
+    } else credentials[name] = { env: ref["env"] };
+  }
+  return ok ? credentials : undefined;
 }
 
 /** Returns the parsed URL, or an error message. */

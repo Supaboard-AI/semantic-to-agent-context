@@ -1,0 +1,3 @@
+{
+  "query": "SELECT\n  COUNT(*) AS \"count\"\nFROM\n  \"ORDERS\""
+}

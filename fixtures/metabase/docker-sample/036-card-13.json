@@ -1,0 +1,123 @@
+{
+  "id": 13,
+  "name": "Revenue by product category",
+  "description": "Monthly revenue broken down by products",
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "metric",
+          9
+        ],
+        [
+          "avg",
+          [
+            "field",
+            5,
+            {
+              "base-type": "type/Float"
+            }
+          ]
+        ],
+        [
+          "max",
+          [
+            "field",
+            5,
+            {
+              "base-type": "type/Float"
+            }
+          ]
+        ],
+        [
+          "sum",
+          [
+            "field",
+            3,
+            {
+              "base-type": "type/Float"
+            }
+          ]
+        ]
+      ],
+      "breakout": [
+        [
+          "field",
+          13,
+          {
+            "temporal-unit": "month",
+            "base-type": "type/DateTime",
+            "original-temporal-unit": "quarter"
+          }
+        ],
+        [
+          "field",
+          18,
+          {
+            "base-type": "type/Text",
+            "source-field": 14
+          }
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "time-interval",
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime"
+          }
+        ],
+        -4,
+        "month"
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "CREATED_AT",
+      "display_name": "Created At: Month",
+      "description": "The date and time an order was submitted.",
+      "base_type": "type/DateTime",
+      "semantic_type": "type/CreationTimestamp"
+    },
+    {
+      "name": "CATEGORY",
+      "display_name": "Product → Category",
+      "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+      "base_type": "type/Text",
+      "semantic_type": "type/Category"
+    },
+    {
+      "name": "sum",
+      "display_name": "Sum of Total",
+      "base_type": "type/Float",
+      "semantic_type": null
+    },
+    {
+      "name": "avg",
+      "display_name": "Average of Total",
+      "base_type": "type/Float",
+      "semantic_type": null
+    },
+    {
+      "name": "max",
+      "display_name": "Max of Total",
+      "base_type": "type/Float",
+      "semantic_type": null
+    },
+    {
+      "name": "sum_2",
+      "display_name": "Sum of Discount",
+      "base_type": "type/Float",
+      "semantic_type": "type/Discount"
+    }
+  ]
+}

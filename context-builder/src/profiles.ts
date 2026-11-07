@@ -36,10 +36,12 @@ const DEFAULT_BUDGETS: Profile["budgets"] = {
 
 export const PROFILES: Readonly<Record<ProfileId, Profile>> = {
   default: { id: "default", budgets: DEFAULT_BUDGETS, glossaryTitle: "Glossary" },
-  // Each metric file becomes one Supaboard knowledge doc; ≤ ~1.5 KB survives its re-chunking.
+  // Each metric file becomes one Supaboard knowledge doc. mem1 chunks it per heading (≤ ~2 KB per
+  // chunk) and gives every chunk a header and a summary of the whole doc, so the default budget
+  // holds (ADR-14, checked against mem1's ingest code 2026-10-23).
   supaboard: {
     id: "supaboard",
-    budgets: { ...DEFAULT_BUDGETS, metric: 1536 },
+    budgets: DEFAULT_BUDGETS,
     glossaryTitle: "Terms and synonyms",
   },
 };

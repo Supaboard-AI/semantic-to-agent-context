@@ -33,7 +33,7 @@ export function renderMetric(view: ModelView, metric: Metric): string {
     .filter((q) => q.metrics.includes(metric.id))
     .map((q) => view.exampleLink(path, q));
   const facts = [
-    `- Domain: ${view.domainLink(path)}${home ? ` · defined on ${view.entityLink(path, home)}` : ""}`,
+    `- Domain: ${view.domainLink(path, metric)}${home ? ` · defined on ${view.entityLink(path, home)}` : ""}`,
     ...(metric.datatype || metric.format
       ? [`- Type: ${[metric.datatype, metric.format].filter(Boolean).join(" · ")}`]
       : []),

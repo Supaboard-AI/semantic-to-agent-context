@@ -1,29 +1,36 @@
-/** `domains/<model>.md`: one domain per source model in v0 (docs/plans/context-builder.md §4). */
+/**
+ * `domains/<model>.md`, or `domains/<model>/<domain>.md` for each domain of a split model
+ * (docs/plans/context-builder.md §4).
+ */
 import { sortBy } from "@s2ac/core";
-import { domainPath } from "../layout.ts";
 import { anchor, cell, compactJson, table } from "../md.ts";
-import type { ModelView } from "./common.ts";
+import type { DomainView, ModelView } from "./common.ts";
 
-export function renderDomain(view: ModelView): string {
+export function renderDomain(view: ModelView, domain: DomainView): string {
   const { model } = view;
-  const path = domainPath(model.id);
-  const sources = sortBy(model.datasources, (d) => d.id).map((d) => {
+  const { path } = domain;
+  const inDomain = new Set(domain.datasets.map((d) => d.id));
+  const used = new Set(domain.datasets.map((d) => d.binding.datasource));
+  const datasources = domain.partial
+    ? model.datasources.filter((d) => used.has(d.id))
+    : model.datasources;
+  const sources = sortBy(datasources, (d) => d.id).map((d) => {
     const location = [d.database, d.schema].filter(Boolean).join(".");
     return `${d.name} (${[d.kind, ...(location ? [`\`${location}\``] : []), d.mode].join(", ")})`;
   });
 
   const parts = [
-    anchor(model.id),
-    `# Domain: ${model.name} (\`${model.id}\`)`,
-    ...(model.description ? [model.description] : []),
+    anchor(domain.anchor),
+    `# Domain: ${domain.name} (\`${domain.id}\`)`,
+    ...(model.description && !domain.partial ? [model.description] : []),
     [
-      `- Source: ${view.platform}`,
+      `- Source: ${view.platform}${domain.partial ? `, model ${model.name} (\`${model.id}\`), one of ${view.domains.length} domains` : ""}`,
       ...(sources.length > 0 ? [`- Data sources: ${sources.join("; ")}`] : []),
     ].join("\n"),
     "## Entities",
     table(
       ["Entity", "Description", "Key"],
-      view.datasets.map((d) => [
+      domain.datasets.map((d) => [
         `${view.entityLink(path, d)} \`${d.id}\``,
         cell(d.description),
         d.primary_key.join(", "),
@@ -31,12 +38,14 @@ export function renderDomain(view: ModelView): string {
     ),
   ];
 
-  const joins = view.joins();
+  const joins = view
+    .joins()
+    .filter((r) => !domain.partial || inDomain.has(r.from) || inDomain.has(r.to));
   if (joins.length > 0) {
     parts.push("## Joins", joins.map((r) => `- ${view.joinText(path, r)}`).join("\n"));
   }
 
-  const metrics = view.metrics.filter((m) => m.variant_of === undefined);
+  const metrics = domain.metrics.filter((m) => m.variant_of === undefined);
   if (metrics.length > 0) {
     parts.push(
       "## Metrics",
@@ -56,7 +65,12 @@ export function renderDomain(view: ModelView): string {
     );
   }
 
-  const filters = sortBy(model.named_filters, (f) => f.id);
+  // A filter on no dataset is listed in the first domain.
+  const filters = sortBy(model.named_filters, (f) => f.id).filter(
+    (f) =>
+      !domain.partial ||
+      (f.dataset === undefined ? domain === view.domains[0] : inDomain.has(f.dataset)),
+  );
   if (filters.length > 0) {
     parts.push(
       "## Named filters",
@@ -70,10 +84,10 @@ export function renderDomain(view: ModelView): string {
   }
 
   // One line each; the query lives in the example's own file, so the domain stays an index.
-  if (view.examples.length > 0) {
+  if (domain.examples.length > 0) {
     parts.push(
       "## Examples",
-      view.examples
+      domain.examples
         .map((q) => {
           const uses = view.exampleUses(path, q);
           return `- ${view.exampleLink(path, q)}${uses ? `: ${uses}` : ""}`;

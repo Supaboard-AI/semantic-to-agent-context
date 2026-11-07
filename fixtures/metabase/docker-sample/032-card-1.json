@@ -1,0 +1,173 @@
+{
+  "id": 1,
+  "name": "Orders + People",
+  "description": "Sample orders joined with products",
+  "type": "model",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "joins": [
+        {
+          "alias": "People - User",
+          "fields": [
+            [
+              "field",
+              7,
+              {
+                "base-type": "type/Text",
+                "join-alias": "People - User"
+              }
+            ],
+            [
+              "field",
+              1,
+              {
+                "base-type": "type/Text",
+                "join-alias": "People - User"
+              }
+            ]
+          ],
+          "strategy": "left-join",
+          "condition": [
+            "=",
+            [
+              "field",
+              11,
+              {
+                "base-type": "type/Integer"
+              }
+            ],
+            [
+              "field",
+              4,
+              {
+                "base-type": "type/BigInteger",
+                "join-alias": "People - User"
+              }
+            ]
+          ],
+          "source-table": 1
+        }
+      ],
+      "expressions": {
+        "Age": [
+          "datetime-diff",
+          [
+            "field",
+            12,
+            {
+              "base-type": "type/Date",
+              "join-alias": "People - User"
+            }
+          ],
+          [
+            "now"
+          ],
+          "year"
+        ]
+      },
+      "source-table": 2
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "ID",
+      "display_name": "ID",
+      "description": "This is a unique ID for the product. It is also called the “Invoice number” or “Confirmation number” in customer facing emails and screens.",
+      "base_type": "type/BigInteger",
+      "semantic_type": "type/PK",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "USER_ID",
+      "display_name": "User ID",
+      "description": "The id of the user who made this order. Note that in some cases where an order was created on behalf of a customer who phoned the order in, this might be the employee who handled the request.",
+      "base_type": "type/Integer",
+      "semantic_type": "type/FK",
+      "fk_target_field_id": 4
+    },
+    {
+      "name": "PRODUCT_ID",
+      "display_name": "Product ID",
+      "description": "The product ID. This is an internal identifier for the product, NOT the SKU.",
+      "base_type": "type/Integer",
+      "semantic_type": "type/FK",
+      "fk_target_field_id": 8
+    },
+    {
+      "name": "SUBTOTAL",
+      "display_name": "Subtotal",
+      "description": "The raw, pre-tax cost of the order. Note that this might be different in the future from the product price due to promotions, credits, etc.",
+      "base_type": "type/Float",
+      "semantic_type": "type/Currency",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "TAX",
+      "display_name": "Tax",
+      "description": "This is the amount of local and federal taxes that are collected on the purchase. Note that other governmental fees on some products are not included here, but instead are accounted for in the subtotal.",
+      "base_type": "type/Float",
+      "semantic_type": "type/Currency",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "TOTAL",
+      "display_name": "Total",
+      "description": "The total billed amount.",
+      "base_type": "type/Float",
+      "semantic_type": "type/Currency",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "DISCOUNT",
+      "display_name": "Discount",
+      "description": "Discount amount.",
+      "base_type": "type/Float",
+      "semantic_type": "type/Discount",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "CREATED_AT",
+      "display_name": "Created At",
+      "description": "The date and time an order was submitted.",
+      "base_type": "type/DateTime",
+      "semantic_type": "type/CreationTimestamp",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "QUANTITY",
+      "display_name": "Quantity",
+      "description": "Number of products bought.",
+      "base_type": "type/Integer",
+      "semantic_type": "type/Quantity",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "Age",
+      "display_name": "Age",
+      "description": "Age of the customer in years.",
+      "base_type": "type/BigInteger",
+      "semantic_type": "type/Quantity"
+    },
+    {
+      "name": "EMAIL",
+      "display_name": "Customer Email",
+      "description": "The contact email for the account.",
+      "base_type": "type/Text",
+      "semantic_type": "type/Email",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "STATE",
+      "display_name": "State",
+      "description": "The state or province of the account’s billing address.",
+      "base_type": "type/Text",
+      "semantic_type": "type/State",
+      "fk_target_field_id": null
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { coverageReport } from "../driver.ts";
-import type { MetricExpr, Predicate, RowExpr } from "../ir.ts";
+import { IR_VERSION, type MetricExpr, type Predicate, type RowExpr } from "../ir.ts";
 import { buildContext } from "../pipeline.ts";
 import { metric, salesModel } from "../testing/index.ts";
 import { validateModel } from "../validate.ts";
@@ -140,9 +140,9 @@ describe("selection and rendering", () => {
 
   test("output is clean, versioned and deterministic", () => {
     const all = renderIrSpec("all");
-    expect(all.startsWith(`# IR spec\n\nVersion ${IR_SPEC_VERSION} (metric IR version 1).`)).toBe(
-      true,
-    );
+    expect(
+      all.startsWith(`# IR spec\n\nVersion ${IR_SPEC_VERSION} (metric IR version ${IR_VERSION}).`),
+    ).toBe(true);
     expect(all).not.toContain("{{");
     expect(all).not.toContain("ir:metric");
     expect(all).not.toContain("<!--");

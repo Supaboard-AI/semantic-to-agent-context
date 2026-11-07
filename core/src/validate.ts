@@ -156,7 +156,13 @@ class Validator {
     };
 
     records(m["datasources"], "$.datasources");
+    const domain = (r: Record<string, unknown>, at: string) => {
+      if (r["domain"] !== undefined && (typeof r["domain"] !== "string" || r["domain"] === "")) {
+        this.error(`${at}.domain`, "required", "must be a non-empty string");
+      }
+    };
     records(m["datasets"], "$.datasets", (d, at) => {
+      domain(d, at);
       lists(d, at, ["primary_key", "expressions", "tags"]);
       list(d["unique_keys"], `${at}.unique_keys`).forEach((k, i) => {
         list(k, `${at}.unique_keys[${i}]`);
@@ -164,6 +170,12 @@ class Validator {
       rec(d["binding"], `${at}.binding`);
       records(d["fields"], `${at}.fields`, (f, fat) => {
         lists(f, fat, ["expressions"]);
+        if (f["sample_values"] !== undefined) {
+          list(f["sample_values"], `${fat}.sample_values`).forEach((v, i) => {
+            if (typeof v !== "string")
+              this.error(`${fat}.sample_values[${i}]`, "required", "must be a string");
+          });
+        }
         rec(f["binding"], `${fat}.binding`);
         optRec(f, fat, "ir");
       });
@@ -175,6 +187,7 @@ class Validator {
       lists(r, at, ["from_columns", "to_columns"]);
     });
     records(m["metrics"], "$.metrics", (x, at) => {
+      domain(x, at);
       lists(x, at, ["expressions", "tags"]);
       records(x["variants"], `${at}.variants`);
       rec(x["ir"], `${at}.ir`);
@@ -202,6 +215,9 @@ class Validator {
       lists(q, at, ["metrics", "dimensions"]);
     });
     records(m["custom_extensions"], "$.custom_extensions");
+    if (m["glossary"] !== undefined) {
+      records(m["glossary"], "$.glossary", (g, at) => lists(g, at, ["synonyms"]));
+    }
     if (rec(m["security"], "$.security")) {
       records(m["security"]["roles"], "$.security.roles", (role, at) => {
         records(role["row_filters"], `${at}.row_filters`, (f, fat) => {
@@ -761,8 +777,17 @@ class Validator {
       case "relative_period":
         this.fieldRef(p.field, `${at}.field`);
         if (!has(TIME_PERIODS, p.period)) this.error(`${at}.period`, "ir_shape", "unknown period");
-        if (!Number.isInteger(p.start) || !Number.isInteger(p.end) || p.start > p.end) {
-          this.error(`${at}.start`, "ir_shape", "start and end must be integers with start ≤ end");
+        if (
+          (p.start === undefined && p.end === undefined) ||
+          (p.start !== undefined && !Number.isInteger(p.start)) ||
+          (p.end !== undefined && !Number.isInteger(p.end)) ||
+          (p.start !== undefined && p.end !== undefined && p.start > p.end)
+        ) {
+          this.error(
+            `${at}.start`,
+            "ir_shape",
+            "start and end must be integers with start ≤ end, and at least one is set",
+          );
         }
         return;
       case "and":

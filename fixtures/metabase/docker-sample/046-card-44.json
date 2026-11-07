@@ -1,0 +1,48 @@
+{
+  "id": 44,
+  "name": "Large orders in the last 30 days",
+  "description": null,
+  "type": "metric",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "count"
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "and",
+        [
+          "segment",
+          1
+        ],
+        [
+          "time-interval",
+          [
+            "field",
+            13,
+            {
+              "base-type": "type/DateTime"
+            }
+          ],
+          -30,
+          "day"
+        ]
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "count",
+      "display_name": "Count",
+      "base_type": "type/Integer",
+      "semantic_type": "type/Quantity"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": 10,
+  "name": "Orders according to sources per quarter",
+  "description": "Orders placed per quarter broken down by source and formatted to highlight best and worst quarters",
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "metric",
+          9
+        ]
+      ],
+      "breakout": [
+        [
+          "field",
+          30,
+          {
+            "base-type": "type/Text",
+            "source-field": 11
+          }
+        ],
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime",
+            "temporal-unit": "quarter"
+          }
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "time-interval",
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime"
+          }
+        ],
+        -2,
+        "year",
+        {
+          "include-current": true
+        }
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "SOURCE",
+      "description": "The channel through which we acquired this user. Valid values include: Affiliate, Facebook, Google, Organic and Twitter"
+    },
+    {
+      "name": "CREATED_AT",
+      "description": "The date and time an order was submitted."
+    },
+    {
+      "name": "sum"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": 45,
+  "name": "Customer lifetime value",
+  "description": "Total spend per customer.",
+  "type": "model",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "native",
+    "native": {
+      "query": "SELECT \"USER_ID\", SUM(\"TOTAL\") AS \"LIFETIME_VALUE\"\nFROM \"PUBLIC\".\"ORDERS\"\nGROUP BY \"USER_ID\""
+    }
+  },
+  "view_count": 0
+}

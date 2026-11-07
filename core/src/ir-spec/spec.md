@@ -421,12 +421,18 @@ Keeps rows whose date or datetime `field` falls in whole `period`s `start` … `
 - It is relative to **when the query runs**. It ignores the question's filters and grouping, unlike the `time` transforms, which follow each cell's dates.
 - "Today" is in the reporting time zone of the source tool. If you don't know it, say which time zone you assumed.
 - Bounds are period starts: `field ≥ start of period start` and `field < start of period end + 1`. For a datetime field this keeps the whole of the last day.
+- `start` or `end` may be missing, which leaves that side **open**: drop that half of the condition. At least one is set.
 - Weeks start on the target's default first day (Postgres: Monday; MongoDB `$dateTrunc`: Sunday unless `startOfWeek` is set). If the user cares, ask.
 
 ```json ir:predicate
 {"op":"relative_period","field":"calendar.date","period":"day","start":-30,"end":-1}
 ```
 Reads as: the 30 days before today, without today.
+
+```json ir:predicate
+{"op":"relative_period","field":"calendar.date","period":"month","end":-1}
+```
+Reads as: any date before the current month (`end` only, so there is no lower bound).
 
 | Phrase (e.g. Metabase) | `start` | `end` |
 |---|---|---|
@@ -435,6 +441,8 @@ Reads as: the 30 days before today, without today.
 | this month | `0` | `0` |
 | previous quarter | `-1` | `-1` |
 | next 3 months | `1` | `3` |
+| on or after 30 days ago (`>= relative-datetime -30 day`) | `-30` | – |
+| before this month (`< relative-datetime 0 month`) | – | `-1` |
 
 SQL (Postgres; use the dialect's `DATEADD`/`DATE_ADD` elsewhere):
 ```sql

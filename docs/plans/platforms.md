@@ -139,7 +139,7 @@ Written with each driver's item:
 
 ## 9. Metabase (item 6)
 
-**Package:** `@s2ac/metabase` (`platforms/metabase/src`: `api.ts`, `extract.ts`, `mbql.ts`, `normalize.ts`). **Status:** v0 implemented 2026-10-23 and tested on a hand-written sample; not yet run against a real Metabase. Research: [research/platforms/metabase.md](../research/platforms/metabase.md).
+**Package:** `@s2ac/metabase` (`platforms/metabase/src`: `api.ts`, `extract.ts`, `mbql.ts`, `normalize.ts`). **Status:** done 2026-11-07. v0 implemented 2026-10-23; Data Studio, presentation, relative dates and the Mongo test added 2026-11-06; field values, domains by database and a real capture from Metabase 0.65 in Docker added 2026-11-07. Tested on a hand-written sample; one run against Metabase Cloud (2026-10-23). Research: [research/platforms/metabase.md](../research/platforms/metabase.md).
 
 Metabase is the first platform working end to end (build order, 2026-10-23). The target is plan 7's hand-built fixture, `core/src/testing/metabase-sample.ts`: the driver's model for the Sample Database must equal it.
 
@@ -153,13 +153,17 @@ Metabase is the first platform working end to end (build order, 2026-10-23). The
 |---|---|---|
 | `GET /api/database` | Data sources | `{data, total}`; a bare array on old versions is accepted |
 | `GET /api/database/:id/metadata` | Tables, fields, foreign keys | One per database. A failure becomes a coverage gap and the other databases still load |
+| `GET /api/field/:id/values` | `Field.sample_values` | Only fields with `has_field_values: "list"` on visible tables; sensitive and retired fields are never asked for. At most 20 values kept, as text; more becomes a `values_capped` note |
 | `GET /api/segment` | Named filters | |
 | `GET /api/card?f=all` | Metrics, models, questions | Archived cards are dropped |
-| `GET /api/card/:id?legacy-mbql=true` | MBQL 4 for a card stored as MBQL 5 | Only for cards whose query has `stages` |
-| `POST /api/dataset/native` | Compiled SQL (or a Mongo pipeline) for an MBQL card | Read-only despite the POST; the kit retries it only on 429/503 |
+| `GET /api/measure` | Data Studio measures (0.59+) | Bare array, unarchived. Definitions are MBQL 5 only |
+| `GET /api/glossary` | Glossary terms (0.59+) | `{data, can_write}`; creators dropped. A 404 on both Data Studio calls is one `no_data_studio` note |
+| `GET /api/card/:id?legacy-mbql=true` | MBQL 4 for a card stored as MBQL 5 | Only metrics, models, and questions that aggregate a metric card |
+| `POST /api/dataset/native` | Compiled SQL (or a Mongo pipeline) for an MBQL card or a measure | Read-only despite the POST; the kit retries it only on 429/503 |
+| `GET /api/dashboard`, `GET /api/dashboard/:id` | `extractPresentation` | Archived dashboards skipped; parameter defaults and text-card text dropped |
 
 ### Privacy: trim at the door
-Every response passes through a trim function (`api.ts`) that keeps only the fields the driver uses. That drops creators and their e-mails, database `details` (which hold connection secrets), and field values. The `RawBundle` and the saved samples therefore hold metadata only. The capture script (below) uses the same trim functions, so a captured sample can't hold more than the driver keeps.
+Every response passes through a trim function (`api.ts`) that keeps only the fields the driver uses. That drops creators and their e-mails and database `details` (which hold connection secrets). **Field values are kept** (decided 2026-11-07: this is a migration tool, so carrying real values is fine): up to 20 per `list` field, as `Field.sample_values`. The capture script (below) uses the same trim functions, so a captured sample can't hold more than the driver keeps, and it replaces field values with `value 1…n` unless run with `--keep-values`, because samples are committed.
 
 ### Mapping
 
@@ -174,31 +178,38 @@ Every response passes through a trim function (`api.ts`) that keeps only the fie
 | Card `type: "model"` | `Dataset` | Columns from `result_metadata`. A native model keeps its SQL as `native_query` (`source`) and is unbound on its data source; an MBQL model gets its compiled query (`bi_compiled`) |
 | Card `type: "metric"` | `Metric` | IR from MBQL (below). Compiled query as `native_query` (`bi_compiled`). The MBQL query, as JSON, in `expressions`. A native SQL metric is `opaque` and keeps its SQL as `native_query` (`source`). Datatype and format (`currency`, `percent`) from `result_metadata` |
 | Card `type: "question"` | `VerifiedQuery` | Only questions that aggregate a metric card (`["metric", id]`): they are worked examples of a known metric. Others are counted in one `note` |
+| Measure (0.59+) | `Metric` | Origin `measure:<id>`. MBQL 5 definition read as legacy (one stage on a table; otherwise opaque, `mbql5`), then mapped like a metric card. IDs are allocated after metric cards, so existing IDs don't move |
+| Glossary term (0.59+) | `GlossaryTerm` in `model.glossary` | Origin `glossary:<id>`; no synonyms in Metabase |
+| Dashboard | `Report` | Tabs → pages (by position; one page named after the dashboard without tabs). Dashcard → `Visual`: `display` → type (`bar` → column, `row` → bar, `scalar` → card, `smartscalar` → kpi, `pivot` → matrix, text/heading → text); a metric card or `["metric", id]` → `{metric}`, other aggregations → `{ir}`; breakout → dimensions; `order-by`/`limit` → sort/`top_n`; native cards keep only layout (`native_visual` note). Layout is the 24-column grid. Parameters → slicers when wired to a known field (`parameter_unmapped` otherwise) |
 | `view_count` | `usage.views` | All-time count; no period |
 | Official collection, or a `verified` moderation review | `certification: certified` | Pro/Enterprise features; absent on OSS |
 
 ### IDs and order
 - IDs come from `slugify(name)`, allocated in sorted order so the same instance always gets the same IDs: data sources by name; tables by schema, then name (model cards after tables, in the same namespace); fields by name within their dataset; metrics, segments and questions by name. Ties break by Metabase ID.
-- `origin.key` is `<kind>:<Metabase ID>` (`database:1`, `table:2`, `card:12`, `segment:1`). `entity_id` would be stable across instances, but not every object has one in the API.
+- `origin.key` is `<kind>:<Metabase ID>` (`database:1`, `table:2`, `field:13`, `card:12`, `segment:1`, `measure:7`, `glossary:3`); model-card columns use `column:<name>`. `normalizePresentation` resolves dashcard references through these keys. `entity_id` would be stable across instances, but not every object has one in the API.
 - One source can hold several databases. The model's name and description come from the database when there's exactly one; otherwise the name is `Metabase`.
 
 ### MBQL → IR (`mbql.ts`)
 Best effort over legacy MBQL (4). Anything not listed becomes `opaque` (whole metric) or an opaque node (part of it), with a `mb.mbql_unmapped` coverage entry.
 - **Aggregations:** `count` (no argument) → `count_rows`; `count`, `sum`, `avg`, `min`, `max`, `median` → the same; `distinct` → `count_distinct`; `percentile` → `percentile` with `p`. `count-where`, `sum-where` → an aggregate with a `filter`; `share` → `count-where` / `count`. `aggregation-options` is unwrapped. `metric` → a metric reference. `stddev`, `var` and the cumulative aggregations stay opaque until we confirm which population/sample form Metabase compiles to.
 - **Arithmetic** between aggregations or numbers: `+`, `-`, `*`, `/` (division by zero gives null, as Metabase compiles it).
-- **Filters:** `=` (several values → `in`), `!=`, `<`, `>`, `<=`, `>=`, `between`, `is-null`, `not-null`, `contains`, `starts-with`, `ends-with` (with `case-sensitive`), `and`, `or`, `not`, and `segment` (inlined from the segment's predicate). `time-interval` → `relative_period`, desugared as Metabase does: `n < 0` covers `n…-1` (`n…0` with `include-current`), `n > 0` covers `1…n` (`0…n`), and `current`/`last`/`next` are `0`/`-1`/`1`; `minute` and `hour` units stay opaque. `relative-datetime` comparisons and `relative-time-interval` are still opaque.
+- **Filters:** `=` (several values → `in`), `!=`, `<`, `>`, `<=`, `>=`, `between`, `is-null`, `not-null`, `contains`, `starts-with`, `ends-with` (with `case-sensitive`), `and`, `or`, `not`, and `segment` (inlined from the segment's predicate). `time-interval` → `relative_period`, desugared as Metabase does: `n < 0` covers `n…-1` (`n…0` with `include-current`), `n > 0` covers `1…n` (`0…n`), and `current`/`last`/`next` are `0`/`-1`/`1`; `minute` and `hour` units stay opaque. A comparison with `["relative-datetime", n, unit]` buckets the field to `unit` (Metabase's auto-bucketing), so `>= n` → `start: n`, `> n` → `start: n+1`, `<`/`<=` → `end`, `=` → `n…n`, `between` → both; `"current"` takes the field's `temporal-unit`; a field bucketed to another unit stays opaque. `relative-time-interval` (`n unit`, shifted by `offset unit`) → the `time-interval` range plus the offset, only when both units match. These follow Metabase's `desugar` source; check them on a real instance.
 - **A query filter** applies to every aggregate in the metric; on a metric reference it becomes `in_context{set_filter, intersect}`.
 - **Field references:** `["field", <id>, opts]` resolves through the field ID map; an implicit join (`source-field`) needs no extra IR, because the relationship is in the model. `["field", "<name>", opts]` resolves by column name when the source is a model card (`card__<id>`).
 - The compiled SQL is always kept, so an opaque metric still has an exact query.
 
 ### Coverage codes (prefix `mb`)
-`sensitive_field` and `hidden_table` (skipped), `mbql_unmapped` (unmapped), `native_metric` (note: kept as its query, no IR), `mbql5` (unmapped: no legacy MBQL could be fetched), `questions_skipped` (note: questions that use no metric), `compile_failed` (partial), plus the kit's HTTP entries.
+`sensitive_field` and `hidden_table` (skipped), `mbql_unmapped` (unmapped), `native_metric` (note: kept as its query, no IR), `mbql5` (unmapped: no legacy MBQL could be fetched or read), `questions_skipped` (note: questions that use no metric), `no_data_studio` (note: before 0.59), `native_visual` (note), `parameter_unmapped` (unmapped), `compile_failed` (partial), `values_capped` (note: more than 20 distinct values), `later_stages` (partial: a dashboard card's later query stages aren't mapped), plus the kit's HTTP entries.
 
 ### Saved samples
 - `fixtures/metabase/sample-database/` holds `responses.json` and trimmed response bodies for Metabase's Sample Database. The test runs `extract` on them offline (`fixtureContext`), checks `normalize` with `checkNormalize`, and compares the model with `metabaseSampleModel()`.
-- **The first version is hand-written** to the API shapes in the research doc, because it needs no running Metabase. Replace it with a capture from a real instance: `bun scripts/capture-metabase.ts <url> <out-dir>` with `METABASE_API_KEY` set records every request `extract` makes, trims each response with the driver's own trim functions, swaps the host for `http://metabase.test`, and writes the folder. Shapes the hand-written sample guessed wrong then show up as a failing test.
+- **It is hand-written** to the API shapes in the research doc, and stays: it is the canonical model the context-builder, benchmark and exporter tests compare against.
+- **Real captures** go in their own folders: `bun scripts/capture-metabase.ts [--config s2ac.config.yaml] [--source <id>] [--keep-values] <out-dir>` reads the Metabase source from the config (its API key from the env var the config names, e.g. a git-ignored `.env`), records every request `extract` and `extractPresentation` make, trims each response with the driver's own trim functions, swaps the host for `https://metabase.test`, scrubs `host` and field values, and writes the folder.
+- `fixtures/metabase/docker-sample/` is a real capture from Metabase `v0.65.3.4` in Docker, made by `scripts/metabase-docker-sample.ts` (setup with a random unsaved password, an in-memory API key, our sample content, then the capture). `docker-sample.test.ts` replays it against a golden (`normalized.golden.json`).
+- **What the real 0.65 capture taught us:** card lists, segments and measures come back as MBQL 5 (segments and measures have no legacy form, so `legacyFromMbql5` reads them); several values are `in`/`not-in`; `order-by` names an aggregation by its `lib/uuid`; dashboard cards can have several stages (we keep the first, which holds the measures and dimensions, and report `later_stages`); 0.65 refuses native SQL metric cards and filters inside a measure's definition; a suspended Metabase Cloud instance answers 200 with an HTML page, which `fetchJson` now reports by its title.
+
+### Domains
+One source with several databases sets `domain = <database name>` on its datasets (tables and model cards), metrics and measures (decided 2026-11-07, [context-builder.md §4](./context-builder.md#4-domains)), so each database gets its own domain file. A source with one database stays one domain. Collections are not used for domains.
 
 ### Not in v0
-Measures and the glossary (0.59+ Data Studio), OSI `ai_context`, collections as domains, field values, Pro/Enterprise serialization input, and `extractPresentation` (dashboards; plan 9). Two of these need a core decision first, from [context-builder.md §13](./context-builder.md#13-open-questions):
-- **Field values → `Field.sample_values`** (proposed: up to 20 values for fields with `has_field_values: "list"`).
-- **Glossary terms → a model-level `glossary`** (proposed: `{term, definition, synonyms}`).
+OSI `ai_context` and Pro/Enterprise serialization input.

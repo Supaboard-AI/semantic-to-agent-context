@@ -1,6 +1,6 @@
 # IR spec
 
-Version 1.0 (metric IR version 1). This file defines the metric IR: what each construct means, and how to translate it to SQL or MongoDB. It covers only the constructs this context uses.
+Version 2.0 (metric IR version 2). This file defines the metric IR: what each construct means, and how to translate it to SQL or MongoDB. It covers only the constructs this context uses.
 
 ## Contents
 

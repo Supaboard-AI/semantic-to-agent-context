@@ -9,7 +9,7 @@
 ```
 platforms/power-bi ──┐
 platforms/tableau  ──┼──▶ core (schema + metric IR) ◀── context-builder (budgeted markdown)
-platforms/metabase ──┘                              ◀── exporters/supaboard (bundle + loader + dashboard prompts)
+platforms/metabase ──┘                              ◀── exporters/supaboard (supaboard-context.md + dashboard prompts)
                                                     ◀── exporters (Ossie YAML, ktx, …)
 ```
 
@@ -40,7 +40,7 @@ driver.extract ─▶ driver.normalize ─▶ core.validate ─▶ core passes �
 | `platforms/shared` | Shared driver kit: `fetch` retry, pagination and rate limiting; credential loading; the saved-sample test harness; `CoverageReport` builders | `core` |
 | `platforms/<tool>` | One driver per platform, implementing the `PlatformDriver` contract: extraction (API calls and file reads), the platform's expression parser (DAX, Tableau calc, …), and mapping to the canonical schema | `core`, `platforms/shared` |
 | `context-builder` | Markdown output: layout, templates, token budgets, `ir-spec.md` (only the sections a build uses), `manifest.json` | `core` |
-| `exporters/supaboard` | `supaboard-bundle.json`, the `supaboard-load` command (REST API), and dashboard prompt files (ADR-9, ADR-11) | `core` |
+| `exporters/supaboard` | `supaboard-context.md` (the whole context as one markdown file) and dashboard prompt files (ADR-9, ADR-11) | `core` |
 | `exporters/<format>` | Other outputs from the same canonical model: Ossie YAML, ktx YAML and wiki, … | `core` |
 | `cli` | The `s2ac` command (published as `semantic-to-agent-context`): config loading and the build pipeline that wires drivers, passes and outputs. The published package bundles the workspace packages with `bun build --target bun` (plain JavaScript, not a standalone executable, see ADR-7) | all of the above |
 
@@ -151,6 +151,8 @@ Token budgeting belongs to `context-builder`, because it concerns the output.
   - **Fits Supaboard:** its live backend is Go, with Bun/TypeScript sidecars (including the mem1 memory/knowledge service). A future migration service can run as a Bun sidecar with no language bridge.
 
 ### ADR-9: `exporters/supaboard`: a versioned bundle and a loader
+> **Superseded 2026-11-06:** we don't connect to Supaboard. `s2ac build` with the `supaboard` profile writes the whole context as one markdown file, `supaboard-context.md`, which is given to Supaboard as is. The bundle, `bindings.yaml` and the loader below were built, then removed ([plans/supaboard.md](./plans/supaboard.md)). Kept for the reasoning.
+
 - **Context:**
   - A Supaboard agent stores context in typed fields: overview, domain, rules, per-table docs (`table_config`), verified queries, knowledge, skills and evals.
   - Overview, rules and verified queries are pinned into every system prompt; the rest is fetched on demand.
@@ -177,7 +179,7 @@ Token budgeting belongs to `context-builder`, because it concerns the output.
 - **Decision:**
   - `core` gains `datasources[]`: `{id, kind: postgres|snowflake|mongodb|…|unknown, host, database, schema, mode: direct|import|extract|live}`. **No secrets are ever stored.**
   - Every entity and field gets `binding{datasource, database, schema, table, column | path}`, with `status: bound | inferred | unbound | bi_only`.
-  - Users supply `bindings.yaml`, which maps BI data sources to Supaboard data sources (`resource_ul`) and renames schemas.
+  - Users supply `bindings.yaml`, which maps BI data sources to Supaboard data sources (`resource_ul`) and renames schemas. *(Removed with the loader on 2026-11-06; bindings in the model stay.)*
   - The coverage report lists **migration blockers**: Import-mode tables, calculated tables, Power Query (M) transforms, extracts.
 - **Consequence:** for the Supaboard target, complete bindings (ADR-8 mitigation 3) become a build gate, with a configurable failure threshold.
 
@@ -225,7 +227,7 @@ Token budgeting belongs to `context-builder`, because it concerns the output.
 ### ADR-14: Supaboard output profile
 - **Decision:** the context builder supports target profiles. The `supaboard` profile:
   - keeps all pinned content within one budget (ADR-9);
-  - makes each metric a self-contained knowledge doc of ≤ ~1.5 KB, so it survives Supaboard's LLM re-chunking on ingest;
+  - makes each metric a self-contained knowledge doc. Supaboard's knowledge service (mem1) splits a doc at every heading, packs each section up to ~512 tokens (~2 KB), and gives every chunk an LLM-written situating header plus a summary of the whole doc (`services/mem1-sidecar/src/knowledge/ingest/`). So a metric doc needs short, self-contained sections, not a small total size; the earlier ≤ ~1.5 KB rule was dropped on 2026-10-23 after a real Metabase metric with compiled SQL came out at 2.5 KB. A single section over ~2 KB (a very long query) may still be split mid-block;
   - inlines the `ir-spec.md` sections a build uses into a skill body;
   - avoids the word "glossary" in Supaboard-facing titles, because Supaboard uses it for saved queries.
 
@@ -251,7 +253,7 @@ Token budgeting belongs to `context-builder`, because it concerns the output.
 ## Open questions
 Answered on 2026-10-13 in [research/open-questions.md](./research/open-questions.md):
 - ~~Can MongoDB-backed query results become live Supaboard dashboard widgets?~~ Yes. On 2026-10-13 only `query_python` + `conn.run` worked; Supaboard `3a545ff9` (2026-10-15) fixed `query_mongo` widgets and applies dashboard filters to them as a `$match`.
-- ~~Is Supaboard's internal REST API stable enough to target?~~ It is unversioned, but the routes we need are additive-only and swagger matches the router. The loader pins a tested commit and checks `/docs/doc.json` before writing (plan 8).
+- ~~Is Supaboard's internal REST API stable enough to target?~~ It is unversioned, but the routes we need are additive-only and swagger matches the router. The loader pinned a tested commit and checked `/docs/doc.json` before writing; it was removed on 2026-11-06 in favour of a markdown hand-off (plan 8).
 - `getDefinition` on Pro-only Power BI tenants: no capacity requirement is documented, but it needs **write** permission on the model. Still to confirm on a real Pro-only tenant (plan 5).
 
 ## Asks for the Supaboard side

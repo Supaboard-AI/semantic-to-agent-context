@@ -1,0 +1,3 @@
+{
+  "query": "SELECT\n  SUM(\"ORDERS\".\"TOTAL\") AS \"sum\"\nFROM\n  \"ORDERS\""
+}

@@ -26,8 +26,9 @@ import {
   type VerifiedQuery,
 } from "@s2ac/core";
 import { CoverageCollector } from "@s2ac/platforms-shared";
-import type { MbCard, MbColumn, MbField, MbTable, MetabasePayload } from "./api.ts";
-import { Mbql } from "./mbql.ts";
+import type { MbCard, MbColumn, MbField, MbFieldValues, MbTable, MetabasePayload } from "./api.ts";
+import { isMbql5, LEFT_OUT } from "./extract.ts";
+import { legacyFromMbql5, Mbql } from "./mbql.ts";
 
 const KINDS: Record<string, DatasourceKind> = {
   postgres: "postgres",
@@ -78,9 +79,6 @@ const FORMATS: Record<string, string> = {
   "type/Percentage": "percent",
 };
 
-/** Field visibility that keeps a field out of the model entirely. */
-const LEFT_OUT = new Set(["sensitive", "retired"]);
-
 type Query = {
   type?: string;
   database?: number;
@@ -92,12 +90,26 @@ const byName = <T extends { name: string; id: number }>(a: T, b: T) =>
   cmp(a.name, b.name) || a.id - b.id;
 
 export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
-  const { databases, segments, cards, compiled } = raw.payload;
+  const {
+    databases,
+    segments,
+    cards,
+    compiled,
+    measures = [],
+    glossary = [],
+    field_values = {},
+  } = raw.payload;
   const coverage = new CoverageCollector("mb");
 
   // ── Data sources ──
   const sourceIds = new SlugAllocator();
   const dbById = new Map<number, { id: string; engine: string }>();
+  // Several databases in one source: one domain per database (docs/plans/context-builder.md §4).
+  const dbName = new Map(databases.map((db) => [db.id, db.name]));
+  const domainOf = (databaseId: number | null | undefined) => {
+    const name = databases.length > 1 ? dbName.get(databaseId ?? -1) : undefined;
+    return name === undefined ? {} : { domain: name };
+  };
   const datasources: DataSource[] = [...databases].sort(byName).map((db) => {
     const id = sourceIds.allocate(db.name);
     dbById.set(db.id, { id, engine: db.engine });
@@ -116,6 +128,7 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
   const datasetIds = new SlugAllocator();
   const fieldRefs = new Map<number, FieldRef>();
   const tableDataset = new Map<number, string>();
+  const tableDatabase = new Map<number, number>();
   const cardDataset = new Map<number, string>();
   const datasets: Dataset[] = [];
   const fks: Array<{ from: string; field: string; target: number }> = [];
@@ -139,6 +152,7 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
     }
     const id = datasetIds.allocate(t.name);
     tableDataset.set(t.id, id);
+    tableDatabase.set(t.id, db.id);
     const datasource = dbById.get(db.id)?.id as string;
     const tableBinding: Binding = {
       status: "bound",
@@ -146,10 +160,11 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
       ...(t.schema ? { schema: t.schema } : {}),
       table: t.name,
     };
-    const fields = tableFields(t, id, tableBinding, fieldRefs, fks, coverage);
+    const fields = tableFields(t, id, tableBinding, fieldRefs, fks, coverage, field_values);
     datasets.push({
       id,
       name: t.display_name ?? t.name,
+      ...domainOf(db.id),
       ...(t.description ? { description: t.description } : {}),
       role: ROLES[t.entity_type ?? ""] ?? "unknown",
       primary_key: fields.filter((f) => f.semantic_type === "type/PK").map((f) => f.id),
@@ -181,14 +196,15 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
       const fid = allocated.get(c.name) as string;
       columns.set(c.name, fieldRef(id, fid));
       if (c.fk_target_field_id) fks.push({ from: id, field: fid, target: c.fk_target_field_id });
-      return columnField(c, fid, { status: "unbound" });
+      return { ...columnField(c, fid, { status: "unbound" }), origin: { key: `column:${c.name}` } };
     });
     const query = card.dataset_query as Query;
     const datasource = dbById.get(query.database ?? card.database_id ?? -1)?.id;
-    const native = nativeQuery(card, query, compiled[card.id], dbById);
+    const native = nativeQuery(card.database_id, query, compiled[card.id], dbById);
     datasets.push({
       id,
       name: card.name,
+      ...domainOf(query.database ?? card.database_id),
       ...(card.description ? { description: card.description } : {}),
       role: "unknown",
       primary_key: fields.filter((f) => f.semantic_type === "type/PK").map((f) => f.id),
@@ -232,6 +248,9 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
   const metricIds = new SlugAllocator();
   const metricCards = cards.filter((c) => c.type === "metric").sort(byName);
   const metricByCard = new Map(metricCards.map((c) => [c.id, metricIds.allocate(c.name)]));
+  // Measures after metric cards, so adding Data Studio never renames an existing metric.
+  const measureList = measures.filter((m) => tableDataset.has(m.table_id)).sort(byName);
+  const metricByMeasure = new Map(measureList.map((m) => [m.id, metricIds.allocate(m.name)]));
   const segmentPredicates = new Map<number, Predicate>();
   const scope = (sourceCard?: number) =>
     new Mbql({
@@ -246,7 +265,10 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
   const named_filters: NamedFilter[] = [...segments].sort(byName).flatMap((s) => {
     const dataset = tableDataset.get(s.table_id);
     if (dataset === undefined) return [];
-    const definition = s.definition as { filter?: unknown };
+    // 0.65+ stores segments as MBQL 5; read them as legacy MBQL like everything else.
+    const definition = (isMbql5(s.definition) ? legacyFromMbql5(s.definition) : s.definition) as
+      | { filter?: unknown }
+      | undefined;
     const mbql = scope();
     const predicate = mbql.predicate(definition?.filter);
     segmentPredicates.set(s.id, predicate);
@@ -278,6 +300,7 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
     const base = {
       id: metricByCard.get(card.id) as string,
       name: card.name,
+      ...domainOf(query.database ?? card.database_id),
       ...(card.description ? { description: card.description } : {}),
       ...(result?.base_type && DATATYPES[result.base_type]
         ? { datatype: DATATYPES[result.base_type] }
@@ -294,7 +317,7 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
       origin: { key: `card:${card.id}` },
     };
     const object = { type: "metric", id: base.id, name: card.name };
-    const native = nativeQuery(card, query, compiled[card.id], dbById);
+    const native = nativeQuery(card.database_id, query, compiled[card.id], dbById);
     if (query.type === "native") {
       const language = native?.language === "mongodb" ? "MongoDB" : "SQL";
       coverage.note(
@@ -332,7 +355,7 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
       const mbql = scope(source.card);
       ir = mbql.metric(query.query, source.dataset);
       if (irStatus(ir) !== "complete")
-        coverage.unmapped("mbql_unmapped", object, mbql.reasons.join("; "));
+        coverage.unmapped("mbql_unmapped", object, unmappedReason(mbql));
     }
     return {
       ...base,
@@ -342,6 +365,50 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
       ir,
     } satisfies Metric;
   });
+
+  for (const measure of measureList) {
+    const id = metricByMeasure.get(measure.id) as string;
+    const dataset = tableDataset.get(measure.table_id) as string;
+    const object = { type: "metric", id, name: measure.name };
+    const legacy = legacyFromMbql5(measure.definition);
+    let ir: MetricExpr;
+    if (legacy === undefined) {
+      coverage.unmapped(
+        "mbql5",
+        object,
+        "a measure that isn't one stage on a table; kept as its query",
+      );
+      ir = { op: "opaque", reason: "the measure's MBQL 5 definition couldn't be read" };
+    } else {
+      const mbql = scope();
+      ir = mbql.metric(legacy, dataset);
+      if (irStatus(ir) !== "complete")
+        coverage.unmapped("mbql_unmapped", object, unmappedReason(mbql));
+    }
+    const native = nativeQuery(
+      tableDatabase.get(measure.table_id),
+      { type: "query" },
+      compiled[`measure-${measure.id}`],
+      dbById,
+    );
+    metrics.push({
+      id,
+      name: measure.name,
+      ...domainOf(tableDatabase.get(measure.table_id)),
+      ...(measure.description ? { description: measure.description } : {}),
+      dataset,
+      hidden: false,
+      null_semantics: "sql",
+      variants: [],
+      tags: [],
+      ...(native ? { native_query: native } : {}),
+      // The legacy form when there is one: shorter, and free of per-instance `lib/uuid`s.
+      expressions: [{ dialect: "mbql", expression: mbqlText(legacy ?? measure.definition) }],
+      ir,
+      origin: { key: `measure:${measure.id}` },
+    });
+  }
+  metrics.sort((a, b) => cmp(a.name, b.name) || cmp(a.id, b.id));
 
   const queryIds = new SlugAllocator();
   let skippedQuestions = 0;
@@ -357,7 +424,7 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
       }
       const mbql = scope(sourceOf(query.query, sources)?.card);
       const breakout = (query.query?.["breakout"] as unknown[] | undefined) ?? [];
-      const native = nativeQuery(card, query, compiled[card.id], dbById);
+      const native = nativeQuery(card.database_id, query, compiled[card.id], dbById);
       return [
         {
           id: queryIds.allocate(card.name),
@@ -394,6 +461,18 @@ export function normalize(raw: RawBundle<MetabasePayload>): NormalizeResult {
     calculation_groups: [],
     verified_queries,
     security: { roles: [] },
+    ...(glossary.length > 0
+      ? {
+          glossary: [...glossary]
+            .sort((a, b) => cmp(a.term, b.term) || a.id - b.id)
+            .map((g) => ({
+              term: g.term,
+              definition: g.definition ?? "",
+              synonyms: [],
+              origin: { key: `glossary:${g.id}` },
+            })),
+        }
+      : {}),
     custom_extensions: [],
   };
   return { model, report: coverage.report(model) };
@@ -406,6 +485,7 @@ function tableFields(
   fieldRefs: Map<number, FieldRef>,
   fks: Array<{ from: string; field: string; target: number }>,
   coverage: CoverageCollector,
+  values: Record<string, MbFieldValues>,
 ): Field[] {
   const kept: MbField[] = [];
   for (const f of t.fields) {
@@ -426,9 +506,19 @@ function tableFields(
       fieldRefs.set(f.id, fieldRef(dataset, id));
       if (f.fk_target_field_id)
         fks.push({ from: dataset, field: id, target: f.fk_target_field_id });
+      const fv = values[f.id];
+      if (fv?.more) {
+        coverage.note(
+          "values_capped",
+          { type: "field", name: `${t.name}.${f.name}` },
+          `more than ${fv.values.length} distinct values; the first ${fv.values.length} are kept`,
+        );
+      }
       return {
         ...columnField(f, id, { ...binding, column: f.name }),
         hidden: f.visibility_type === "details-only",
+        ...(fv && fv.values.length > 0 ? { sample_values: fv.values } : {}),
+        origin: { key: `field:${f.id}` },
       };
     });
 }
@@ -467,12 +557,12 @@ function sourceOf(
 
 /** A native card's own query (`source`), or an MBQL card's compiled one (`bi_compiled`). */
 function nativeQuery(
-  card: MbCard,
+  databaseId: number | null | undefined,
   query: Query,
   compiled: { query: unknown; collection?: string } | undefined,
   dbById: Map<number, { engine: string }>,
 ): NativeQuery | undefined {
-  const engine = dbById.get(query.database ?? card.database_id ?? -1)?.engine ?? "";
+  const engine = dbById.get(query.database ?? databaseId ?? -1)?.engine ?? "";
   const language = engine === "mongo" ? "mongodb" : "sql";
   const from =
     query.type === "native"
@@ -509,4 +599,11 @@ function certification(card: MbCard): { certification?: { status: "certified" } 
 /** MBQL as one-line JSON with sorted keys, so the text doesn't depend on the API's key order. */
 function mbqlText(value: unknown): string {
   return JSON.stringify(JSON.parse(stableStringify(value)));
+}
+
+/** Why a tree is opaque; an inlined segment or metric can be opaque without a reason of its own. */
+function unmappedReason(mbql: Mbql): string {
+  return mbql.reasons.length > 0
+    ? mbql.reasons.join("; ")
+    : "uses a segment or metric that isn't fully mapped";
 }

@@ -1,0 +1,3 @@
+{
+  "query": "SELECT\n  SUM(\"ORDERS\".\"TOTAL\") AS \"sum\"\nFROM\n  \"ORDERS\"\n  LEFT JOIN (\n    SELECT\n      \"PRODUCTS\".\"ID\" AS \"ID\",\n      \"PRODUCTS\".\"EAN\" AS \"EAN\",\n      \"PRODUCTS\".\"TITLE\" AS \"TITLE\",\n      \"PRODUCTS\".\"CATEGORY\" AS \"CATEGORY\",\n      \"PRODUCTS\".\"VENDOR\" AS \"VENDOR\",\n      \"PRODUCTS\".\"PRICE\" AS \"PRICE\",\n      \"PRODUCTS\".\"RATING\" AS \"RATING\",\n      \"PRODUCTS\".\"CREATED_AT\" AS \"CREATED_AT\"\n    FROM\n      \"PRODUCTS\"\n  ) AS \"PRODUCTS__via__PRODUCT_ID\" ON \"ORDERS\".\"PRODUCT_ID\" = \"PRODUCTS__via__PRODUCT_ID\".\"ID\"\nWHERE\n  \"PRODUCTS__via__PRODUCT_ID\".\"CATEGORY\" = 'Widget'"
+}

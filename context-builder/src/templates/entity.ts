@@ -9,7 +9,7 @@ export function renderEntity(view: ModelView, dataset: Dataset): string {
   const fields = view.visibleFields(dataset);
   const definedByQuery = dataset.native_query !== undefined;
   const facts = [
-    `- Domain: ${view.domainLink(path)}`,
+    `- Domain: ${view.domainLink(path, dataset)}`,
     definedByQuery
       ? `- Binding: defined by the query below, on ${view.datasource(dataset.binding.datasource)?.name ?? "an unknown data source"}`
       : `- Binding: ${view.bindingText(dataset.binding)}`,
@@ -94,6 +94,7 @@ function fieldNotes(view: ModelView, dataset: Dataset, f: Field): string[] {
   else if (f.dimension?.is_time) notes.push("time");
   if (f.kind === "calculated") notes.push("calculated");
   if (f.ai_context?.synonyms.length) notes.push(`synonyms: ${f.ai_context.synonyms.join(", ")}`);
+  if (f.sample_values?.length) notes.push(`values: ${f.sample_values.join(", ")}`);
   if (f.hidden) notes.push("hidden");
   if (dataset.native_query === undefined && f.binding.status !== "bound") {
     notes.push(f.binding.status === "bi_only" ? "BI-only" : f.binding.status);

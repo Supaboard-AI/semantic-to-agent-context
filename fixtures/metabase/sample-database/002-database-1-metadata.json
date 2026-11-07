@@ -173,7 +173,8 @@
           "semantic_type": "type/State",
           "fk_target_field_id": null,
           "visibility_type": "normal",
-          "position": 4
+          "position": 4,
+          "has_field_values": "list"
         },
         {
           "id": 44,
@@ -184,7 +185,8 @@
           "semantic_type": "type/Source",
           "fk_target_field_id": null,
           "visibility_type": "normal",
-          "position": 5
+          "position": 5,
+          "has_field_values": "list"
         },
         {
           "id": 45,
@@ -250,7 +252,8 @@
           "semantic_type": "type/Category",
           "fk_target_field_id": null,
           "visibility_type": "normal",
-          "position": 3
+          "position": 3,
+          "has_field_values": "list"
         },
         {
           "id": 28,
@@ -327,7 +330,8 @@
           "semantic_type": "type/Score",
           "fk_target_field_id": null,
           "visibility_type": "normal",
-          "position": 2
+          "position": 2,
+          "has_field_values": "list"
         },
         {
           "id": 53,

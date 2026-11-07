@@ -41,6 +41,8 @@ describe("cli", () => {
       "INDEX.md",
       "ir-spec.md",
       "manifest.json",
+      // The supaboard profile also writes the one-file context.
+      "supaboard-context.md",
     ]);
     const manifest = await Bun.file(join(dir, "context", "manifest.json")).text();
     const { files, ...rest } = JSON.parse(manifest);
@@ -52,8 +54,8 @@ describe("cli", () => {
       manifest_version: 1,
       profile: "supaboard",
       schema_version: 1,
-      ir_version: 1,
-      ir_spec: { version: "1.0", sections: ["reading", "fields"] },
+      ir_version: 2,
+      ir_spec: { version: "2.0", sections: ["reading", "fields"] },
       sources: [],
       coverage: [],
       tool: { name: "s2ac", version: TOOL_VERSION },
@@ -79,13 +81,5 @@ describe("cli", () => {
     const result = await cli(["build"], bad);
     expect(result.code).toBe(EXIT.failure);
     expect(result.err).toContain("sources: expected a list");
-  });
-
-  test("load is not implemented yet", async () => {
-    expect(await cli(["load", "--dry-run"])).toEqual({
-      code: EXIT.failure,
-      out: "",
-      err: "load is not implemented yet",
-    });
   });
 });

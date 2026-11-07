@@ -8,5 +8,19 @@
   "POST https://metabase.test/api/dataset/native body:832d7381d915eb3d": "007-dataset-native.json",
   "POST https://metabase.test/api/dataset/native body:b58abca28d57477d": "008-dataset-native.json",
   "POST https://metabase.test/api/dataset/native body:58904337c7e30ddb": "009-dataset-native.json",
-  "POST https://metabase.test/api/dataset/native body:9546c9a517172879": "010-dataset-native.json"
+  "POST https://metabase.test/api/dataset/native body:9546c9a517172879": "010-dataset-native.json",
+  "GET https://metabase.test/api/measure": {
+    "file": "011-not-found.json",
+    "status": 404
+  },
+  "GET https://metabase.test/api/glossary": {
+    "file": "011-not-found.json",
+    "status": 404
+  },
+  "GET https://metabase.test/api/dashboard": "012-dashboard.json",
+  "GET https://metabase.test/api/dashboard/1": "013-dashboard-1.json",
+  "GET https://metabase.test/api/field/29/values": "014-field-29-values.json",
+  "GET https://metabase.test/api/field/43/values": "015-field-43-values.json",
+  "GET https://metabase.test/api/field/44/values": "016-field-44-values.json",
+  "GET https://metabase.test/api/field/52/values": "017-field-52-values.json"
 }

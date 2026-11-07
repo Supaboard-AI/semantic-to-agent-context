@@ -55,28 +55,28 @@
       "sha256": "9daab6709b04e2b24657063804d1ad61f5c3f9222428f6f7dff1bab241ae3785"
     },
     {
-      "bytes": 697,
-      "est_tokens": 175,
+      "bytes": 840,
+      "est_tokens": 210,
       "id": "sample/people",
       "kind": "entity",
       "path": "entities/sample/people.md",
-      "sha256": "a6ed7737319426aa5bbffe2384fa9e38b7fb19343194b6b016732c5f284eb767"
+      "sha256": "4c5697161288a67ef863e0477a968962befc2148187259fe400a4a2efc52b28a"
     },
     {
-      "bytes": 689,
-      "est_tokens": 173,
+      "bytes": 731,
+      "est_tokens": 183,
       "id": "sample/products",
       "kind": "entity",
       "path": "entities/sample/products.md",
-      "sha256": "6f66db851f593dbf4b5c6e480d9cc232a4d006b8ca7be8cd99ba6e2eaea56120"
+      "sha256": "d2e45b0463db96f31fed0be1064536876ba402404bed17f94510cea007bec0bc"
     },
     {
-      "bytes": 510,
-      "est_tokens": 128,
+      "bytes": 533,
+      "est_tokens": 134,
       "id": "sample/reviews",
       "kind": "entity",
       "path": "entities/sample/reviews.md",
-      "sha256": "ae1c02f1d67e6afeece78ddfa385da3f1a2bc3154bbc2df9f245d869c4df5e9f"
+      "sha256": "a7717286d5b42313400edb7f87fc1f27cb58d39f56244dd3f12020b4d842e645"
     },
     {
       "bytes": 525,
@@ -99,7 +99,7 @@
       "est_tokens": 2502,
       "kind": "ir_spec",
       "path": "ir-spec.md",
-      "sha256": "94e3068bca805299d3ee7a11c4cfe8d1befb714471bc3abec4fcb42a0f710a50"
+      "sha256": "da6ed6fad23636de1f9c46f639377fbf4bbe4fe597fabb73ce555e645f8ec7b3"
     },
     {
       "bytes": 1122,
@@ -154,9 +154,9 @@
       "comparisons",
       "opaque"
     ],
-    "version": "1.0"
+    "version": "2.0"
   },
-  "ir_version": 1,
+  "ir_version": 2,
   "manifest_version": 1,
   "profile": "supaboard",
   "schema_version": 1,

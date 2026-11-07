@@ -166,4 +166,17 @@ describe("fetchJson and HttpError", () => {
     expect((error as HttpError).status).toBe(403);
     expect(JSON.stringify(error)).not.toContain("s3cret");
   });
+
+  test("a 2xx page that isn't JSON fails with its type and title, not a parse error", async () => {
+    const fake = async () =>
+      new Response("<html><head><title>Metabase Instance Suspended</title></head>s3cret</html>", {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    const error = await fetchJson(fake, "https://bi.example/api/database?k=s3cret").catch(
+      (e: unknown) => e as Error,
+    );
+    expect((error as Error).message).toBe(
+      'GET https://bi.example/api/database returned 200 text/html, not JSON ("Metabase Instance Suspended")',
+    );
+  });
 });

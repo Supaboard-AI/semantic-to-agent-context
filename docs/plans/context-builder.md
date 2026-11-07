@@ -66,9 +66,9 @@ function renderContext(input: RenderInput): Map<string, string>
 
 ## 4. Domains
 
-- **v0: one domain per source model.** For Metabase, that's one domain per configured Metabase source, named after the model.
-- Each dataset, metric and named filter belongs to the domain of its model, so assignment needs no heuristics.
-- A large instance can exceed the domain budget (§8). The build then fails and names the file. Splitting a model into several domains (for example per Metabase database or top-level collection, through a `domain:` tag the driver sets) is open question 3 in §13. We'll decide it with plan 6, when a real instance shows the sizes.
+- **One domain per source model** (`domains/<model>.md`), named after the model, unless the driver splits it.
+- **Split (2026-11-07):** a driver may set `domain` (a display name) on datasets and metrics. Then the model gets one domain file per name, `domains/<model>/<domain-slug>.md`, with manifest ID `<model>/<domain-slug>`. A metric without `domain` takes its dataset's; anything with neither goes to a domain named after the model. An example belongs to its first metric's domain, and examples are picked per domain. A split domain file lists only its own entities, metrics, examples, data sources, and joins and named filters touching its datasets.
+- Metabase splits by database when one source has several (plan 6). Budgets (§8) apply to each domain file, so splitting is how a large instance fits.
 
 ## 5. Templates
 
@@ -264,7 +264,7 @@ interface Profile {
 ```
 
 - `default`: §8's budgets, title `Glossary`.
-- `supaboard`: metric files ≤ 1.5 KB, so each one survives Supaboard's re-chunking as one knowledge doc (ADR-14), and the title `Terms and synonyms`.
+- `supaboard`: the default budgets (metric files ≤ 4 KB; the earlier 1.5 KB rule rested on a wrong guess about how Supaboard chunks knowledge, see ADR-14) and the title `Terms and synonyms`.
 - The rest of ADR-14 is plan 8's job, because it concerns the bundle rather than the markdown: the pinned-content budget, inlining the IR spec into a skill body, and making each metric doc self-contained in Supaboard terms.
 - `config.output.profile` already accepts both IDs.
 
@@ -302,9 +302,9 @@ Steps 1–3 are enough for the Metabase end-to-end run with plan 6.
 
 ## 13. Open questions
 
-1. **Sample values for fields.** Metabase field values (`/api/field/:id/values`) are high-signal for filter literals ([evidence §2.3](../research/llm-context-evidence.md#23-what-kind-of-semantics-helps-most)), but `Field` has nowhere to put them. Proposal: add `sample_values?: string[]` (capped at 20) to `Field` in core with plan 6, and render it in the entity's Notes column.
-2. **Glossary terms.** Metabase 0.59+ has glossary terms (term + definition) with no matching core object. Proposal: add `glossary: Array<{term, definition, synonyms}>` to `SemanticModel` with plan 6, and render it in `glossary.md`.
-3. **Splitting large models into domains** (§4): by Metabase database, by collection, or by a driver-set `domain:` tag.
+1. ~~**Sample values for fields.**~~ Done 2026-11-07: `Field.sample_values` (up to 20), rendered in the entity's Notes column as `values: …`.
+2. ~~**Glossary terms.**~~ Done 2026-11-06: `SemanticModel.glossary` (`{term, definition, synonyms}`), rendered as a "Business terms" section in `glossary.md`.
+3. ~~**Splitting large models into domains**~~ Decided 2026-11-07: a driver-set `domain`; Metabase sets it per database (§4).
 4. **Degrade or fail when over budget** (§8). v0 fails. Revisit after the first real instance.
 
 ## 14. Out of scope here

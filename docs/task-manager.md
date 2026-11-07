@@ -17,16 +17,16 @@ The single checklist for every plan in [plans/](./plans), based on [architecture
 | # | Plan | Status | Depends on | Phase | Notes |
 |---|---|---|---|---|---|
 | 0 | [Project setup](#0-project-setup) | ✅ Done | – | v0 | Metabase and Tableau samples moved to plans 6 and 11 |
-| 1 | [Spikes and open questions](#1-spikes-and-open-questions) | 🟡 In progress | – | v0 | Questions answered in [research/open-questions.md](./research/open-questions.md); asks re-checked 2026-10-23, the user files them |
+| 1 | [Spikes and open questions](#1-spikes-and-open-questions) | ✅ Done | – | v0 | Questions answered in [research/open-questions.md](./research/open-questions.md); the Supaboard asks were closed without filing (2026-11-07) |
 | 2 | [core](#2-core-planscoremd) | ✅ Done | 0 | v0 | [plans/core.md](./plans/core.md); wired into `s2ac build` |
 | 3 | [ir-spec](#3-ir-spec-plansir-specmd) | ✅ Done | 2 | v0 | Spec written and wired into `s2ac build` ([reference](./reference/ir-spec.md)); the benchmark review moved to plan 10 |
 | 4 | [platforms: shared driver kit](#4-platforms-shared-driver-kit-plansplatformsmd) | ✅ Done | 2 | v0 | [plans/platforms.md](./plans/platforms.md); `s2ac build` uses its context and secret guard |
 | 5 | [platforms: Power BI](#5-platforms-power-bi) | ⬜ Todo | 4 | v0 | Includes the DAX parser. Starts after Metabase works end to end |
-| 6 | [platforms: Metabase](#6-platforms-metabase) | 🟡 In progress | 4 | v0 | [plans/platforms.md §9](./plans/platforms.md#9-metabase-item-6); v0 driver passes on a hand-written sample. Next: capture a real one |
+| 6 | [platforms: Metabase](#6-platforms-metabase) | ✅ Done | 4 | v0 | [plans/platforms.md §9](./plans/platforms.md#9-metabase-item-6); done 2026-11-07, including a real capture from Metabase 0.65 in Docker |
 | 7 | [context-builder](#7-context-builder-planscontext-buildermd) | ✅ Done | 2, 3 | v0 | [plans/context-builder.md](./plans/context-builder.md); done 2026-10-23. Open questions in its §13 are settled with plan 6 |
-| 8 | [supaboard](#8-supaboard-planssupaboardmd) | ⬜ Todo | 2, 3, 7 | v0 | |
+| 8 | [supaboard](#8-supaboard-planssupaboardmd) | 🟡 In progress | 2, 3, 7 | v0 | [plans/supaboard.md](./plans/supaboard.md); **the hand-off is one markdown file, `supaboard-context.md`; no direct Supaboard connection** (2026-11-06; the bundle and `s2ac load` were removed). Known gaps and size limits done 2026-11-07. Next: the security report (needs plan 5) |
 | 9 | [dashboard-prompt-spec](#9-dashboard-prompt-spec-plansdashboard-prompt-specmd) | ⬜ Todo | 4, 8 | v1 | |
-| 10 | [benchmark](#10-benchmark-plansbenchmarkmd) | ⬜ Todo | 6, 7 | v0 | First run on Metabase; Power BI (5) is added when it lands |
+| 10 | [benchmark](#10-benchmark-plansbenchmarkmd) | 🟡 In progress | 6, 7 | v0 | [plans/benchmark.md](./plans/benchmark.md); harness and 41 Metabase questions built 2026-10-23. Next: the first paid run |
 | 11 | [platforms: Tableau](#11-platforms-tableau) | ⬜ Todo | 4 | v1 | |
 | 12 | [platforms: Looker](#12-platforms-looker) | ⬜ Todo | 4 | v1 | |
 | 13 | [exporters: Ossie and ktx](#13-exporters-ossie-and-ktx-plansexportersmd) | ⬜ Todo | 2 | v2 | |
@@ -50,13 +50,13 @@ Answers: [research/open-questions.md](./research/open-questions.md).
 - [x] Format of the Power BI `Copilot/` folder (AI instructions, verified answers, AI data schema) → plan 5
 - [x] Format of the Power BI report definition (PBIR / `report.json`) for visuals → plans 5 and 9. PBIR is the default, but both fixtures are PBIR-Legacy, so the driver needs both parsers
 - [x] Re-check the drafted asks against the current Supaboard backend (2026-10-23, `4173592b`): ask 6 shipped, ask 5 wasn't needed, 7 asks are still open
-- [ ] File the 7 open Supaboard-side asks ([supaboard-asks.md](./supaboard-asks.md)) with the Supaboard team
+- [x] File the 7 open Supaboard-side asks ([supaboard-asks.md](./supaboard-asks.md)): closed without filing (2026-11-07), since there is no direct Supaboard connection
 
 ## 2. core (`plans/core.md`)
 - [x] Write `plans/core.md`
 - [x] Canonical schema types, a superset of Ossie: model, datasets, fields, relationships, metrics, hierarchies, display folders, usage, certification, owner, `ai_context` (`core/src/model.ts`; slug IDs and `dataset.field` references in `ids.ts`)
 - [x] Metric shape: `definition_en`, `native_query{language, dialect, text, origin}`, `expressions[]`, `ir`
-- [x] Metric IR types: target-neutral ops, aggregations, structured filter predicates, context modifiers, grain, time, null semantics, `opaque` (`core/src/ir.ts`, `IR_VERSION` 1)
+- [x] Metric IR types: target-neutral ops, aggregations, structured filter predicates, context modifiers, grain, time, null semantics, `opaque` (`core/src/ir.ts`, `IR_VERSION` 2 since 2026-11-06: `relative_period` bounds became optional)
 - [x] Data sources and bindings (ADR-10): `datasources[]`, `binding{…, status}`
 - [x] Presentation types (ADR-11): reports → pages → visuals, slicers, parameters
 - [x] Security types (ADR-13): roles, RLS predicates, OLS (no role members)
@@ -75,7 +75,7 @@ Answers: [research/open-questions.md](./research/open-questions.md).
 - [x] Generate the spec from the `core` IR types, so the types and spec can't drift: compile-time list/type assertions, a coverage test (every construct in exactly one section), typed translation tables, validated examples, and a staleness test for [reference/ir-spec.md](./reference/ir-spec.md) (`bun run gen:ir-spec`)
 - [x] One section per construct, giving its meaning plus SQL and MongoDB translation patterns (`core/src/ir-spec/spec.md`, 30 sections, 25 validated examples)
 - [x] Include only the sections a given build uses (`irSpecUsage` → `renderIrSpec`; `s2ac build` writes `ir-spec.md`)
-- [x] Versioning, recorded in `manifest.json` (`ir_spec: {version: "1.0", sections}`)
+- [x] Versioning, recorded in `manifest.json` (`ir_spec: {version: "2.0", sections}`)
 - [x] Rules for `opaque` metrics ("use the original; don't invent logic")
 
 ## 4. platforms: shared driver kit (`plans/platforms.md`)
@@ -124,21 +124,23 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 ## 6. platforms: Metabase
 - [x] Write the Metabase section of `plans/platforms.md` (§9)
 - [x] API input: database metadata, models, metrics, segments, questions that use a metric; responses trimmed at the door
-- [ ] API input: measures, glossary and collections (0.59+ Data Studio)
+- [x] API input: measures and glossary (0.59+ Data Studio). Measures are stored only as MBQL 5, so a one-stage MBQL 5 → legacy reader maps them to metrics, compiled like cards; glossary terms → `model.glossary`. A 404 on both becomes one `mb.no_data_studio` note. Shapes come from Metabase master and haven't been checked on a real instance yet
+- [x] Domains (decided 2026-11-07: by database, not collections): a source with several databases sets `domain` per database; the context builder writes one domain file per domain (`domains/<model>/<domain>.md`). Collections stay a certification signal only
 - [x] Compile MBQL with `/api/dataset/native` → `native_query (bi_compiled)`
 - [x] Native metrics and models (SQL and MongoDB pipelines) → `native_query (source)`
-- [ ] Test the MongoDB path on a sample (only SQL is covered)
+- [x] Test the MongoDB path on a sample (`mongo.test.ts`: compiled pipelines, native pipeline metrics, `collection`)
 - [x] First run on a real instance (Metabase Cloud, 2026-10-23: 3 databases, 30 tables, 39 cards). The card list came back as MBQL 5 and `?legacy-mbql=true` worked; worked examples moved to their own files after the domain file went over budget
-- [ ] Re-read only the MBQL 5 cards that need legacy MBQL (metrics, models, questions that use a metric); today every card is re-read, about half the extraction time
+- [x] Re-read only the MBQL 5 cards that need legacy MBQL (metrics, models, questions that use a metric)
 - [x] Map relative-date filters (`time-interval`) to the new IR predicate `relative_period` (core, IR spec section, Metabase mapping); both metrics on the first real instance now map completely
-- [ ] Map `relative-datetime` comparisons and `relative-time-interval` (offset windows) as well
+- [x] Map `relative-datetime` comparisons and `relative-time-interval` (offset windows) as well. `relative_period` `start`/`end` are now optional (open-ended ranges), so `IR_VERSION` went to 2; `relative-time-interval` maps only when both units match
 - [x] Map to `core`, including semantic types, foreign keys and descriptions; legacy MBQL → IR (`mbql.ts`)
 - [x] Data sources and bindings
-- [ ] `extractPresentation`: dashboards and cards
+- [x] `extractPresentation`: dashboards → reports, tabs → pages, dashcards → visuals, dashboard filters → slicers. References resolve through new field origin keys (`field:<id>`, `column:<name>`)
 - [x] Capture script (`scripts/capture-metabase.ts`: trims with the driver's own functions, scrubs hosts) and a hand-written sample in `fixtures/metabase/sample-database/`
-- [ ] Capture the sample from a real Metabase running the Sample Database, replacing the hand-written one (needs someone to set up the instance and an API key)
+- [x] Real capture (2026-11-07): Metabase `v0.65.3.4` in Docker (`scripts/metabase-docker-sample.ts` → `fixtures/metabase/docker-sample/`, replayed by `docker-sample.test.ts` with a golden). The Cloud instance in `s2ac.config.yaml` was suspended. It found and fixed: segments stored as MBQL 5, `in`/`not-in` filters, sort by aggregation `lib/uuid`, multi-stage dashboard cards (first stage kept, `later_stages` coverage). 0.65 refuses native metric cards and filters inside measures. The hand-written sample stays as the canonical fixture
 - [x] Saved-sample tests on the Metabase sample DB; the normalized model matches plan 7's `metabase-sample` fixture, and `s2ac build` runs end to end on it
-- [ ] Decide with core: `Field.sample_values` from field values, and a model-level glossary for Metabase glossary terms ([context-builder.md §13](./plans/context-builder.md#13-open-questions))
+- [x] Model-level glossary: `SemanticModel.glossary` (`{term, definition, synonyms}`), rendered as "Business terms" in `glossary.md`
+- [x] `Field.sample_values` (decided 2026-11-07: personal data is fine in a migration tool): up to 20 values per `list` field from `/api/field/:id/values`, rendered as `values: …` in the entity notes; more becomes a `values_capped` note
 
 ## 7. context-builder (`plans/context-builder.md`)
 - [x] Write `plans/context-builder.md` (Metabase-first)
@@ -157,18 +159,13 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 - [x] Write every output file through `build`'s file map, so the secret guard checks it before anything is written (plan 4; already how `build.ts` works, and `renderContext` keeps it)
 
 ## 8. supaboard (`plans/supaboard.md`)
-- [ ] Write `plans/supaboard.md`
-- [ ] `supaboard-bundle.json` schema, versioned
-- [ ] `exporters/supaboard`: render the bundle from `core`
-- [ ] `supaboard` output profile (ADR-14): pinned budget, self-contained metric docs (≤ ~1.5 KB), IR spec inlined in a skill body, no "glossary" in titles
-- [ ] `bindings.yaml` format, plus validation against an optional Supaboard schema snapshot (ADR-12)
-- [ ] `supaboard-load`: API key → JWT, writes overview, rules, table docs, verified queries, knowledge, skills and evals
-- [ ] Loader: `--dry-run`, hash-based idempotent re-import, never deletes user-authored content
-- [ ] Loader compatibility: record the tested Supaboard commit; at startup check `/docs/doc.json` for every operation and DTO field used, and stop before writing if any are missing
-- [ ] Loader ownership markers: dedicated editor service account, `source_url` scheme for skills, title markers for rules and verified queries, filename prefix for knowledge docs; read-merge-write agent arrays
-- [ ] Migration-blocker report (unbound and BI-only objects)
-- [ ] Security report (ADR-13)
-- [ ] End-to-end test against a Supaboard dev workspace
+- [x] Write `plans/supaboard.md`
+- [x] `supaboard` output profile (ADR-14): pinned budget, self-contained metric docs, no "glossary" in titles
+- [x] One-file hand-off: `supaboard-context.md`, the whole tree as one markdown file (`renderMarkdown`, written by `s2ac build` with the `supaboard` profile; golden test)
+- [x] Remove the bundle, `bindings.yaml` and `s2ac load` (2026-11-06; no direct Supaboard connection)
+- [x] Known gaps part in `supaboard-context.md`: migration blockers (unbound and BI-only datasets, Import mode, unreachable metrics, coverage gaps), 2026-11-07
+- [x] Size limit: Supaboard's knowledge caps (1 MB, 500 chunks); a too-big context becomes `supaboard-context/` with one file per topic and an `INDEX.md` (2026-11-07)
+- [ ] Security report (ADR-13); needs the Power BI driver's roles (plan 5), since Metabase OSS has no RLS
 
 ## 9. dashboard-prompt-spec (`plans/dashboard-prompt-spec.md`)
 - [ ] Write `plans/dashboard-prompt-spec.md`, defining all five sections (header, grounding, widgets, manual steps, done-when), with an example
@@ -180,12 +177,15 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 - [ ] Trial run: build 3–5 sample dashboards with Supaboard's AI, measure fidelity, then tune the template
 
 ## 10. benchmark (`plans/benchmark.md`)
-- [ ] Write `plans/benchmark.md`
-- [ ] Question sets: 50–100 per sample model, with expected answers taken from the BI tool
-- [ ] Conditions: schema only vs schema + `INDEX.md` vs the full tree
-- [ ] IR → agent-written query → result accuracy (DuckDB and local MongoDB in CI)
-- [ ] Run against 2–3 models; report accuracy, tokens and latency
-- [ ] Supaboard condition: answers from a Supaboard agent before and after `supaboard-load`
+- [x] Write `plans/benchmark.md`
+- [x] Metabase question set v1: 41 questions in 7 categories (`benchmark/questions/metabase-sample.yaml`), gold SQL checked against Metabase's compiled SQL for every metric that has it
+- [ ] Grow the question sets to 50–100 per sample model
+- [x] Conditions: schema only vs schema + `INDEX.md` vs the full tree (`read_context_file`)
+- [x] IR → agent-written query → result accuracy on DuckDB (synthetic data in the Sample Database's schema, seeded); the offline parts run in CI
+- [ ] A local MongoDB condition
+- [x] Model access through OpenRouter or Vercel AI Gateway (Anthropic and OpenAI models, one OpenAI-compatible client)
+- [ ] Run (`bun run bench --gateway … --model …`, costs money) and report accuracy, tokens and latency; then add a second sample model
+- [ ] Supaboard condition: answers from a Supaboard agent given `supaboard-context.md`, against one without it
 - [ ] Publish the results
 - [ ] Review the IR spec with the results and tighten unclear sections (moved from plan 3; bump the `IR_SPEC_VERSION` revision)
 

@@ -30,8 +30,17 @@ test("input order doesn't change the output", () => {
   expect(renderModels([b, salesModel()])).toEqual(renderModels([salesModel(), a]));
 });
 
-test("every relative link points at a rendered file and anchor", () => {
-  const files = renderModels([metabaseSampleModel(), salesModel()]);
+/** The sample split in two domains: orders and products, and the rest. */
+function splitSample() {
+  const model = metabaseSampleModel();
+  const shop = new Set(["orders", "products"]);
+  return {
+    ...model,
+    datasets: model.datasets.map((d) => ({ ...d, domain: shop.has(d.id) ? "Shop" : "Customers" })),
+  };
+}
+
+function brokenLinks(files: Map<string, string>): string[] {
   const broken: string[] = [];
   for (const [path, text] of files) {
     if (!path.endsWith(".md")) continue;
@@ -46,7 +55,31 @@ test("every relative link points at a rendered file and anchor", () => {
       }
     }
   }
-  expect(broken).toEqual([]);
+  return broken;
+}
+
+test("every relative link points at a rendered file and anchor", () => {
+  expect(brokenLinks(renderModels([metabaseSampleModel(), salesModel()]))).toEqual([]);
+  expect(brokenLinks(renderModels([splitSample(), salesModel()]))).toEqual([]);
+});
+
+test("a model whose datasets carry a domain gets one domain file per domain", () => {
+  const files = renderModels([splitSample()]);
+  expect([...files.keys()].filter((p) => p.startsWith("domains/"))).toEqual([
+    "domains/sample/customers.md",
+    // The native metric has no dataset and no domain, so it falls back to one named after the model.
+    "domains/sample/sample_database.md",
+    "domains/sample/shop.md",
+  ]);
+  const shop = files.get("domains/sample/shop.md") ?? "";
+  expect(shop).toContain("# Domain: Shop (`sample/shop`)");
+  // Metrics follow their dataset: every sample metric is defined on orders, except the native one.
+  expect(shop).toContain("[Revenue](../../metrics/sample/revenue.md)");
+  expect(files.get("domains/sample/customers.md")).not.toContain("metrics/sample/revenue.md");
+  expect(files.get("INDEX.md")).toContain("- [Customers](domains/sample/customers.md): ");
+  expect(files.get("metrics/sample/revenue.md")).toContain(
+    "- Domain: [Shop](../../domains/sample/shop.md)",
+  );
 });
 
 test("hidden fields appear only when something references them", () => {
@@ -71,7 +104,10 @@ test("budgets fail the build and list every file over, not only the first", () =
   ];
   checkBudgets(files, PROFILES.default);
   try {
-    checkBudgets(files, PROFILES.supaboard);
+    checkBudgets(files, {
+      ...PROFILES.default,
+      budgets: { ...PROFILES.default.budgets, metric: 1536 },
+    });
     throw new Error("expected a BudgetError");
   } catch (error) {
     expect(error).toBeInstanceOf(BudgetError);
@@ -126,6 +162,21 @@ test("examples put tricky metrics first and keep at most three per domain", () =
   );
   expect(files.get("examples/sample/z_widgets.md")).toContain("# Example: Widget revenue by month");
   expect(files.get("domains/sample.md")).not.toContain("revenue_by_product_category");
+});
+
+test("glossary terms from the source get their own section above the synonyms", () => {
+  const model = {
+    ...metabaseSampleModel(),
+    glossary: [
+      { term: "AOV", definition: "Average order value.", synonyms: ["basket size"] },
+      { term: "Churn", definition: "A customer with no order in 90 days.", synonyms: [] },
+    ],
+  };
+  const text = renderModels([model]).get("glossary.md") ?? "";
+  expect(text).toContain("## Business terms\n\n| Term | Definition |");
+  expect(text.indexOf("| AOV | Average order value. |")).toBeLessThan(text.indexOf("| Churn |"));
+  expect(text).toContain('| basket size | term "AOV" |');
+  expect(text.indexOf("## Business terms")).toBeLessThan(text.indexOf("## Synonyms"));
 });
 
 test("calculation groups and parameters are reported as not rendered", () => {

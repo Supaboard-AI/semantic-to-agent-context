@@ -1,6 +1,6 @@
 # Asks for the Supaboard team
 
-**Status:** draft, ready to file. Not filed yet. Drafted 2026-10-13, re-checked 2026-10-23: 7 asks are open; asks 5 and 6 need nothing from Supaboard (numbers kept so links stay valid).
+**Status:** closed, not filed (2026-11-07). There is no direct Supaboard connection any more (the hand-off is one markdown file, [plans/supaboard.md](./plans/supaboard.md)), so the loader asks (4, 7, 8) are moot and the rest weren't worth filing on their own. Kept for the record; drafted 2026-10-13, re-checked 2026-10-23.
 **From:** the semantic-to-agent-context project, which loads BI semantic layers (Power BI, Metabase, Tableau, …) into Supaboard agents and migrates BI dashboards as prompts that Supaboard's AI builds. See [architecture.md](./architecture.md) ADR-9 to ADR-14.
 
 - File paths refer to `development/backend` at commit `4173592b` (2026-10-23).

@@ -1,0 +1,3 @@
+{
+  "query": "SELECT\n  COUNT(*) AS \"count\"\nFROM\n  \"ORDERS\"\nWHERE\n  (\"ORDERS\".\"TOTAL\" > 100)\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") >= DATE(DATETIME(DATETIME('now'), '-30 days'))\n  )\n  AND (\n    DATETIME(\"ORDERS\".\"CREATED_AT\") < DATE(DATETIME('now'))\n  )"
+}

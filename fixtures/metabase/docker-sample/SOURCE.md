@@ -1,0 +1,7 @@
+# Metabase in Docker (captured API responses)
+
+- **What:** trimmed API responses from a real Metabase `v0.65.3.4` (`metabase/metabase:latest`, built 2026-11-05), captured 2026-11-07. It holds the Sample Database (H2), the example content that image ships (an "E-commerce Insights" dashboard and its cards), and our own sample content: a segment, metrics, a model, questions, a measure, a glossary term and a two-tab "Sales overview" dashboard. Replayed offline by `platforms/metabase/src/docker-sample.test.ts`.
+- **How it was made:** `bun scripts/metabase-docker-sample.ts` on a fresh `docker run -d --name s2ac-metabase -p 127.0.0.1:3300:3000 metabase/metabase:latest`. The script finishes first-run setup with a random, unsaved password, creates an API key that lives only in memory, adds the content, then runs `scripts/capture-metabase.ts`. Hosts are replaced with `https://metabase.test`; field values are replaced with `value 1…n`.
+- **What 0.65 refused:** a native SQL metric card ("Card of type metric is invalid"), so the native-metric path is covered only by `sample-database`; and filters inside a measure's definition (a measure stage holds only its aggregation).
+- **Not the canonical fixture:** `fixtures/metabase/sample-database` (hand-written) stays the model the context-builder, benchmark and exporter tests compare against.
+- **License:** Apache-2.0, as part of this repository. It contains table and column names of Metabase's sample dataset and Metabase's example content metadata, but no data.

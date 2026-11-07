@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "name": "Sales overview",
+    "archived": false
+  },
+  {
+    "id": 2,
+    "name": "Old KPIs",
+    "archived": true
+  }
+]

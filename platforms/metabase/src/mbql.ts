@@ -63,6 +63,9 @@ type Clause = [string, ...unknown[]];
 const isClause = (value: unknown): value is Clause =>
   Array.isArray(value) && typeof value[0] === "string";
 
+const isRelativeDatetime = (value: unknown): value is Clause =>
+  isClause(value) && value[0] === "relative-datetime";
+
 export class Mbql {
   /** Why parts of the last mapped trees are opaque. */
   readonly reasons: string[] = [];
@@ -185,9 +188,14 @@ export class Mbql {
     const field = this.fieldRef(args[0]);
     if (field === undefined) return this.opaque(`filter "${op}" on an unknown field`, clause);
     const values = args.slice(1);
+    if (values.some(isRelativeDatetime))
+      return this.relativeComparison(op, field, args[0], values, clause);
     switch (op) {
       case "=":
-      case "!=": {
+      case "!=":
+      // MBQL 5 spells several values as `in` / `not-in`; same meaning.
+      case "in":
+      case "not-in": {
         const literals = values.map((v) => this.literal(v));
         if (literals.some((l) => l === undefined)) return this.opaque("non-constant value", clause);
         const nodes = literals as LiteralNode[];
@@ -195,7 +203,7 @@ export class Mbql {
           nodes.length === 1
             ? { op: "compare", field, cmp: "eq", value: nodes[0] as LiteralNode }
             : { op: "in", field, values: nodes };
-        if (op === "=") return p;
+        if (op === "=" || op === "in") return p;
         return p.op === "compare" ? { ...p, cmp: "ne" } : { op: "not", arg: p };
       }
       case "between": {
@@ -208,6 +216,8 @@ export class Mbql {
         return { op: "is_null", field };
       case "time-interval":
         return this.timeInterval(field, values, clause);
+      case "relative-time-interval":
+        return this.relativeTimeInterval(field, values, clause);
       case "not-null":
         return { op: "not", arg: { op: "is_null", field } };
     }
@@ -249,6 +259,90 @@ export class Mbql {
     const current = (options as Record<string, unknown> | undefined)?.["include-current"] === true;
     const [start, end] = n < 0 ? [n, current ? 0 : -1] : n > 0 ? [current ? 0 : 1, n] : [0, 0];
     return { op: "relative_period", field, period, start, end };
+  }
+
+  /**
+   * `["relative-time-interval", field, n, unit, offset, offset-unit]`: a `time-interval` moved by
+   * `offset` periods. Metabase desugars it to the `n` whole periods before (or after) the current
+   * one, shifted by the offset; mapped when both units match, otherwise opaque.
+   */
+  private relativeTimeInterval(field: FieldRef, values: unknown[], clause: unknown): Predicate {
+    const [amount, unit, offset, offsetUnit] = values;
+    const period = PERIODS[String(unit)];
+    if (period === undefined || unit !== offsetUnit) {
+      return this.opaque("relative-time-interval with different or unmapped units", clause);
+    }
+    if (!Number.isInteger(amount) || !Number.isInteger(offset) || amount === 0) {
+      return this.opaque("relative-time-interval with a non-integer amount", clause);
+    }
+    const [n, k] = [amount as number, offset as number];
+    const [start, end] = n < 0 ? [n, -1] : [1, n];
+    return { op: "relative_period", field, period, start: start + k, end: end + k };
+  }
+
+  /**
+   * A comparison against `["relative-datetime", n, unit]`. Metabase buckets the field to `unit`
+   * and compares it with the start of the period `n` units from now, so `> -30 day` is the days
+   * after the one 30 days ago: an open-ended `relative_period`.
+   */
+  private relativeComparison(
+    op: string,
+    field: FieldRef,
+    fieldClause: unknown,
+    values: unknown[],
+    clause: unknown,
+  ): Predicate {
+    const fieldUnit = (isClause(fieldClause) ? fieldClause[2] : undefined) as
+      | Record<string, unknown>
+      | null
+      | undefined;
+    const offsets: number[] = [];
+    let period: TimePeriod | undefined;
+    for (const v of values) {
+      const [, amount, unit = fieldUnit?.["temporal-unit"]] = isRelativeDatetime(v) ? v : [];
+      const p = PERIODS[String(unit)];
+      const n = amount === "current" ? 0 : amount;
+      if (p === undefined || (period !== undefined && p !== period) || !Number.isInteger(n)) {
+        return this.opaque("relative-datetime with an unmapped unit or amount", clause);
+      }
+      const bucket = fieldUnit?.["temporal-unit"];
+      if (bucket !== undefined && bucket !== null && bucket !== "default" && bucket !== p) {
+        return this.opaque("relative-datetime compared with a field in another unit", clause);
+      }
+      period = p;
+      offsets.push(n as number);
+    }
+    const [a, b] = offsets as [number, number | undefined];
+    const range = (start: number | undefined, end: number | undefined): Predicate => ({
+      op: "relative_period",
+      field,
+      period: period as TimePeriod,
+      ...(start === undefined ? {} : { start }),
+      ...(end === undefined ? {} : { end }),
+    });
+    switch (op) {
+      case "=":
+        return offsets.length === 1
+          ? range(a, a)
+          : this.opaque("= with several relative dates", clause);
+      case "!=":
+        return offsets.length === 1
+          ? { op: "not", arg: range(a, a) }
+          : this.opaque("!= with several relative dates", clause);
+      case ">":
+        return range(a + 1, undefined);
+      case ">=":
+        return range(a, undefined);
+      case "<":
+        return range(undefined, a - 1);
+      case "<=":
+        return range(undefined, a);
+      case "between":
+        return b !== undefined && a <= b
+          ? range(a, b)
+          : this.opaque("between with a non-relative or reversed bound", clause);
+    }
+    return this.opaque(`filter "${op}" with a relative date is not mapped`, clause);
   }
 
   /** `["field", <id>|<name>, opts]` → `dataset.field`. */
@@ -314,4 +408,69 @@ function withFilter(expr: MetricExpr, filter: Predicate): MetricExpr {
     default:
       return expr;
   }
+}
+
+// ── MBQL 5 → legacy ─────────────────────────────────────────────────────────────────────────
+
+/** Ops whose MBQL 5 options become the trailing legacy options map. */
+const TRAILING_OPTIONS = new Set(["contains", "starts-with", "ends-with", "time-interval"]);
+
+/**
+ * A one-stage MBQL 5 query (`{stages: [{source-table, aggregation, filters}]}`) as legacy
+ * `{source-table, aggregation, filter}` (a `source-card` becomes `card__<id>`), for measures, which Metabase stores only as MBQL 5.
+ * MBQL 5 puts an options map second in every clause; legacy puts it last on `field` and a few
+ * filters, and nowhere else. Undefined for anything that isn't one stage on a table.
+ */
+export function legacyFromMbql5(
+  query: unknown,
+  options: { firstStage?: boolean } = {},
+): Record<string, unknown> | undefined {
+  const stages = (query as { stages?: unknown })?.stages;
+  if (!Array.isArray(stages) || stages.length === 0) return undefined;
+  // Later stages work on the first one's results (post-aggregation filters, re-aggregation).
+  if (stages.length > 1 && !options.firstStage) return undefined;
+  const stage = stages[0] as Record<string, unknown>;
+  const table = stage["source-table"];
+  const card = stage["source-card"];
+  if (typeof table !== "number" && typeof card !== "number") return undefined;
+  const out: Record<string, unknown> = {
+    "source-table": typeof table === "number" ? table : `card__${card}`,
+  };
+  // MBQL 5 refers to an aggregation by its `lib/uuid`; legacy by its position.
+  const aggregations = Array.isArray(stage["aggregation"])
+    ? (stage["aggregation"] as unknown[])
+    : [];
+  const position = new Map<unknown, number>(
+    aggregations.map((a, i) => [
+      (isClause(a) ? (a[1] as Record<string, unknown>) : {})?.["lib/uuid"],
+      i,
+    ]),
+  );
+  const convert = (value: unknown) => clause(value, position);
+  for (const key of ["aggregation", "breakout", "order-by"]) {
+    if (Array.isArray(stage[key])) out[key] = (stage[key] as unknown[]).map(convert);
+  }
+  if (typeof stage["limit"] === "number") out["limit"] = stage["limit"];
+  const filters = Array.isArray(stage["filters"]) ? stage["filters"].map(convert) : [];
+  if (filters.length === 1) out["filter"] = filters[0];
+  if (filters.length > 1) out["filter"] = ["and", ...filters];
+  return out;
+}
+
+function clause(value: unknown, position: ReadonlyMap<unknown, number>): unknown {
+  if (!isClause(value)) return value;
+  const [op, second, ...rest] = value;
+  const isOptions = typeof second === "object" && second !== null && !Array.isArray(second);
+  if (!isOptions) return [op, ...[second, ...rest].map((v) => clause(v, position))];
+  const options = Object.fromEntries(
+    Object.entries(second as Record<string, unknown>).filter(
+      ([k]) => !k.startsWith("lib/") && k !== "base-type" && k !== "effective-type",
+    ),
+  );
+  const args = rest.map((v) => clause(v, position));
+  if (op === "field") return ["field", args[0], Object.keys(options).length > 0 ? options : null];
+  if (op === "value") return args[0];
+  if (op === "aggregation") return ["aggregation", position.get(args[0]) ?? args[0]];
+  if (TRAILING_OPTIONS.has(op) && Object.keys(options).length > 0) return [op, ...args, options];
+  return [op, ...args];
 }

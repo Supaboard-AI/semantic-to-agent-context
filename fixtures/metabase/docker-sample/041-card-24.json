@@ -1,0 +1,78 @@
+{
+  "id": 24,
+  "name": "Orders by product category",
+  "description": "Compares the orders of each category quarter over quarter",
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "metric",
+          19
+        ]
+      ],
+      "breakout": [
+        [
+          "field",
+          18,
+          {
+            "base-type": "type/Text",
+            "source-field": 14
+          }
+        ],
+        [
+          "field",
+          13,
+          {
+            "temporal-unit": "quarter",
+            "base-type": "type/DateTime",
+            "original-temporal-unit": "month"
+          }
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "time-interval",
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime"
+          }
+        ],
+        -2,
+        "year",
+        {
+          "include-current": true
+        }
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "CATEGORY",
+      "display_name": "Product → Category",
+      "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+      "base_type": "type/Text",
+      "semantic_type": "type/Category"
+    },
+    {
+      "name": "CREATED_AT",
+      "display_name": "Created At: Quarter",
+      "description": "The date and time an order was submitted.",
+      "base_type": "type/DateTime",
+      "semantic_type": "type/CreationTimestamp"
+    },
+    {
+      "name": "count",
+      "display_name": "Count",
+      "base_type": "type/BigInteger",
+      "semantic_type": "type/Quantity"
+    }
+  ]
+}

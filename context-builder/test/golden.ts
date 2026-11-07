@@ -49,7 +49,7 @@ export function renderModels(models: SemanticModel[], profile: ProfileId = "defa
       manifest_version: 1,
       tool: { name: "s2ac", version: "0.0.0-test" },
       schema_version: 1,
-      ir_version: 1,
+      ir_version: 2,
       sources: [],
     },
   });

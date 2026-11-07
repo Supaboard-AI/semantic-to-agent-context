@@ -9,7 +9,9 @@ export const GLOSSARY_PATH = "glossary.md";
 export const IR_SPEC_PATH = "ir-spec.md";
 export const MANIFEST_PATH = "manifest.json";
 
-export const domainPath = (model: string) => `domains/${model}.md`;
+/** `domains/<model>.md`, or `domains/<model>/<domain>.md` when a model is split into domains. */
+export const domainPath = (model: string, domain?: string) =>
+  domain === undefined ? `domains/${model}.md` : `domains/${model}/${domain}.md`;
 export const entityPath = (model: string, dataset: string) => `entities/${model}/${dataset}.md`;
 export const metricPath = (model: string, metric: string) => `metrics/${model}/${metric}.md`;
 export const examplePath = (model: string, query: string) => `examples/${model}/${query}.md`;

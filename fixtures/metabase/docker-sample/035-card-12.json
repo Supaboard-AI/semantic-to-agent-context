@@ -1,0 +1,118 @@
+{
+  "id": 12,
+  "name": "Revenue and orders over time",
+  "description": "Cumulative revenue overlaid with number of orders placed each month",
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "metric",
+          9
+        ],
+        [
+          "sum",
+          [
+            "field",
+            2,
+            {
+              "base-type": "type/Integer"
+            }
+          ]
+        ],
+        [
+          "sum",
+          [
+            "field",
+            3,
+            {
+              "base-type": "type/Float"
+            }
+          ]
+        ],
+        [
+          "count"
+        ]
+      ],
+      "breakout": [
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime",
+            "temporal-unit": "quarter"
+          }
+        ],
+        [
+          "field",
+          18,
+          {
+            "base-type": "type/Text",
+            "source-field": 14
+          }
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "time-interval",
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime"
+          }
+        ],
+        -2,
+        "year",
+        {
+          "include-current": true
+        }
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "CREATED_AT",
+      "display_name": "Created At: Quarter",
+      "description": "The date and time an order was submitted.",
+      "base_type": "type/DateTime",
+      "semantic_type": "type/CreationTimestamp"
+    },
+    {
+      "name": "CATEGORY",
+      "display_name": "Product → Category",
+      "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+      "base_type": "type/Text",
+      "semantic_type": "type/Category"
+    },
+    {
+      "name": "sum",
+      "display_name": "Sum of Total",
+      "base_type": "type/Float",
+      "semantic_type": null
+    },
+    {
+      "name": "sum_2",
+      "display_name": "Sum of Quantity",
+      "base_type": "type/BigInteger",
+      "semantic_type": "type/Quantity"
+    },
+    {
+      "name": "sum_3",
+      "display_name": "Sum of Discount",
+      "base_type": "type/Float",
+      "semantic_type": "type/Discount"
+    },
+    {
+      "name": "count",
+      "display_name": "Count",
+      "base_type": "type/BigInteger",
+      "semantic_type": "type/Quantity"
+    }
+  ]
+}

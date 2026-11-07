@@ -1,0 +1,47 @@
+{
+  "id": 20,
+  "name": "Total orders by product category",
+  "description": "Breaks down the overall performance of each of the product categories",
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "breakout": [
+        [
+          "field",
+          18,
+          {
+            "base-type": "type/Text",
+            "source-field": 14
+          }
+        ]
+      ],
+      "aggregation": [
+        [
+          "metric",
+          19
+        ]
+      ],
+      "source-table": 2
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "CATEGORY",
+      "display_name": "Product → Category",
+      "description": "The type of product, valid values include: Doohicky, Gadget, Gizmo and Widget",
+      "base_type": "type/Text",
+      "semantic_type": "type/Category"
+    },
+    {
+      "name": "count",
+      "display_name": "Count",
+      "base_type": "type/BigInteger",
+      "semantic_type": "type/Quantity"
+    }
+  ]
+}

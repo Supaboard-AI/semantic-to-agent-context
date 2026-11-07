@@ -182,16 +182,49 @@ test("a Metabase source builds end to end from the saved sample", async () => {
     'source "sample" (metabase, https://metabase.test): extracting',
     "  sample: 1 database(s)",
     '  sample: database "Sample Database" (h2): 4 table(s)',
+    "  sample: reading values of 4 field(s)",
     "  sample: 1 segment(s); 9 card(s): 5 metric(s), 1 model(s), 3 question(s)",
     "  sample: compiling 6 quer(ies) with /api/dataset/native",
+    "  sample: 1 dashboard(s)",
     'source "sample": 5 dataset(s), 5 metric(s), 2 verified quer(ies) in N s',
-    'coverage "sample": 2 note, 1 skipped (details in manifest.json)',
+    'coverage "sample": 1 unmapped, 5 note, 1 skipped (details in manifest.json)',
     expect.stringMatching(/^rendered 1\d file\(s\), \d+\.\d KB \(profile default\)$/),
   ]);
   const index = await Bun.file(join(dir, "context", "INDEX.md")).text();
   expect(index).toContain("[Revenue](metrics/sample/revenue.md)");
   expect(await Bun.file(join(dir, "context", "entities", "sample", "orders.md")).exists()).toBe(
     true,
+  );
+});
+
+test("the supaboard profile also writes the one-file context", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "s2ac-build-"));
+  await writeFile(
+    join(dir, "s2ac.config.yaml"),
+    "version: 1\noutput:\n  profile: supaboard\nsources:\n  - id: sample\n    platform: metabase\n    url: https://metabase.test\n    credentials:\n      api_key: { env: MB_KEY }\n",
+  );
+  // A folder left by an earlier, too-big build is replaced by the one file.
+  await mkdir(join(dir, "context", "supaboard-context"), { recursive: true });
+  await writeFile(join(dir, "context", "supaboard-context", "INDEX.md"), "stale\n");
+  const responses = await loadResponses(
+    join(import.meta.dir, "../../../fixtures/metabase/sample-database"),
+  );
+  const err: string[] = [];
+  const code = await build(
+    {
+      config: undefined,
+      out: undefined,
+      driverContext: fixtureContext({ responses, env: { MB_KEY: "mb_test_key_for_fake_server" } }),
+    },
+    { cwd: dir, out: () => {}, err: (l) => err.push(l) },
+  );
+  expect({ code, err }).toEqual({ code: EXIT.ok, err: [] });
+  const markdown = await Bun.file(join(dir, "context", "supaboard-context.md")).text();
+  expect(markdown.startsWith("# Business context: Sample Database\n")).toBe(true);
+  expect(markdown).toContain("<!-- file: metrics/sample/revenue.md -->");
+  expect(await Bun.file(join(dir, "context", "supaboard-bundle.json")).exists()).toBe(false);
+  expect(await Bun.file(join(dir, "context", "supaboard-context", "INDEX.md")).exists()).toBe(
+    false,
   );
 });
 

@@ -53,7 +53,7 @@
 
 ## 4. Versioning
 
-- `IR_SPEC_VERSION` is `"<IR_VERSION>.<revision>"`, currently `1.0`.
+- `IR_SPEC_VERSION` is `"<IR_VERSION>.<revision>"`, currently `2.0` (2 since 2026-11-06, when `relative_period` bounds became optional).
   - The major part changes when the IR's meaning or shape changes. It always equals `IR_VERSION`.
   - The revision changes when the text is clarified without changing meaning, e.g. after benchmark review.
 - `manifest.json` records `ir_spec: {version, sections: [ids]}` next to `ir_version`. A consumer can tell which constructs a context uses without reading the spec.

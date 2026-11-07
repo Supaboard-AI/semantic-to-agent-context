@@ -1,0 +1,47 @@
+{
+  "id": 47,
+  "name": "Orders by customer source",
+  "description": null,
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "metric",
+          41
+        ]
+      ],
+      "source-table": 2,
+      "breakout": [
+        [
+          "field",
+          30,
+          {
+            "base-type": "type/Text",
+            "source-field": 11
+          }
+        ]
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "SOURCE",
+      "display_name": "User → Source",
+      "description": "The channel through which we acquired this user. Valid values include: Affiliate, Facebook, Google, Organic and Twitter",
+      "base_type": "type/Text",
+      "semantic_type": "type/Source"
+    },
+    {
+      "name": "count",
+      "display_name": "Order count",
+      "base_type": "type/Integer",
+      "semantic_type": "type/Quantity"
+    }
+  ]
+}

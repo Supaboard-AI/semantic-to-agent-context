@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import {
   MANIFEST_VERSION,
@@ -13,6 +13,13 @@ import {
   SCHEMA_VERSION,
   type SourceConfig,
 } from "@s2ac/core";
+import {
+  ingestChunks,
+  knownGaps,
+  MARKDOWN_DIR,
+  MARKDOWN_FILE,
+  renderMarkdown,
+} from "@s2ac/exporter-supaboard";
 import { createDriverContext, type KitDriverContext } from "@s2ac/platforms-shared";
 import { CONFIG_FILENAMES, type Config, findConfigFile, loadConfig } from "../config.ts";
 import { DRIVERS, type DriverRegistry } from "../drivers.ts";
@@ -92,6 +99,21 @@ export async function build(options: BuildOptions, io: Io): Promise<number> {
       sources: config.sources.map((s) => manifestSource(s, config)),
     },
   });
+  if (config.output.profile === "supaboard") {
+    // The hand-off: the whole tree as one markdown file (a folder of them if Supaboard wouldn't
+    // ingest one), given to Supaboard as is.
+    const handoff = renderMarkdown(
+      files,
+      `Business context: ${context.models.map((m) => m.name).join(", ")}`,
+      { gaps: knownGaps(context.models, coverage) },
+    );
+    for (const [name, text] of handoff) {
+      files.set(name, text);
+      log(
+        `${name}: ${(Buffer.byteLength(text) / 1024).toFixed(1)} KB, ${ingestChunks(text)} chunk(s)`,
+      );
+    }
+  }
   const bytes = [...files.values()].reduce((n, text) => n + Buffer.byteLength(text), 0);
   log(
     `rendered ${files.size} file(s), ${(bytes / 1024).toFixed(1)} KB (profile ${config.output.profile})`,
@@ -99,6 +121,11 @@ export async function build(options: BuildOptions, io: Io): Promise<number> {
   // Every file is checked before any is written, so a leak leaves no partial output.
   for (const [name, text] of files) ctx.guard.assertClean(text, name);
   await mkdir(outDir, { recursive: true });
+  if (config.output.profile === "supaboard") {
+    // The one-file and folder forms never sit side by side: drop whichever a past build left.
+    await rm(join(outDir, MARKDOWN_FILE), { force: true });
+    await rm(join(outDir, MARKDOWN_DIR), { recursive: true, force: true });
+  }
   for (const [name, text] of files) {
     await mkdir(join(outDir, dirname(name)), { recursive: true });
     await Bun.write(join(outDir, name), text);

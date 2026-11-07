@@ -1,7 +1,6 @@
 /** `INDEX.md`: the always-loaded entry point (docs/plans/context-builder.md §5). */
 import { type Conflict, type Context, compareCodeUnits, type Metric, metricRank } from "@s2ac/core";
 import {
-  domainPath,
   entityPath,
   GLOSSARY_PATH,
   INDEX_PATH,
@@ -74,7 +73,7 @@ export function renderIndex(
           .map(({ view, metric }) => [
             view.metricLink(path, metric),
             cell(definitionCell(metric)),
-            view.domainLink(path),
+            view.domainLink(path, metric),
           ]),
       ),
     );
@@ -121,13 +120,15 @@ export function renderIndex(
   parts.push(
     "## Domains",
     views
-      .map((v) => {
-        const names = capList(
-          v.datasets.map((d) => d.id),
-          DOMAIN_ENTITY_NAMES,
-        );
-        return `- ${link(v.model.name, path, domainPath(v.model.id))}: ${names}; ${v.metrics.length} metrics`;
-      })
+      .flatMap((v) =>
+        v.domains.map((d) => {
+          const names = capList(
+            d.datasets.map((x) => x.id),
+            DOMAIN_ENTITY_NAMES,
+          );
+          return `- ${link(d.name, path, d.path)}: ${names}; ${d.metrics.length} metrics`;
+        }),
+      )
       .join("\n"),
   );
   return `${parts.join("\n\n")}\n`;

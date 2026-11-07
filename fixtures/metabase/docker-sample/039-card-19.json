@@ -1,0 +1,62 @@
+{
+  "id": 19,
+  "name": "Number of Orders",
+  "description": "Canonical metric for number of orders placed",
+  "type": "metric",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "count"
+        ]
+      ],
+      "breakout": [
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime",
+            "temporal-unit": "month"
+          }
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "time-interval",
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime"
+          }
+        ],
+        -3,
+        "year",
+        {
+          "include-current": true
+        }
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "CREATED_AT",
+      "display_name": "Created At: Month",
+      "description": "The date and time an order was submitted.",
+      "base_type": "type/DateTime",
+      "semantic_type": "type/CreationTimestamp",
+      "fk_target_field_id": null
+    },
+    {
+      "name": "count",
+      "display_name": "Count",
+      "base_type": "type/BigInteger",
+      "semantic_type": "type/Quantity"
+    }
+  ]
+}

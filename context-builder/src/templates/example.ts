@@ -10,7 +10,7 @@ export function renderExample(view: ModelView, q: VerifiedQuery): string {
   const parts = [
     anchor(q.id),
     `# Example: ${cell(q.question)}`,
-    [`- Domain: ${view.domainLink(path)}`, ...(uses ? [`- Uses: ${uses}`] : [])].join("\n"),
+    [`- Domain: ${view.domainLink(path, q)}`, ...(uses ? [`- Uses: ${uses}`] : [])].join("\n"),
   ];
   if (q.native_query) parts.push(nativeQueryBlock(view, q.native_query, "Query"));
   return `${parts.join("\n\n")}\n`;

@@ -15,6 +15,6 @@ One row per customer account.
 | `id` | integer |  | primary key |
 | `name` | string |  | name |
 | `city` | string |  | city |
-| `state` | string |  | state |
-| `source` | string | The channel the customer signed up through. | source |
+| `state` | string |  | state; values: AK, AL, AR, AZ, CA, CO, CT, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD |
+| `source` | string | The channel the customer signed up through. | source; values: Affiliate, Facebook, Google, Organic, Twitter |
 | `created_at` | datetime |  | creation timestamp |

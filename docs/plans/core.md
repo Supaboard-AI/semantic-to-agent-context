@@ -125,7 +125,7 @@ Values are `literal{value, datatype?}`, `parameter{parameter}` or `current_user{
 
 **Partial understanding:** `opaque` can appear inside a larger tree. `irStatus(ir)` returns `complete`, `partial` or `opaque`. Coverage counts use it, and agents get rule 4 of ADR-8 for anything that isn't `complete`.
 
-`IR_VERSION` (1) is exported for the manifest. `IR_METRIC_OPS`, `IR_ROW_OPS`, `IR_PREDICATE_OPS` and `IR_TIME_TRANSFORMS` are runtime lists, so the spec generator (plan 3) and validation can't drift from the types.
+`IR_VERSION` (2; 1 until `relative_period` bounds became optional on 2026-11-06) is exported for the manifest. `IR_METRIC_OPS`, `IR_ROW_OPS`, `IR_PREDICATE_OPS` and `IR_TIME_TRANSFORMS` are runtime lists, so the spec generator (plan 3) and validation can't drift from the types.
 
 ### Example
 

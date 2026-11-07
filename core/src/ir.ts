@@ -9,7 +9,7 @@
 import type { FieldRef } from "./ids.ts";
 
 /** Bumped when the meaning or shape of any IR construct changes. Recorded in manifest.json. */
-export const IR_VERSION = 1;
+export const IR_VERSION = 2;
 
 export const AGGREGATIONS = [
   "sum",
@@ -273,9 +273,11 @@ export type Predicate =
   /**
    * The date falls in whole periods `start`…`end` (inclusive) counted from the current one, which
    * contains today: `{period: "day", start: -30, end: -1}` is the 30 days before today. Relative to
-   * when the query runs, not to the question's filter context (Metabase `time-interval`).
+   * when the query runs, not to the question's filter context (Metabase `time-interval`). A missing
+   * `start` or `end` leaves that side open (Metabase `relative-datetime` comparisons); at least one
+   * is set.
    */
-  | { op: "relative_period"; field: FieldRef; period: TimePeriod; start: number; end: number }
+  | { op: "relative_period"; field: FieldRef; period: TimePeriod; start?: number; end?: number }
   | { op: "and" | "or"; args: Predicate[] }
   | { op: "not"; arg: Predicate }
   /** Compares two expressions of the same level (e.g. `[Margin] > 0` inside `if`). */

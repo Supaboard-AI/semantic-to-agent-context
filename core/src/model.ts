@@ -193,6 +193,8 @@ export interface Field {
   format?: string;
   /** Field ID (same dataset) this field sorts by. */
   sort_by?: string;
+  /** Up to 20 distinct values, as text, for low-cardinality fields (filter literals). */
+  sample_values?: string[];
   binding: Binding;
   origin?: Origin;
 }
@@ -215,6 +217,11 @@ export interface Dataset {
   label?: string;
   description?: string;
   ai_context?: AiContext;
+  /**
+   * The domain (a display name) this dataset belongs to, when the driver splits a large model;
+   * absent means one domain for the whole model.
+   */
+  domain?: string;
   role: DatasetRole;
   /** Field IDs. */
   primary_key: string[];
@@ -261,6 +268,8 @@ export interface Metric {
   id: string;
   name: string;
   label?: string;
+  /** Like `Dataset.domain`; absent means the domain of the metric's `dataset`. */
+  domain?: string;
   /** The author's description, verbatim. */
   description?: string;
   /** Set by the definitions pass. */
@@ -459,6 +468,16 @@ export interface Presentation {
   reports: Report[];
 }
 
+// ── Glossary ────────────────────────────────────────────────────────────────────────────────
+
+/** A business term the source tool defines (Metabase 0.59+ glossary). Not tied to one object. */
+export interface GlossaryTerm {
+  term: string;
+  definition: string;
+  synonyms: string[];
+  origin?: Origin;
+}
+
 // ── The model ───────────────────────────────────────────────────────────────────────────────
 
 export interface SemanticModel {
@@ -479,5 +498,7 @@ export interface SemanticModel {
   verified_queries: VerifiedQuery[];
   security: Security;
   presentation?: Presentation;
+  /** Business terms with definitions; absent when the source has none. */
+  glossary?: GlossaryTerm[];
   custom_extensions: CustomExtension[];
 }

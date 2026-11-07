@@ -23,12 +23,36 @@ export function renderGlossary(views: readonly ModelView[], title: string): stri
       }
     }
   }
-  if (rows.length === 0) return undefined;
+  // Business terms the source defines (Metabase glossary), with their synonyms as extra rows.
+  const defined: Array<{ term: string; definition: string }> = [];
+  for (const view of views) {
+    for (const g of view.model.glossary ?? []) {
+      defined.push({ term: g.term, definition: g.definition });
+      add(g.synonyms, `term "${g.term}"`);
+    }
+  }
+  if (rows.length === 0 && defined.length === 0) return undefined;
   const unique = [...new Map(rows.map((r) => [`${r.term}\u0000${r.means}`, r])).values()].sort(
     (a, b) => compareCodeUnits(a.term, b.term) || compareCodeUnits(a.means, b.means),
   );
-  return `# ${title}\n\n${table(
-    ["Term", "Means"],
-    unique.map((r) => [cell(r.term), r.means]),
-  )}\n`;
+  const sections = [`# ${title}`];
+  if (defined.length > 0) {
+    const sorted = defined.sort(
+      (a, b) => compareCodeUnits(a.term, b.term) || compareCodeUnits(a.definition, b.definition),
+    );
+    sections.push(
+      `## Business terms\n\n${table(
+        ["Term", "Definition"],
+        sorted.map((g) => [cell(g.term), cell(g.definition)]),
+      )}`,
+    );
+  }
+  if (unique.length > 0) {
+    const synonyms = table(
+      ["Term", "Means"],
+      unique.map((r) => [cell(r.term), r.means]),
+    );
+    sections.push(defined.length > 0 ? `## Synonyms\n\n${synonyms}` : synonyms);
+  }
+  return `${sections.join("\n\n")}\n`;
 }

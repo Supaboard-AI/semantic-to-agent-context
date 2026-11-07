@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "Order revenue",
+    "description": "Sum of order totals.",
+    "table_id": 2,
+    "definition": {
+      "lib/type": "mbql/query",
+      "stages": [
+        {
+          "source-table": 2,
+          "lib/type": "mbql.stage/mbql",
+          "aggregation": [
+            [
+              "sum",
+              {
+                "lib/uuid": "99995921-f779-43de-856e-0725a98410a0"
+              },
+              [
+                "field",
+                {
+                  "lib/uuid": "65c7a92c-7bcf-4a06-b60f-7e25125f426d"
+                },
+                5
+              ]
+            ]
+          ]
+        }
+      ],
+      "database": 1,
+      "lib/metadata": null
+    },
+    "archived": false
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "id": 15,
+  "name": "Revenue per quarter",
+  "description": "Total revenue last quarter compared to the previous",
+  "type": "question",
+  "archived": false,
+  "database_id": 1,
+  "dataset_query": {
+    "database": 1,
+    "type": "query",
+    "query": {
+      "aggregation": [
+        [
+          "metric",
+          9
+        ]
+      ],
+      "breakout": [
+        [
+          "field",
+          13,
+          {
+            "base-type": "type/DateTime",
+            "temporal-unit": "quarter"
+          }
+        ]
+      ],
+      "source-table": 2,
+      "filter": [
+        "in",
+        [
+          "field",
+          18,
+          {
+            "base-type": "type/Text",
+            "source-field": 14
+          }
+        ],
+        "Doohickey",
+        "Gizmo",
+        "Gadget",
+        "Widget"
+      ]
+    }
+  },
+  "view_count": 0,
+  "result_metadata": [
+    {
+      "name": "CREATED_AT",
+      "display_name": "Created At: Quarter",
+      "description": "The date and time an order was submitted.",
+      "base_type": "type/DateTime",
+      "semantic_type": "type/CreationTimestamp"
+    },
+    {
+      "name": "sum",
+      "display_name": "Sum of Total",
+      "base_type": "type/Float",
+      "semantic_type": null
+    }
+  ]
+}

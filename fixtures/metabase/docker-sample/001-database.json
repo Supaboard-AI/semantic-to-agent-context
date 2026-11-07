@@ -1,0 +1,8 @@
+[
+  {
+    "id": 1,
+    "name": "Sample Database",
+    "engine": "sqlite",
+    "description": "Some example data for you to play around with."
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "id": 1,
+  "name": "Sales overview",
+  "description": "Revenue and orders at a glance.",
+  "view_count": 57,
+  "tabs": [
+    {
+      "id": 6,
+      "name": "Orders",
+      "position": 1
+    },
+    {
+      "id": 5,
+      "name": "Overview",
+      "position": 0
+    }
+  ],
+  "parameters": [
+    {
+      "id": "p1",
+      "name": "Category",
+      "slug": "category",
+      "type": "string/="
+    },
+    {
+      "id": "p2",
+      "name": "Order date",
+      "slug": "order_date",
+      "type": "date/relative"
+    },
+    {
+      "id": "p3",
+      "name": "Vendor search",
+      "slug": "vendor",
+      "type": "string/contains"
+    }
+  ],
+  "dashcards": [
+    {
+      "id": 101,
+      "card_id": 12,
+      "dashboard_tab_id": 5,
+      "row": 0,
+      "col": 0,
+      "size_x": 6,
+      "size_y": 3,
+      "card": {
+        "id": 12,
+        "name": "Revenue",
+        "display": "scalar",
+        "type": "metric",
+        "dataset_query": {
+          "database": 1,
+          "type": "query",
+          "query": {
+            "source-table": 2,
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  13,
+                  null
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      "parameter_mappings": [
+        {
+          "parameter_id": "p2",
+          "card_id": 12,
+          "target": [
+            "dimension",
+            [
+              "field",
+              16,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "card_id": 21,
+      "dashboard_tab_id": 5,
+      "row": 0,
+      "col": 6,
+      "size_x": 12,
+      "size_y": 6,
+      "card": {
+        "id": 21,
+        "name": "Revenue by product category",
+        "display": "bar",
+        "type": "question",
+        "dataset_query": {
+          "database": 1,
+          "type": "query",
+          "query": {
+            "source-table": 2,
+            "aggregation": [
+              [
+                "metric",
+                12
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                29,
+                {
+                  "source-field": 11
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "parameter_mappings": [
+        {
+          "parameter_id": "p1",
+          "card_id": 21,
+          "target": [
+            "dimension",
+            [
+              "field",
+              29,
+              {
+                "source-field": 11
+              }
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p2",
+          "card_id": 21,
+          "target": [
+            "dimension",
+            [
+              "field",
+              16,
+              null
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {
+        "card.title": "Revenue by category"
+      }
+    },
+    {
+      "id": 103,
+      "card_id": null,
+      "dashboard_tab_id": 5,
+      "row": 3,
+      "col": 0,
+      "size_x": 6,
+      "size_y": 3,
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "text"
+        }
+      }
+    },
+    {
+      "id": 104,
+      "card_id": 23,
+      "dashboard_tab_id": 6,
+      "row": 0,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 8,
+      "card": {
+        "id": 23,
+        "name": "Recent orders",
+        "display": "table",
+        "type": "question",
+        "dataset_query": {
+          "database": 1,
+          "type": "query",
+          "query": {
+            "source-table": 2,
+            "limit": 10
+          }
+        }
+      },
+      "parameter_mappings": [
+        {
+          "parameter_id": "p3",
+          "card_id": 23,
+          "target": [
+            "dimension",
+            [
+              "field",
+              999,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "card_id": 31,
+      "dashboard_tab_id": 6,
+      "row": 8,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "card": {
+        "id": 31,
+        "name": "Customer lifetime value",
+        "display": "table",
+        "type": "model",
+        "dataset_query": {
+          "database": 1,
+          "type": "native",
+          "native": {
+            "query": "SELECT \"USER_ID\", SUM(\"TOTAL\") AS \"LIFETIME_VALUE\"\nFROM \"PUBLIC\".\"ORDERS\"\nGROUP BY \"USER_ID\"",
+            "template-tags": {}
+          }
+        }
+      }
+    }
+  ]
+}

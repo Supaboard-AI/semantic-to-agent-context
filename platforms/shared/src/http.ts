@@ -153,5 +153,16 @@ export async function fetchJson<T = unknown>(
       response.statusText,
     );
   }
-  return (await response.json()) as T;
+  const text = await response.text();
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    // e.g. a suspended Metabase Cloud instance answers 200 with an HTML page. Only the page's
+    // <title> is quoted: the body might echo a token or personal data.
+    const title = /<title>\s*([^<]{1,80}?)\s*<\/title>/i.exec(text)?.[1];
+    const type = response.headers.get("content-type")?.split(";")[0] ?? "no content type";
+    throw new Error(
+      `${(init.method ?? "GET").toUpperCase()} ${redactUrls(String(url))} returned ${response.status} ${type}, not JSON${title ? ` ("${title}")` : ""}`,
+    );
+  }
 }

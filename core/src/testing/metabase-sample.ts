@@ -45,42 +45,54 @@ export function metabaseSampleModel(): SemanticModel {
         "orders",
         "Orders",
         [
-          column("id", "ID", "integer", { semantic_type: "type/PK", binding: at("ORDERS", "ID") }),
+          column("id", "ID", "integer", {
+            semantic_type: "type/PK",
+            binding: at("ORDERS", "ID"),
+            origin: { key: "field:9" },
+          }),
           column("user_id", "User ID", "integer", {
             semantic_type: "type/FK",
             binding: at("ORDERS", "USER_ID"),
+            origin: { key: "field:10" },
           }),
           column("product_id", "Product ID", "integer", {
             semantic_type: "type/FK",
             binding: at("ORDERS", "PRODUCT_ID"),
+            origin: { key: "field:11" },
           }),
           column("subtotal", "Subtotal", "decimal", {
             description: "Price before tax and discounts.",
             semantic_type: "type/Currency",
             binding: at("ORDERS", "SUBTOTAL"),
+            origin: { key: "field:12" },
           }),
           column("tax", "Tax", "decimal", {
             semantic_type: "type/Currency",
             binding: at("ORDERS", "TAX"),
+            origin: { key: "field:14" },
           }),
           column("total", "Total", "decimal", {
             description: "Amount billed, including tax.",
             semantic_type: "type/Currency",
             binding: at("ORDERS", "TOTAL"),
+            origin: { key: "field:13" },
           }),
           column("discount", "Discount", "decimal", {
             semantic_type: "type/Discount",
             binding: at("ORDERS", "DISCOUNT"),
+            origin: { key: "field:15" },
           }),
           column("created_at", "Created At", "datetime", {
             description: "When the order was placed.",
             semantic_type: "type/CreationTimestamp",
             dimension: { is_time: true },
             binding: at("ORDERS", "CREATED_AT"),
+            origin: { key: "field:16" },
           }),
           column("quantity", "Quantity", "integer", {
             semantic_type: "type/Quantity",
             binding: at("ORDERS", "QUANTITY"),
+            origin: { key: "field:17" },
           }),
         ],
         {
@@ -95,28 +107,60 @@ export function metabaseSampleModel(): SemanticModel {
         "people",
         "People",
         [
-          column("id", "ID", "integer", { semantic_type: "type/PK", binding: at("PEOPLE", "ID") }),
+          column("id", "ID", "integer", {
+            semantic_type: "type/PK",
+            binding: at("PEOPLE", "ID"),
+            origin: { key: "field:40" },
+          }),
           column("name", "Name", "string", {
             semantic_type: "type/Name",
             binding: at("PEOPLE", "NAME"),
+            origin: { key: "field:41" },
           }),
           column("city", "City", "string", {
             semantic_type: "type/City",
             binding: at("PEOPLE", "CITY"),
+            origin: { key: "field:42" },
           }),
           column("state", "State", "string", {
             semantic_type: "type/State",
             binding: at("PEOPLE", "STATE"),
+            origin: { key: "field:43" },
+            sample_values: [
+              "AK",
+              "AL",
+              "AR",
+              "AZ",
+              "CA",
+              "CO",
+              "CT",
+              "DE",
+              "FL",
+              "GA",
+              "HI",
+              "IA",
+              "ID",
+              "IL",
+              "IN",
+              "KS",
+              "KY",
+              "LA",
+              "MA",
+              "MD",
+            ],
           }),
           column("source", "Source", "string", {
             description: "The channel the customer signed up through.",
             semantic_type: "type/Source",
             binding: at("PEOPLE", "SOURCE"),
+            origin: { key: "field:44" },
+            sample_values: ["Affiliate", "Facebook", "Google", "Organic", "Twitter"],
           }),
           column("created_at", "Created At", "datetime", {
             semantic_type: "type/CreationTimestamp",
             dimension: { is_time: true },
             binding: at("PEOPLE", "CREATED_AT"),
+            origin: { key: "field:45" },
           }),
         ],
         {
@@ -134,28 +178,39 @@ export function metabaseSampleModel(): SemanticModel {
           column("id", "ID", "integer", {
             semantic_type: "type/PK",
             binding: at("PRODUCTS", "ID"),
+            origin: { key: "field:25" },
           }),
-          column("ean", "Ean", "string", { hidden: true, binding: at("PRODUCTS", "EAN") }),
+          column("ean", "Ean", "string", {
+            hidden: true,
+            binding: at("PRODUCTS", "EAN"),
+            origin: { key: "field:26" },
+          }),
           column("title", "Title", "string", {
             semantic_type: "type/Title",
             binding: at("PRODUCTS", "TITLE"),
+            origin: { key: "field:27" },
           }),
           column("category", "Category", "string", {
             description: "One of Doohickey, Gadget, Gizmo or Widget.",
             semantic_type: "type/Category",
             binding: at("PRODUCTS", "CATEGORY"),
+            origin: { key: "field:29" },
+            sample_values: ["Doohickey", "Gadget", "Gizmo", "Widget"],
           }),
           column("vendor", "Vendor", "string", {
             semantic_type: "type/Company",
             binding: at("PRODUCTS", "VENDOR"),
+            origin: { key: "field:28" },
           }),
           column("price", "Price", "decimal", {
             semantic_type: "type/Currency",
             binding: at("PRODUCTS", "PRICE"),
+            origin: { key: "field:30" },
           }),
           column("rating", "Rating", "decimal", {
             semantic_type: "type/Score",
             binding: at("PRODUCTS", "RATING"),
+            origin: { key: "field:31" },
           }),
         ],
         {
@@ -170,19 +225,27 @@ export function metabaseSampleModel(): SemanticModel {
         "reviews",
         "Reviews",
         [
-          column("id", "ID", "integer", { semantic_type: "type/PK", binding: at("REVIEWS", "ID") }),
+          column("id", "ID", "integer", {
+            semantic_type: "type/PK",
+            binding: at("REVIEWS", "ID"),
+            origin: { key: "field:50" },
+          }),
           column("product_id", "Product ID", "integer", {
             semantic_type: "type/FK",
             binding: at("REVIEWS", "PRODUCT_ID"),
+            origin: { key: "field:51" },
           }),
           column("rating", "Rating", "integer", {
             semantic_type: "type/Score",
             binding: at("REVIEWS", "RATING"),
+            origin: { key: "field:52" },
+            sample_values: ["1", "2", "3", "4", "5"],
           }),
           column("created_at", "Created At", "datetime", {
             semantic_type: "type/CreationTimestamp",
             dimension: { is_time: true },
             binding: at("REVIEWS", "CREATED_AT"),
+            origin: { key: "field:53" },
           }),
         ],
         {
@@ -198,10 +261,14 @@ export function metabaseSampleModel(): SemanticModel {
         "customer_lifetime_value",
         "Customer lifetime value",
         [
-          column("user_id", "User ID", "integer", { semantic_type: "type/FK" }),
+          column("user_id", "User ID", "integer", {
+            semantic_type: "type/FK",
+            origin: { key: "column:USER_ID" },
+          }),
           column("lifetime_value", "Lifetime value", "decimal", {
             description: "Sum of the customer's order totals.",
             semantic_type: "type/Currency",
+            origin: { key: "column:LIFETIME_VALUE" },
           }),
         ],
         {

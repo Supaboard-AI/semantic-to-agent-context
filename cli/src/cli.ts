@@ -1,6 +1,5 @@
 import { parseArgs } from "node:util";
 import { build } from "./commands/build.ts";
-import { load } from "./commands/load.ts";
 import { ConfigError } from "./config.ts";
 import { EXIT, type Io, TOOL_NAME, TOOL_VERSION } from "./runtime.ts";
 
@@ -10,13 +9,11 @@ const HELP = `${TOOL_NAME} ${TOOL_VERSION}: turn BI semantic layers into context
 
 Usage:
   ${TOOL_NAME} build [--config <file>] [--out <dir>] [--verbose]   Extract sources and write the context tree
-  ${TOOL_NAME} load  [--config <file>] [--dry-run]     Load a built context into Supaboard (not implemented yet)
 
 Options:
   -c, --config <file>  Config file (default: s2ac.config.yaml|yml|json in the current directory)
   -o, --out <dir>      Output directory, overriding output.dir from the config
       --verbose        Also log every HTTP request (method, URL without query, status, time)
-      --dry-run        Show what load would change without writing
   -h, --help           Show this help
   -v, --version        Show the version
 `;
@@ -53,8 +50,6 @@ export async function run(argv: string[], io: Io): Promise<number> {
           { config: values.config, out: values.out, verbose: values.verbose ?? false },
           io,
         );
-      case "load":
-        return await load({ config: values.config, dryRun: values["dry-run"] ?? false }, io);
       default:
         io.err(`unknown command: ${command}\n\n${HELP}`);
         return EXIT.usage;
@@ -73,7 +68,6 @@ function parse(argv: string[]) {
     options: {
       config: { type: "string", short: "c" },
       out: { type: "string", short: "o" },
-      "dry-run": { type: "boolean" },
       verbose: { type: "boolean" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
