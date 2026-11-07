@@ -240,6 +240,9 @@ class Validator {
               rec(x["by"], `${sat}.by`);
             });
             optRec(v, vat, "top_n");
+            if (v["text"] !== undefined && typeof v["text"] !== "string") {
+              this.error(`${vat}.text`, "required", "must be a string");
+            }
           });
         });
       });

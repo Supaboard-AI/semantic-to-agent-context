@@ -161,7 +161,8 @@
       "visualization_settings": {
         "virtual_card": {
           "display": "text"
-        }
+        },
+        "text": "Totals include tax."
       }
     },
     {

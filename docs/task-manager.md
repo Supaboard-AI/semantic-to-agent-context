@@ -25,7 +25,7 @@ The single checklist for every plan in [plans/](./plans), based on [architecture
 | 6 | [platforms: Metabase](#6-platforms-metabase) | ✅ Done | 4 | v0 | [plans/platforms.md §9](./plans/platforms.md#9-metabase-item-6); done 2026-11-07, including a real capture from Metabase 0.65 in Docker |
 | 7 | [context-builder](#7-context-builder-planscontext-buildermd) | ✅ Done | 2, 3 | v0 | [plans/context-builder.md](./plans/context-builder.md); done 2026-10-23. Open questions in its §13 are settled with plan 6 |
 | 8 | [supaboard](#8-supaboard-planssupaboardmd) | 🟡 In progress | 2, 3, 7 | v0 | [plans/supaboard.md](./plans/supaboard.md); **the hand-off is one markdown file, `supaboard-context.md`; no direct Supaboard connection** (2026-11-06; the bundle and `s2ac load` were removed). Known gaps and size limits done 2026-11-07. Next: the security report (needs plan 5) |
-| 9 | [dashboard-prompt-spec](#9-dashboard-prompt-spec-plansdashboard-prompt-specmd) | ⬜ Todo | 4, 8 | v1 | |
+| 9 | [dashboard-prompt-spec](#9-dashboard-prompt-spec-plansdashboard-prompt-specmd) | 🟡 In progress | 4, 8 | v1 | [plans/dashboard-prompt-spec.md](./plans/dashboard-prompt-spec.md); spec 1.0 and renderer built 2026-11-07. Next: a trial run in Supaboard (needs your workspace) |
 | 10 | [benchmark](#10-benchmark-plansbenchmarkmd) | 🟡 In progress | 6, 7 | v0 | [plans/benchmark.md](./plans/benchmark.md); harness and 41 Metabase questions built 2026-10-23. Next: the first paid run |
 | 11 | [platforms: Tableau](#11-platforms-tableau) | ⬜ Todo | 4 | v1 | |
 | 12 | [platforms: Looker](#12-platforms-looker) | ⬜ Todo | 4 | v1 | |
@@ -168,12 +168,12 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 - [ ] Security report (ADR-13); needs the Power BI driver's roles (plan 5), since Metabase OSS has no RLS
 
 ## 9. dashboard-prompt-spec (`plans/dashboard-prompt-spec.md`)
-- [ ] Write `plans/dashboard-prompt-spec.md`, defining all five sections (header, grounding, widgets, manual steps, done-when), with an example
-- [ ] Visual-type → chart-intent vocabulary, plus layout rescaling to the 48-column grid
-- [ ] Deterministic template renderer → `dashboards/<report>--<page>.prompt.md`
-- [ ] Mongo-bound visuals: the prompt tells the AI to build the widget with `query_mongo` and to add the page's filters with `add_filter`, which reach Mongo widgets as a `$match` (Supaboard `3a545ff9`)
-- [ ] Spec versioning in `manifest.json`
-- [ ] Post-build verification: fetch the created dashboard over REST (read-only), then diff it against the visual spec
+- [x] Write `plans/dashboard-prompt-spec.md`, defining all five sections (header, grounding, widgets, manual steps, done-when), with an example (2026-11-07; one prompt per report, one tab per page)
+- [x] Visual-type → chart-intent vocabulary, plus layout rescaling to the 48-column grid
+- [x] Deterministic template renderer → `dashboards/<source>/<report>.prompt.md` (`renderDashboardPrompts`)
+- [x] Mongo-bound visuals: the prompt tells the AI to build the widget with `query_mongo` and to add the page's filters with `add_filter`, which reach Mongo widgets as a `$match` (Supaboard `3a545ff9`)
+- [x] Spec versioning in `manifest.json` (`dashboard_prompt_spec`)
+- [x] ~~Post-build verification over REST~~: dropped with the direct connection; the prompt's "Done when" has the AI check its own result with `get_dashboard` and `screenshot_dashboard`
 - [ ] Trial run: build 3–5 sample dashboards with Supaboard's AI, measure fidelity, then tune the template
 
 ## 10. benchmark (`plans/benchmark.md`)

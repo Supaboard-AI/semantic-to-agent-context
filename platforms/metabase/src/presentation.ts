@@ -118,6 +118,8 @@ export function normalizePresentation(
         id: pageIds.allocate(group.name),
         name: group.name,
         ordinal,
+        // Metabase lays cards out on a 24-column grid.
+        size: { width: 24, height: Math.max(0, ...group.cards.map((c) => c.row + c.size_y)) },
         filters: [],
         slicers: slicers(dashboard, group.cards, index, coverage),
         visuals: visuals(dashboard, group.cards, index, coverage),
@@ -149,11 +151,13 @@ function visuals(
     .map((dc) => {
       const display = dc.card?.display ?? dc.visualization_settings?.virtual_card?.display ?? "";
       const title = dc.visualization_settings?.["card.title"] ?? dc.card?.name;
+      const text = dc.card === undefined ? dc.visualization_settings?.text : undefined;
       const visual: Visual = {
         id: ids.allocate(title ?? `${display} ${dc.id}`),
         type: DISPLAYS[display] ?? "other",
         source_type: display,
         ...(title ? { title } : {}),
+        ...(text ? { text } : {}),
         measures: [],
         dimensions: [],
         filters: [],

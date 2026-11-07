@@ -1,7 +1,19 @@
 import { describe, expect, test } from "bun:test";
 import type { MetricExpr } from "../ir.ts";
-import { model as emptyModel, ir, metric, salesModel } from "../testing/index.ts";
-import { definitions, relativePeriod } from "./definitions.ts";
+import {
+  model as emptyModel,
+  ir,
+  metabaseSampleModel,
+  metric,
+  salesModel,
+} from "../testing/index.ts";
+import {
+  definitions,
+  describeMetricExpr,
+  describePredicate,
+  Names,
+  relativePeriod,
+} from "./definitions.ts";
 
 describe("definitions", () => {
   test("renders a sentence per metric; the author's description wins", () => {
@@ -172,4 +184,14 @@ test("relative periods read the way people say them", () => {
     "in or before the month 1 month before the current month",
   );
   expect(relativePeriod("month", undefined, 0)).toBe("in or before the current month");
+});
+
+test("describe helpers read a chart's value and filter in English", () => {
+  const names = new Names(metabaseSampleModel());
+  expect(describeMetricExpr(ir.sum("orders", ir.field("orders.total")), names)).toBe(
+    "Sum of Total in Orders",
+  );
+  expect(describePredicate(ir.eq("products.category", "Widget"), names)).toBe(
+    'Category (Products) = "Widget"',
+  );
 });

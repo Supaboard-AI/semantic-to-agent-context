@@ -195,6 +195,12 @@ test("a Metabase source builds end to end from the saved sample", async () => {
   expect(await Bun.file(join(dir, "context", "entities", "sample", "orders.md")).exists()).toBe(
     true,
   );
+  // Dashboard prompts belong to the Supaboard hand-off only.
+  expect(
+    await Bun.file(
+      join(dir, "context", "dashboards", "sample", "sales_overview.prompt.md"),
+    ).exists(),
+  ).toBe(false);
 });
 
 test("the supaboard profile also writes the one-file context", async () => {
@@ -225,6 +231,20 @@ test("the supaboard profile also writes the one-file context", async () => {
   expect(await Bun.file(join(dir, "context", "supaboard-bundle.json")).exists()).toBe(false);
   expect(await Bun.file(join(dir, "context", "supaboard-context", "INDEX.md")).exists()).toBe(
     false,
+  );
+  // One dashboard prompt per BI report, listed in the manifest with the spec version.
+  const prompt = await Bun.file(
+    join(dir, "context", "dashboards", "sample", "sales_overview.prompt.md"),
+  ).text();
+  expect(prompt).toContain('# Build the dashboard "Sales overview"');
+  expect(prompt).toContain("- Build with: `add_text_widget`, this text:\n\n> Totals include tax.");
+  const manifest = await Bun.file(join(dir, "context", "manifest.json")).json();
+  expect(manifest.dashboard_prompt_spec).toBe("1.0");
+  expect(manifest.files).toContainEqual(
+    expect.objectContaining({
+      path: "dashboards/sample/sales_overview.prompt.md",
+      kind: "dashboard_prompt",
+    }),
   );
 });
 

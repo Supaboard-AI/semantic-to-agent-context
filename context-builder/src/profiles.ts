@@ -8,6 +8,8 @@ export const FILE_KINDS = [
   "example",
   "glossary",
   "ir_spec",
+  /** A Supaboard dashboard prompt (exporters/supaboard), passed in as an extra file. */
+  "dashboard_prompt",
 ] as const;
 export type FileKind = (typeof FILE_KINDS)[number];
 
@@ -32,6 +34,7 @@ const DEFAULT_BUDGETS: Profile["budgets"] = {
   example: 4 * KB,
   glossary: 8 * KB,
   ir_spec: undefined,
+  dashboard_prompt: undefined,
 };
 
 export const PROFILES: Readonly<Record<ProfileId, Profile>> = {

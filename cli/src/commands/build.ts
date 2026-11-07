@@ -14,10 +14,12 @@ import {
   type SourceConfig,
 } from "@s2ac/core";
 import {
+  DASHBOARD_PROMPT_SPEC,
   ingestChunks,
   knownGaps,
   MARKDOWN_DIR,
   MARKDOWN_FILE,
+  renderDashboardPrompts,
   renderMarkdown,
 } from "@s2ac/exporter-supaboard";
 import { createDriverContext, type KitDriverContext } from "@s2ac/platforms-shared";
@@ -86,6 +88,14 @@ export async function build(options: BuildOptions, io: Io): Promise<number> {
     log(`coverage "${report.source}": ${kinds} (details in manifest.json)`);
   }
 
+  // Dashboard prompts (ADR-11): one per BI report, for the Supaboard hand-off only.
+  const supaboard = config.output.profile === "supaboard";
+  const prompts = supaboard
+    ? context.models.flatMap((model) => [
+        ...renderDashboardPrompts(model, coverage.find((r) => r.source === model.id)?.entries),
+      ])
+    : [];
+  if (prompts.length > 0) log(`${prompts.length} dashboard prompt(s)`);
   // Throws on a budget overrun before anything is written.
   const files = renderContext({
     context,
@@ -97,9 +107,11 @@ export async function build(options: BuildOptions, io: Io): Promise<number> {
       schema_version: SCHEMA_VERSION,
       ir_version: IR_VERSION,
       sources: config.sources.map((s) => manifestSource(s, config)),
+      ...(prompts.length > 0 ? { dashboard_prompt_spec: DASHBOARD_PROMPT_SPEC } : {}),
     },
+    extra: prompts.map(([path, text]) => ({ path, kind: "dashboard_prompt" as const, text })),
   });
-  if (config.output.profile === "supaboard") {
+  if (supaboard) {
     // The hand-off: the whole tree as one markdown file (a folder of them if Supaboard wouldn't
     // ingest one), given to Supaboard as is.
     const handoff = renderMarkdown(
@@ -121,7 +133,7 @@ export async function build(options: BuildOptions, io: Io): Promise<number> {
   // Every file is checked before any is written, so a leak leaves no partial output.
   for (const [name, text] of files) ctx.guard.assertClean(text, name);
   await mkdir(outDir, { recursive: true });
-  if (config.output.profile === "supaboard") {
+  if (supaboard) {
     // The one-file and folder forms never sit side by side: drop whichever a past build left.
     await rm(join(outDir, MARKDOWN_FILE), { force: true });
     await rm(join(outDir, MARKDOWN_DIR), { recursive: true, force: true });

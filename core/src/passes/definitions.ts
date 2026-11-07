@@ -100,6 +100,16 @@ export function templateDefinition(metric: Metric, names: Names): string {
     : text;
 }
 
+/** A metric expression as an English phrase (no trailing period), e.g. for a chart's value. */
+export function describeMetricExpr(expr: MetricExpr, names: Names): string {
+  return new Renderer(names).metric(expr, false);
+}
+
+/** A predicate as an English phrase; field names are qualified with their dataset. */
+export function describePredicate(predicate: Predicate, names: Names): string {
+  return new Renderer(names).predicate(predicate);
+}
+
 /** Display names for IDs. */
 export class Names {
   readonly #datasets = new Map<string, string>();

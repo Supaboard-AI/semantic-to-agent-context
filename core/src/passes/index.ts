@@ -1,6 +1,12 @@
 export { conflicts, normalizeTerm } from "./conflicts.ts";
 export { dedupe, timeVariantLabel } from "./dedupe.ts";
-export { definitions, Names, templateDefinition } from "./definitions.ts";
+export {
+  definitions,
+  describeMetricExpr,
+  describePredicate,
+  Names,
+  templateDefinition,
+} from "./definitions.ts";
 export {
   type Conflict,
   type Context,

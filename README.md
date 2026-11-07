@@ -1,6 +1,6 @@
 # semantic-to-agent-context
 
-Turns the semantic layer of BI tools (Power BI, Metabase, Tableau, Looker) into compact, deterministic context that AI agents can use: business definitions, a structured metric IR with its spec, field bindings and any native queries the source already has. It also loads that context into Supaboard's agents and turns BI dashboards into prompts that Supaboard's AI builds.
+Turns the semantic layer of BI tools (Power BI, Metabase, Tableau, Looker) into compact, deterministic context that AI agents can use: business definitions, a structured metric IR with its spec, field bindings and any native queries the source already has. It also hands that context to Supaboard as one markdown file and turns BI dashboards into prompts that Supaboard's AI builds.
 
 > **Status: early development.** The workspace, CLI, CI and `core` are in place: the canonical schema, the metric IR and its [spec](./docs/reference/ir-spec.md), driver contracts, validation and the shared passes. The shared driver kit is in place too: HTTP retries and rate limits, pagination, credentials, coverage helpers and the saved-sample test harness. No platform driver is implemented yet, so `build` only writes `manifest.json` and `ir-spec.md`. Progress is tracked in [docs/task-manager.md](./docs/task-manager.md).
 

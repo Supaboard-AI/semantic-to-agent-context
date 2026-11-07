@@ -428,6 +428,8 @@ export interface Visual {
   filters: Predicate[];
   sort: Array<{ by: { metric: string } | { field: FieldRef }; direction: "asc" | "desc" }>;
   top_n?: { n: number; by?: { metric: string } };
+  /** Content of a text visual, as markdown. */
+  text?: string;
   /** Platform units; the dashboard prompt renderer rescales them. */
   layout: { x: number; y: number; width: number; height: number };
   origin?: Origin;

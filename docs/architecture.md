@@ -192,16 +192,16 @@ Token budgeting belongs to `context-builder`, because it concerns the output.
   - `exporters/supaboard` renders each page into a **prompt file** using a fixed template that follows the **dashboard prompt spec** (below). Rendering is deterministic, with no LLM (ADR-6).
   - Supaboard's AI builds the dashboard from the prompt, using the context already loaded (ADR-9).
   - We never write SQL or call the dashboard API.
-- **Order:** load context first (`supaboard-load`), then run the dashboard prompts.
-- **Dashboard prompt spec:** one file per report page, `dashboards/<report-slug>--<page-slug>.prompt.md`, with these sections:
+- **Order:** give Supaboard the context first (`supaboard-context.md`, as knowledge), then paste each dashboard prompt into that agent's chat.
+- **Dashboard prompt spec:** one file per report (amended 2026-11-07: Supaboard dashboards have pages, so one dashboard per report with one tab per page), `dashboards/<source>/<report>.prompt.md`, with these sections:
   1. **Header:** target dashboard name, plus the source platform, report and page.
   2. **Grounding:** "Use the metrics and tables from this agent's context; don't redefine them."
   3. **Widgets:** ordered by layout. Each one gives its title, chart intent, metric IDs, dimensions, filters, time window, sort, top-N, and width on the 48-column grid.
   4. **Manual steps:** anything the AI can't build, such as visuals we couldn't map. Filters and slicers are not manual: the AI creates them with `add_filter`.
   5. **Done when:** acceptance criteria, namely widget count, the metric used per widget, and the chart type family.
 
-  The full spec lives in [plans/dashboard-prompt-spec.md](./plans/README.md) (to be written) and is versioned in `manifest.json`.
-- **Verification:** an optional read-only check after the build fetches the created dashboard over REST and compares it with the visual spec (widget count, metrics, chart family). Differences are flagged for human review.
+  The full spec lives in [plans/dashboard-prompt-spec.md](./plans/dashboard-prompt-spec.md) and is versioned in `manifest.json` (`dashboard_prompt_spec`).
+- **Verification:** ~~a read-only REST check after the build~~. Dropped with the direct connection (2026-11-06). The prompt's "Done when" checklist has Supaboard's AI check its own result with `get_dashboard` and `screenshot_dashboard`.
 - **Consequences:**
   - Consistent with ADR-8: we ship meaning; Supaboard executes.
   - Templates can be tuned to Supaboard's agent without touching the drivers.

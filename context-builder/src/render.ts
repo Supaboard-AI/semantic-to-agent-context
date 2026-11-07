@@ -38,6 +38,8 @@ export interface RenderInput {
   profile: Profile;
   /** What only the caller knows: tool, versions and sources. */
   manifest: Omit<Manifest, "profile" | "ir_spec" | "coverage" | "files">;
+  /** Files rendered elsewhere (dashboard prompts), listed in the manifest like the rest. */
+  extra?: Array<{ path: string; kind: FileKind; text: string }>;
 }
 
 /**
@@ -115,6 +117,7 @@ export function renderContext(input: RenderInput): Map<string, string> {
   // Only the spec sections this context uses (ADR-8).
   const usage = irSpecUsage(context);
   files.push({ path: IR_SPEC_PATH, kind: "ir_spec", text: renderIrSpec(usage) });
+  files.push(...(input.extra ?? []));
 
   const listed: ManifestFile[] = files.map(({ path, kind, id, text }) => {
     const bytes = byteLength(text);

@@ -2971,6 +2971,10 @@
             "origin": {
               "key": "tab:1"
             },
+            "size": {
+              "height": 38,
+              "width": 24
+            },
             "slicers": [
               {
                 "field": "orders.created_at",
@@ -3446,6 +3450,10 @@
             "ordinal": 1,
             "origin": {
               "key": "tab:2"
+            },
+            "size": {
+              "height": 51,
+              "width": 24
             },
             "slicers": [
               {
@@ -3928,6 +3936,10 @@
             "origin": {
               "key": "tab:3"
             },
+            "size": {
+              "height": 35,
+              "width": 24
+            },
             "slicers": [
               {
                 "field": "accounts.created_at",
@@ -4226,6 +4238,10 @@
             "origin": {
               "key": "tab:4"
             },
+            "size": {
+              "height": 6,
+              "width": 24
+            },
             "slicers": [
               {
                 "field": "products.category",
@@ -4317,6 +4333,10 @@
             "ordinal": 1,
             "origin": {
               "key": "tab:5"
+            },
+            "size": {
+              "height": 14,
+              "width": 24
             },
             "slicers": [],
             "visuals": [

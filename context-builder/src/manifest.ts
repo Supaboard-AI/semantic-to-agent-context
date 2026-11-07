@@ -40,6 +40,8 @@ export interface Manifest {
   /** The `ir-spec.md` written with this context: its version and the section IDs it includes. */
   ir_spec: { version: string; sections: string[] };
   sources: ManifestSource[];
+  /** Version of the dashboard prompt spec, when the output has dashboard prompts. */
+  dashboard_prompt_spec?: string;
   /** One per source: counts and everything skipped, unmapped, blocked or pruned. */
   coverage: CoverageReport[];
   /** Every other file in the output, sorted by path. */

@@ -1,5 +1,5 @@
 /** Small markdown helpers shared by the templates. Everything here is deterministic. */
-import { compareCodeUnits, type PlatformId } from "@s2ac/core";
+import { compareCodeUnits } from "@s2ac/core";
 
 /** An explicit anchor, so links never depend on how a renderer slugifies headings. */
 export function anchor(id: string): string {
@@ -40,12 +40,7 @@ export function compactJson(value: unknown): string {
   return `{${keys.map((k) => `${JSON.stringify(k)}:${compactJson(record[k])}`).join(",")}}`;
 }
 
-export const PLATFORM_NAMES: Record<PlatformId, string> = {
-  "power-bi": "Power BI",
-  metabase: "Metabase",
-  tableau: "Tableau",
-  looker: "Looker",
-};
+export { PLATFORM_NAMES } from "@s2ac/core";
 
 /** Fence language per expression dialect or query language. */
 export const FENCE_LANG: Record<string, string> = {

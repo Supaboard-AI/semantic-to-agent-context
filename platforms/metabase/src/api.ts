@@ -297,8 +297,12 @@ export interface MbDashcard {
   size_y: number;
   card?: { id?: number; name?: string; display?: string; type?: string; dataset_query?: unknown };
   parameter_mappings?: Array<{ parameter_id: string; card_id?: number; target?: unknown }>;
-  /** Only the title override and a virtual card's display are kept. */
-  visualization_settings?: { "card.title"?: string; virtual_card?: { display?: string } };
+  /** Only the title override, a virtual card's display and a text card's markdown are kept. */
+  visualization_settings?: {
+    "card.title"?: string;
+    virtual_card?: { display?: string };
+    text?: string;
+  };
 }
 
 export interface MbDashboard {
@@ -356,10 +360,12 @@ export function trimDashboard(body: unknown): MbDashboard {
     const settings = (card["visualization_settings"] ?? {}) as AnyRecord;
     const title = settings["card.title"];
     const virtual = (settings["virtual_card"] as AnyRecord | undefined)?.["display"];
+    const text = settings["text"];
     if (typeof title === "string" || typeof virtual === "string") {
       dc.visualization_settings = {
         ...(typeof title === "string" ? { "card.title": title } : {}),
         ...(typeof virtual === "string" ? { virtual_card: { display: virtual } } : {}),
+        ...(typeof virtual === "string" && typeof text === "string" ? { text } : {}),
       };
     }
     return dc;

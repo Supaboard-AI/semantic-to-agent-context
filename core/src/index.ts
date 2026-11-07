@@ -6,6 +6,6 @@ export { type MetricFlowType, metricFlowType } from "./metricflow.ts";
 export * from "./model.ts";
 export * from "./passes/index.ts";
 export * from "./pipeline.ts";
-export { isPlatformId, PLATFORM_IDS, type PlatformId } from "./platforms.ts";
+export { isPlatformId, PLATFORM_IDS, PLATFORM_NAMES, type PlatformId } from "./platforms.ts";
 export { stableStringify } from "./stable-json.ts";
 export * from "./validate.ts";

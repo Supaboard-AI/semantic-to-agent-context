@@ -30,6 +30,8 @@ Written by `s2ac build` with `profile: supaboard`, next to the context tree (`ma
   A single section over the limit stops the build. `s2ac build` removes whichever of the two forms an earlier build left, and logs each file's size and chunk count. Upload every file.
 - **Deterministic** and checked by the secret guard like every output file.
 
+Dashboards are handed over separately, as one prompt per BI report (`dashboards/<source>/<report>.prompt.md`); see [dashboard-prompt-spec.md](./dashboard-prompt-spec.md).
+
 ## 2. Tests
 
 - Golden file for the Metabase sample: `exporters/supaboard/test/metabase-sample.context.md` (58 chunks).
