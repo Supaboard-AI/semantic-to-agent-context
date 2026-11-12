@@ -155,7 +155,7 @@ function renderReport(
   ];
 
   const out = [
-    `<!-- s2ac dashboard prompt, spec ${DASHBOARD_PROMPT_SPEC}; source ${model.platform} "${model.id}"${report.origin ? `, ${report.origin.key}` : ""} -->`,
+    `<!-- s2ac dashboard prompt, spec ${DASHBOARD_PROMPT_SPEC}; source ${model.platform} "${model.id}"${(report.origin?.key ?? report.origin?.path) ? `, ${report.origin?.key ?? report.origin?.path}` : ""} -->`,
     `# Build the dashboard "${report.name}"`,
     [
       `Rebuild the ${PLATFORM_NAMES[model.platform]} dashboard "${report.name}" as one Supaboard dashboard with ${pages.length} page(s) (tabs): ${pages.map((p) => `"${p.name}"`).join(", ")}.`,

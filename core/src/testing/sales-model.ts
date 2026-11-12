@@ -150,7 +150,7 @@ export function salesModel(): SemanticModel {
       metric(
         "count_customers_with_sales",
         "# Customers (with Sales)",
-        ir.countDistinct("sales", "sales.customer_key"),
+        ir.distinctCountWithBlank("sales", "sales.customer_key"),
         { dataset: "sales", expressions: dax("DISTINCTCOUNT('Sales'[CustomerKey])") },
       ),
       metric(
@@ -291,6 +291,16 @@ export function salesModel(): SemanticModel {
           value: { op: "literal", value: 10 },
         },
         expressions: [],
+      },
+    ],
+    parameters: [
+      {
+        id: "metric_choice",
+        name: "Metric",
+        kind: "field",
+        datatype: "string",
+        allowed_values: [],
+        choices: [{ metric: "sales_amount" }, { metric: "sales_amount_ly" }],
       },
     ],
     calculation_groups: [

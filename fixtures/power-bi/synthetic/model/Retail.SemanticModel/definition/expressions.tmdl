@@ -1,0 +1,10 @@
+/// The warehouse server
+expression Server = "sql.retail.example" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0b9c8a52-7a39-4c0e-9a0d-000000000001
+
+expression Warehouse =
+		let
+			Source = Sql.Database(Server, "retail_dw")
+		in
+			Source
+	lineageTag: 0b9c8a52-7a39-4c0e-9a0d-000000000002

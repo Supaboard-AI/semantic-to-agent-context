@@ -1,0 +1,753 @@
+{
+  "coverage": [],
+  "model": {
+    "calculation_groups": [],
+    "custom_extensions": [],
+    "datasets": [
+      {
+        "binding": {
+          "datasource": "onelake_dfs_fabric_microsoft_com",
+          "status": "bound",
+          "table": "churn"
+        },
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n    Source = AzureStorage.DataLake(\"https://onelake.dfs.fabric.microsoft.com/f5d4f720-7eb0-4cc1-b70d-e1d912197072/d9e46ba2-db50-43b6-b3c0-a95889986de7\", [HierarchicalNavigation=true])\nin\n    Source"
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "column": "RowNumber",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "rownumber",
+            "kind": "column",
+            "name": "RowNumber",
+            "origin": {
+              "key": "c31232df-3954-4a57-8d27-fd0fb144bd88",
+              "path": "tables/churn.tmdl#column:RowNumber"
+            }
+          },
+          {
+            "binding": {
+              "column": "CustomerId",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "customerid",
+            "kind": "column",
+            "name": "CustomerId",
+            "origin": {
+              "key": "7e8a03eb-59c5-4e3e-b232-016ddbec077e",
+              "path": "tables/churn.tmdl#column:CustomerId"
+            }
+          },
+          {
+            "binding": {
+              "column": "Surname",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "surname",
+            "kind": "column",
+            "name": "Surname",
+            "origin": {
+              "key": "1d782da6-ebe6-486b-9261-04e62e29c57c",
+              "path": "tables/churn.tmdl#column:Surname"
+            }
+          },
+          {
+            "binding": {
+              "column": "CreditScore",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "creditscore",
+            "kind": "column",
+            "name": "CreditScore",
+            "origin": {
+              "key": "ee7b0263-a467-45e0-9c7c-a6a3bd12f046",
+              "path": "tables/churn.tmdl#column:CreditScore"
+            }
+          },
+          {
+            "binding": {
+              "column": "Geography",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "geography",
+            "kind": "column",
+            "name": "Geography",
+            "origin": {
+              "key": "7153cd30-364d-44f8-960a-e5a74d69798e",
+              "path": "tables/churn.tmdl#column:Geography"
+            }
+          },
+          {
+            "binding": {
+              "column": "Gender",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "gender",
+            "kind": "column",
+            "name": "Gender",
+            "origin": {
+              "key": "c258ee4e-8e4c-48cd-881c-3388be3cb54b",
+              "path": "tables/churn.tmdl#column:Gender"
+            }
+          },
+          {
+            "binding": {
+              "column": "Age",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "age",
+            "kind": "column",
+            "name": "Age",
+            "origin": {
+              "key": "51426772-d6cb-47b0-ad81-3bd696ee4e2c",
+              "path": "tables/churn.tmdl#column:Age"
+            }
+          },
+          {
+            "binding": {
+              "column": "Tenure",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "tenure",
+            "kind": "column",
+            "name": "Tenure",
+            "origin": {
+              "key": "40c2dacb-f435-4075-8d4c-2038d9dbff27",
+              "path": "tables/churn.tmdl#column:Tenure"
+            }
+          },
+          {
+            "binding": {
+              "column": "Balance",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "balance",
+            "kind": "column",
+            "name": "Balance",
+            "origin": {
+              "key": "e862ff6b-9942-49e4-9013-8bb56ab6b2f2",
+              "path": "tables/churn.tmdl#column:Balance"
+            }
+          },
+          {
+            "binding": {
+              "column": "NumOfProducts",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "numofproducts",
+            "kind": "column",
+            "name": "NumOfProducts",
+            "origin": {
+              "key": "9d1736b6-1ef4-4106-a9e3-b902a221b71a",
+              "path": "tables/churn.tmdl#column:NumOfProducts"
+            }
+          },
+          {
+            "binding": {
+              "column": "HasCrCard",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "hascrcard",
+            "kind": "column",
+            "name": "HasCrCard",
+            "origin": {
+              "key": "4e22169f-5db4-462f-bc03-161d37f04b30",
+              "path": "tables/churn.tmdl#column:HasCrCard"
+            }
+          },
+          {
+            "binding": {
+              "column": "IsActiveMember",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "isactivemember",
+            "kind": "column",
+            "name": "IsActiveMember",
+            "origin": {
+              "key": "d890424d-0ed7-4fb5-99cf-4bbf05ea43a3",
+              "path": "tables/churn.tmdl#column:IsActiveMember"
+            }
+          },
+          {
+            "binding": {
+              "column": "EstimatedSalary",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "estimatedsalary",
+            "kind": "column",
+            "name": "EstimatedSalary",
+            "origin": {
+              "key": "e1a77879-3dbb-4a76-91cf-7c8ed36dc7e1",
+              "path": "tables/churn.tmdl#column:EstimatedSalary"
+            }
+          },
+          {
+            "binding": {
+              "column": "Exited",
+              "datasource": "onelake_dfs_fabric_microsoft_com",
+              "status": "bound",
+              "table": "churn"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "exited",
+            "kind": "column",
+            "name": "Exited",
+            "origin": {
+              "key": "96103797-c686-47de-9333-ec22aef5be43",
+              "path": "tables/churn.tmdl#column:Exited"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "churn",
+        "name": "churn",
+        "origin": {
+          "key": "2ddb9fb3-8319-4d5b-84bf-2ec439a6a4c0",
+          "path": "tables/churn.tmdl"
+        },
+        "primary_key": [],
+        "role": "unknown",
+        "tags": [],
+        "unique_keys": []
+      }
+    ],
+    "datasources": [
+      {
+        "host": "onelake.dfs.fabric.microsoft.com",
+        "id": "onelake_dfs_fabric_microsoft_com",
+        "kind": "fabric",
+        "mode": "direct_lake",
+        "name": "onelake.dfs.fabric.microsoft.com",
+        "origin": {
+          "key": "AzureStorage.DataLake"
+        }
+      }
+    ],
+    "id": "sales",
+    "metrics": [
+      {
+        "dataset": "churn",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "SUM(churn[IsActiveMember])/[TotalCustomer]"
+          }
+        ],
+        "hidden": false,
+        "id": "activerate",
+        "ir": {
+          "denominator": {
+            "metric": "totalcustomer",
+            "op": "metric"
+          },
+          "numerator": {
+            "agg": "sum",
+            "dataset": "churn",
+            "expr": {
+              "field": "churn.isactivemember",
+              "op": "field"
+            },
+            "op": "aggregate"
+          },
+          "on_zero": "error",
+          "op": "divide"
+        },
+        "name": "ActiveRate",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "b6b001cb-0f6d-41e2-97aa-0765cd73ff57",
+          "path": "tables/churn.tmdl#measure:ActiveRate"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "churn",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "AVERAGE(churn[Balance])"
+          }
+        ],
+        "format": "0",
+        "hidden": false,
+        "id": "averagebalance",
+        "ir": {
+          "agg": "avg",
+          "dataset": "churn",
+          "expr": {
+            "field": "churn.balance",
+            "op": "field"
+          },
+          "op": "aggregate"
+        },
+        "name": "AverageBalance",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "c29d008f-1672-40ee-8098-3a03ca7c0aeb",
+          "path": "tables/churn.tmdl#measure:AverageBalance"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "churn",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "SUM(churn[Exited])/[TotalCustomer]"
+          }
+        ],
+        "hidden": false,
+        "id": "churnrate",
+        "ir": {
+          "denominator": {
+            "metric": "totalcustomer",
+            "op": "metric"
+          },
+          "numerator": {
+            "agg": "sum",
+            "dataset": "churn",
+            "expr": {
+              "field": "churn.exited",
+              "op": "field"
+            },
+            "op": "aggregate"
+          },
+          "on_zero": "error",
+          "op": "divide"
+        },
+        "name": "ChurnRate",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "8c6e3b99-dbca-4a49-9a19-8769a16830d5",
+          "path": "tables/churn.tmdl#measure:ChurnRate"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "churn",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "DISTINCTCOUNT(churn[CustomerId])"
+          }
+        ],
+        "format": "0",
+        "hidden": false,
+        "id": "totalcustomer",
+        "ir": {
+          "args": [
+            {
+              "agg": "count_distinct",
+              "dataset": "churn",
+              "expr": {
+                "field": "churn.customerid",
+                "op": "field"
+              },
+              "op": "aggregate"
+            },
+            {
+              "condition": {
+                "cmp": "gt",
+                "left": {
+                  "agg": "count_rows",
+                  "dataset": "churn",
+                  "filter": {
+                    "field": "churn.customerid",
+                    "op": "is_null"
+                  },
+                  "op": "aggregate"
+                },
+                "op": "compare_values",
+                "right": {
+                  "op": "literal",
+                  "value": 0
+                }
+              },
+              "op": "if",
+              "when_false": {
+                "op": "literal",
+                "value": 0
+              },
+              "when_true": {
+                "op": "literal",
+                "value": 1
+              }
+            }
+          ],
+          "op": "add"
+        },
+        "name": "TotalCustomer",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "fe5f6bc6-ff5b-4dac-be81-2c00a1621ac8",
+          "path": "tables/churn.tmdl#measure:TotalCustomer"
+        },
+        "tags": [],
+        "variants": []
+      }
+    ],
+    "name": "Bank Customer Churn Analysis",
+    "named_filters": [],
+    "parameters": [],
+    "platform": "power-bi",
+    "relationships": [],
+    "schema_version": 1,
+    "security": {
+      "roles": []
+    },
+    "verified_queries": []
+  },
+  "presentation": {
+    "reports": [
+      {
+        "filters": [],
+        "id": "bank_customer_churn_analysis",
+        "name": "Bank Customer Churn Analysis",
+        "origin": {
+          "path": "Bank Customer Churn Analysis.Report"
+        },
+        "pages": [
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "bank_customer_churn_analysis",
+            "name": "Bank Customer Churn Analysis",
+            "ordinal": 0,
+            "size": {
+              "height": 720,
+              "width": 1280
+            },
+            "slicers": [],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "textbox",
+                "layout": {
+                  "height": 66,
+                  "width": 564,
+                  "x": 10,
+                  "y": 0
+                },
+                "measures": [],
+                "origin": {
+                  "key": "a2dcb34b8b47a57d340e"
+                },
+                "sort": [],
+                "source_type": "textbox",
+                "text": "Bank Customer Churn Analysis",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "total_customer",
+                "layout": {
+                  "height": 139,
+                  "width": 276,
+                  "x": 16,
+                  "y": 85
+                },
+                "measures": [
+                  {
+                    "metric": "totalcustomer"
+                  }
+                ],
+                "origin": {
+                  "key": "828f816548b33c2cc9b2"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "totalcustomer"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "cardVisual",
+                "title": "Total Customer",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "churn_rate",
+                "layout": {
+                  "height": 139,
+                  "width": 276,
+                  "x": 308,
+                  "y": 85
+                },
+                "measures": [
+                  {
+                    "metric": "churnrate"
+                  }
+                ],
+                "origin": {
+                  "key": "3db405d79f47c8c02f9f"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "churnrate"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "cardVisual",
+                "title": "Churn Rate",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "active_rate",
+                "layout": {
+                  "height": 139,
+                  "width": 276,
+                  "x": 603,
+                  "y": 85
+                },
+                "measures": [
+                  {
+                    "metric": "activerate"
+                  }
+                ],
+                "origin": {
+                  "key": "328f32111cf51ee6c0d7"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "activerate"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "cardVisual",
+                "title": "Active Rate",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "average_balance",
+                "layout": {
+                  "height": 139,
+                  "width": 276,
+                  "x": 901,
+                  "y": 85
+                },
+                "measures": [
+                  {
+                    "metric": "averagebalance"
+                  }
+                ],
+                "origin": {
+                  "key": "3cd27f4e84827b3e3eeb"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "averagebalance"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "cardVisual",
+                "title": "Average Balance",
+                "type": "card"
+              },
+              {
+                "dimensions": [
+                  "churn.geography",
+                  "churn.exited"
+                ],
+                "filters": [],
+                "id": "churn_distribution_by_geography",
+                "layout": {
+                  "height": 305,
+                  "width": 386,
+                  "x": 16,
+                  "y": 294
+                },
+                "measures": [
+                  {
+                    "metric": "totalcustomer"
+                  }
+                ],
+                "origin": {
+                  "key": "8a3163ffad8d185bbc45"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "totalcustomer"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "clusteredColumnChart",
+                "title": "Churn Distribution by Geography",
+                "type": "column"
+              },
+              {
+                "dimensions": [
+                  "churn.exited",
+                  "churn.gender"
+                ],
+                "filters": [],
+                "id": "churn_distribution_by_gender",
+                "layout": {
+                  "height": 305,
+                  "width": 386,
+                  "x": 416,
+                  "y": 294
+                },
+                "measures": [
+                  {
+                    "metric": "totalcustomer"
+                  }
+                ],
+                "origin": {
+                  "key": "a7612e6b348f767f75ea"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "totalcustomer"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "clusteredColumnChart",
+                "title": "Churn Distribution by Gender",
+                "type": "column"
+              },
+              {
+                "dimensions": [
+                  "churn.exited",
+                  "churn.tenure"
+                ],
+                "filters": [],
+                "id": "churn_distribution_by_tenure",
+                "layout": {
+                  "height": 305,
+                  "width": 386,
+                  "x": 812,
+                  "y": 294
+                },
+                "measures": [
+                  {
+                    "metric": "totalcustomer"
+                  }
+                ],
+                "origin": {
+                  "key": "8a51139509e46ab14a07"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "totalcustomer"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "clusteredColumnChart",
+                "title": "Churn Distribution by Tenure",
+                "type": "column"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+

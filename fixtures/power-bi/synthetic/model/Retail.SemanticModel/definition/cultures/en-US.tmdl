@@ -1,0 +1,69 @@
+culture en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "3.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+				"orders": {
+				  "Definition": {
+					"Binding": {
+					  "ConceptualEntity": "Orders"
+					}
+				  },
+				  "Terms": [
+					{
+					  "orders": {
+						"State": "Generated"
+					  }
+					},
+					{
+					  "sales orders": {
+						"State": "Authored"
+					  }
+					},
+					{
+					  "purchases": {
+						"Type": "Noun",
+						"State": "Suggested",
+						"Weight": 0.5
+					  }
+					}
+				  ]
+				},
+				"orders.revenue": {
+				  "Definition": {
+					"Binding": {
+					  "ConceptualEntity": "Orders",
+					  "ConceptualProperty": "Revenue"
+					}
+				  },
+				  "Terms": [
+					{
+					  "revenue": {
+						"State": "Generated"
+					  }
+					},
+					{
+					  "turnover": {}
+					}
+				  ]
+				},
+				"customers.region": {
+				  "Definition": {
+					"Binding": {
+					  "ConceptualEntity": "Customers",
+					  "ConceptualProperty": "Region"
+					}
+				  },
+				  "Terms": [
+					{
+					  "territory": {
+						"State": "Authored"
+					  }
+					}
+				  ]
+				}
+			  }
+			}
+		contentType: json

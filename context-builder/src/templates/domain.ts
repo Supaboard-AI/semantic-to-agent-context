@@ -2,7 +2,7 @@
  * `domains/<model>.md`, or `domains/<model>/<domain>.md` for each domain of a split model
  * (docs/plans/context-builder.md §4).
  */
-import { sortBy } from "@s2ac/core";
+import { describeMetricExpr, Names, type Parameter, sortBy, type ValueNode } from "@s2ac/core";
 import { anchor, cell, compactJson, table } from "../md.ts";
 import type { DomainView, ModelView } from "./common.ts";
 
@@ -83,6 +83,38 @@ export function renderDomain(view: ModelView, domain: DomainView): string {
     );
   }
 
+  // Calculation groups change what any metric means when one of their items is picked.
+  const names = new Names(model);
+  const groups = sortBy(model.calculation_groups, (g) => g.id).filter(
+    (g) => !domain.partial || inDomain.has(g.dataset),
+  );
+  if (groups.length > 0) {
+    parts.push(
+      "## Calculation groups",
+      groups
+        .map((g) => {
+          const on = view.dataset(g.dataset);
+          const head = `- \`${g.id}\` ${g.name}${on ? ` (pick an item with ${view.entityLink(path, on)})` : ""}, precedence ${g.precedence}; each item rewrites the selected metric:`;
+          const items = g.items.map(
+            (i) =>
+              `  - \`${i.id}\` ${i.name}: ${i.ir.op === "opaque" ? "DAX not translated" : cell(describeMetricExpr(i.ir, names))}${i.format ? ` (format \`${i.format}\`)` : ""}`,
+          );
+          return [head, ...items].join("\n");
+        })
+        .join("\n"),
+    );
+  }
+
+  // Parameters belong to no dataset; a split model lists them in its first domain.
+  const parameters =
+    !domain.partial || domain === view.domains[0] ? sortBy(model.parameters, (p) => p.id) : [];
+  if (parameters.length > 0) {
+    parts.push(
+      "## Parameters",
+      parameters.map((p) => `- ${parameterText(view, path, p)}`).join("\n"),
+    );
+  }
+
   // One line each; the query lives in the example's own file, so the domain stays an index.
   if (domain.examples.length > 0) {
     parts.push(
@@ -96,4 +128,34 @@ export function renderDomain(view: ModelView, domain: DomainView): string {
     );
   }
   return `${parts.join("\n\n")}\n`;
+}
+
+function valueText(v: ValueNode): string {
+  if (v.op === "literal") return v.value === null ? "blank" : JSON.stringify(v.value);
+  return v.op === "parameter" ? `parameter \`${v.parameter}\`` : "the current user";
+}
+
+function parameterText(view: ModelView, path: string, p: Parameter): string {
+  const parts = [`\`${p.id}\` ${p.name}`];
+  if (p.kind === "field") {
+    const choices = p.choices.map((c) => {
+      if ("metric" in c) {
+        const m = view.metric(c.metric);
+        return m ? view.metricLink(path, m) : `\`${c.metric}\``;
+      }
+      return `\`${c.field}\``;
+    });
+    parts.push(`switches the shown value between ${choices.join(", ")}`);
+  } else {
+    const details: string[] = [p.datatype];
+    if (p.default) details.push(`default ${valueText(p.default)}`);
+    if (p.allowed_values.length > 0)
+      details.push(`one of ${p.allowed_values.map(valueText).join(", ")}`);
+    if (p.range)
+      details.push(
+        `from ${p.range.min} to ${p.range.max}${p.range.step ? ` by ${p.range.step}` : ""}`,
+      );
+    parts.push(`a value (${details.join(", ")})`);
+  }
+  return `${parts.join(": ")}${p.description ? `. ${cell(p.description)}` : ""}`;
 }

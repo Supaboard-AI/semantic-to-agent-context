@@ -9,6 +9,7 @@
         "@s2ac/core": "workspace:*",
         "@s2ac/metabase": "workspace:*",
         "@s2ac/platforms-shared": "workspace:*",
+        "@s2ac/power-bi": "workspace:*",
         "@types/bun": "1.3.9",
         "typescript": "7.0.2",
       },
@@ -36,6 +37,7 @@
         "@s2ac/exporter-supaboard": "workspace:*",
         "@s2ac/metabase": "workspace:*",
         "@s2ac/platforms-shared": "workspace:*",
+        "@s2ac/power-bi": "workspace:*",
       },
     },
     "context-builder": {

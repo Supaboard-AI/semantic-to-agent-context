@@ -112,6 +112,7 @@ describe("selection and rendering", () => {
       "arithmetic",
       "divide",
       "function",
+      "if",
       "metric",
       "selected-metric",
       "in-context",
@@ -123,6 +124,7 @@ describe("selection and rendering", () => {
       "time-shift",
       "iterate",
       "comparisons",
+      "value-conditions",
       "opaque",
     ]);
     const text = renderIrSpec(usage);

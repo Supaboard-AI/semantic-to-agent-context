@@ -1,0 +1,10 @@
+relationship 5d1e0000-0000-4000-8000-000000000001
+	fromColumn: Orders.'Customer ID'
+	toColumn: Customers.'Customer ID'
+
+relationship 5d1e0000-0000-4000-8000-000000000002
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	toCardinality: many
+	fromColumn: Dates.Date
+	toColumn: Orders.'Order Date'

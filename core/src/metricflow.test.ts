@@ -10,7 +10,8 @@ test("maps each Sales metric to a MetricFlow type, or null", () => {
     margin: "simple",
     margin_pct: "ratio",
     count_customers: "simple",
-    count_customers_with_sales: "simple",
+    // DAX DISTINCTCOUNT also counts BLANK: a distinct count plus a conditional one.
+    count_customers_with_sales: "derived",
     sales_amount_ly: "derived",
     sales_amount_ytd: "cumulative",
     sales_amount_ytd_ly: "derived",

@@ -103,10 +103,8 @@ describe("build with a driver", () => {
       partial: 0,
       opaque: 1,
     });
-    // The Sales model's calculation group isn't rendered yet, and the manifest says so.
     expect(manifest.coverage[0].entries.map((e: { code: string }) => e.code)).toEqual([
       "fake.no_admin",
-      "context.not_rendered",
     ]);
 
     // byte-identical on a second run

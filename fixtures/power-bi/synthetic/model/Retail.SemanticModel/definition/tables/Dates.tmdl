@@ -1,0 +1,52 @@
+table Dates
+	lineageTag: 6c1a0f1e-0000-4000-8000-000000000003
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000401
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fiscal Year'
+		dataType: int64
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000402
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000403
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000404
+		summarizeBy: none
+		sourceColumn: month_number
+
+	hierarchy Fiscal
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000405
+
+		level 'Fiscal Year'
+			lineageTag: 6c1a0f1e-0000-4000-8000-000000000406
+			column: 'Fiscal Year'
+
+		level Month
+			lineageTag: 6c1a0f1e-0000-4000-8000-000000000407
+			column: 'Month Name'
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, "retail_dw", [Query="SELECT date, fiscal_year, month_name, month_number FROM dim.dates"])
+				in
+					Source

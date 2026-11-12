@@ -21,10 +21,10 @@ The single checklist for every plan in [plans/](./plans), based on [architecture
 | 2 | [core](#2-core-planscoremd) | ✅ Done | 0 | v0 | [plans/core.md](./plans/core.md); wired into `s2ac build` |
 | 3 | [ir-spec](#3-ir-spec-plansir-specmd) | ✅ Done | 2 | v0 | Spec written and wired into `s2ac build` ([reference](./reference/ir-spec.md)); the benchmark review moved to plan 10 |
 | 4 | [platforms: shared driver kit](#4-platforms-shared-driver-kit-plansplatformsmd) | ✅ Done | 2 | v0 | [plans/platforms.md](./plans/platforms.md); `s2ac build` uses its context and secret guard |
-| 5 | [platforms: Power BI](#5-platforms-power-bi) | ⬜ Todo | 4 | v0 | Includes the DAX parser. Starts after Metabase works end to end |
+| 5 | [platforms: Power BI](#5-platforms-power-bi) | ⛔ Blocked | 4 | v0 | [plans/platforms.md §10](./plans/platforms.md#10-power-bi-item-5); everything built and tested on saved samples 2026-11-12. Blocked only on confirming `getDefinition` against a real (Pro-only) Fabric tenant, which needs a tenant |
 | 6 | [platforms: Metabase](#6-platforms-metabase) | ✅ Done | 4 | v0 | [plans/platforms.md §9](./plans/platforms.md#9-metabase-item-6); done 2026-11-07, including a real capture from Metabase 0.65 in Docker |
 | 7 | [context-builder](#7-context-builder-planscontext-buildermd) | ✅ Done | 2, 3 | v0 | [plans/context-builder.md](./plans/context-builder.md); done 2026-10-23. Open questions in its §13 are settled with plan 6 |
-| 8 | [supaboard](#8-supaboard-planssupaboardmd) | 🟡 In progress | 2, 3, 7 | v0 | [plans/supaboard.md](./plans/supaboard.md); **the hand-off is one markdown file, `supaboard-context.md`; no direct Supaboard connection** (2026-11-06; the bundle and `s2ac load` were removed). Known gaps and size limits done 2026-11-07. Next: the security report (needs plan 5) |
+| 8 | [supaboard](#8-supaboard-planssupaboardmd) | 🟡 In progress | 2, 3, 7 | v0 | [plans/supaboard.md](./plans/supaboard.md); **the hand-off is one markdown file, `supaboard-context.md`; no direct Supaboard connection** (2026-11-06; the bundle and `s2ac load` were removed). Known gaps and size limits done 2026-11-07. Next: the security report (plan 5's roles, RLS and OLS are in since 2026-11-12) |
 | 9 | [dashboard-prompt-spec](#9-dashboard-prompt-spec-plansdashboard-prompt-specmd) | 🟡 In progress | 4, 8 | v1 | [plans/dashboard-prompt-spec.md](./plans/dashboard-prompt-spec.md); spec 1.0 and renderer built 2026-11-07. Next: a trial run in Supaboard (needs your workspace) |
 | 10 | [benchmark](#10-benchmark-plansbenchmarkmd) | 🟡 In progress | 6, 7 | v0 | [plans/benchmark.md](./plans/benchmark.md); harness and 41 Metabase questions built 2026-10-23. Next: the first paid run |
 | 11 | [platforms: Tableau](#11-platforms-tableau) | ⬜ Todo | 4 | v1 | |
@@ -88,38 +88,39 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 - [x] `CoverageReport` builder helpers and conventions (`CoverageCollector`: prefixed slug codes, default levels, HTTP and pagination entries, collapsed noise)
 
 ## 5. platforms: Power BI
+[plans/platforms.md §10](./plans/platforms.md#10-power-bi-item-5). Built 2026-11-12 and tested on saved samples: two Microsoft PBIP models and a hand-written one (`fixtures/power-bi/synthetic`: Copilot, PBIR, native SQL, OLS).
 ### DAX parser (in `platforms/power-bi`, ADR-4)
-- [ ] Port the keyword and function list from Tabular Editor 2's `DAXLexer.g4` (MIT), with attribution
-- [ ] Hand-written lexer: case-insensitive, comments, string and identifier escaping
-- [ ] Recursive-descent / Pratt parser and AST types
-- [ ] Tests: literals and every reference form (`'T'[C]`, `T[C]`, `[M]`, escaping)
-- [ ] Tests: operators and precedence, `IN`, `NOT`
-- [ ] Tests: `VAR`/`RETURN` (nested), table constructors, row tuples
-- [ ] Tests: every function family (aggregation and iterators, filter modifiers, time intelligence, table, logical, text, math, information, calc-group, window)
-- [ ] Tests: query syntax (`EVALUATE`, `DEFINE`, `ORDER BY`, `START AT`)
-- [ ] Tests: error tolerance (reports the position, never crashes)
-- [ ] Regression fixtures: every measure in the sample models must parse
-- [ ] AST → IR mapping for the first patterns (plain aggregates, simple `CALCULATE` filters, `DIVIDE`, YTD); everything else becomes `opaque`
-- [ ] Map `DISTINCTCOUNT` faithfully: it counts BLANK as one value, while IR `count_distinct` skips empty values (`DISTINCTCOUNTNOBLANK` maps directly)
-- [ ] Extend the AST → IR mapping (`ALL*`/`REMOVEFILTERS`, `USERELATIONSHIP`, other time intelligence, …)
+- [x] Port the keyword and function list from Tabular Editor 2's `DAXLexer.g4` (MIT), with attribution
+- [x] Hand-written lexer: case-insensitive, comments, string and identifier escaping
+- [x] Recursive-descent / Pratt parser and AST types
+- [x] Tests: literals and every reference form (`'T'[C]`, `T[C]`, `[M]`, escaping)
+- [x] Tests: operators and precedence, `IN`, `NOT`
+- [x] Tests: `VAR`/`RETURN` (nested), table constructors, row tuples
+- [x] Tests: every function family (aggregation and iterators, filter modifiers, time intelligence, table, logical, text, math, information, calc-group, window)
+- [x] Tests: query syntax (`EVALUATE`, `DEFINE`, `ORDER BY`, `START AT`)
+- [x] Tests: error tolerance (reports the position, never crashes)
+- [x] Regression fixtures: every measure in the sample models must parse
+- [x] AST → IR mapping for the first patterns (plain aggregates, simple `CALCULATE` filters, `DIVIDE`, YTD); everything else becomes `opaque`
+- [x] Map `DISTINCTCOUNT` faithfully: it counts BLANK as one value, while IR `count_distinct` skips empty values (`DISTINCTCOUNTNOBLANK` maps directly). Now `count_distinct` plus 1 when any row is empty; the hand-built Sales model uses the same form
+- [x] Extend the AST → IR mapping (`ALL*`/`REMOVEFILTERS`, `USERELATIONSHIP`, other time intelligence, …)
 
 ### Driver
-- [ ] File input: parse a PBIP/TMDL folder
-- [ ] API input: Fabric `getDefinition` (TMDL), with 202 polling (the kit's `parseRetryAfter` and `Clock`), `Retry-After` and per-item coverage gaps (sensitivity-label block, `OperationNotSupportedForItem`, null definition)
-- [ ] Confirm `getDefinition` on a real Pro-only tenant, and document the write-permission requirement (least privilege: a dedicated principal with Contributor on the workspaces in scope)
-- [ ] Fallback: Admin Scanner API (lossy, tenant-wide; record what it loses as coverage gaps). Its quota (500 requests/hour, 16 concurrent) is tighter than the kit's default, so wrap `ctx.fetch` with its own `RateLimiter` via `limitFetch`
-- [ ] Map to `core`: tables, columns, measures (DAX → IR via the parser above), relationships, hierarchies, calculation groups, perspectives, descriptions, display folders
-- [ ] Native SQL from M partitions (`Value.NativeQuery`, `Sql.Database` with `Query`) → `native_query`
-- [ ] Data sources and binding status from M sources, including Import-mode blockers
-- [ ] Harvest the `Copilot/` folder: `instructions.md` → `ai_context`, `schema.json` synonyms and visibility, example prompts; verified answers kept opaque and reported as a gap
-- [ ] Synonyms fallback from `cultures/*.tmdl` `linguisticMetadata` (only `Authored`/`Generated` terms; drop `Suggested`)
-- [ ] Add a fixture with a `Copilot/` folder
-- [ ] Noise filtering: hidden and helper objects, auto date tables, GUIDs and annotations
-- [ ] Security: roles, RLS DAX filters, OLS
-- [ ] Render calculation groups and parameters in the context builder's domain file, and drop their `context.not_rendered` coverage entries ([context-builder.md §12](./plans/context-builder.md#12-build-order))
-- [ ] `extractPresentation`: reports, pages, visuals, for both PBIR (`definition/` folder) and PBIR-Legacy (`report.json`), normalized to one visual spec
-- [ ] Add a PBIR-format report fixture (both current fixtures are PBIR-Legacy)
-- [ ] Saved-sample tests on `fixtures/power-bi/sales-pbip` and `bank-churn-directlake`
+- [x] File input: parse a PBIP/TMDL folder
+- [x] API input: Fabric `getDefinition` (TMDL), with 202 polling (the kit's `parseRetryAfter` and `Clock`), `Retry-After` and per-item coverage gaps (sensitivity-label block, `OperationNotSupportedForItem`, null definition)
+- [ ] ⛔ Confirm `getDefinition` on a real Pro-only tenant, and document the write-permission requirement (least privilege: a dedicated principal with Contributor on the workspaces in scope). The requirement is documented in [platforms.md §10](./plans/platforms.md#10-power-bi-item-5); the live check needs a Fabric tenant we don't have
+- [x] Fallback: Admin Scanner API (lossy, tenant-wide; record what it loses as coverage gaps). Its quota (500 requests/hour, 16 concurrent) is tighter than the kit's default, so wrap `ctx.fetch` with its own `RateLimiter` via `limitFetch`
+- [x] Map to `core`: tables, columns, measures (DAX → IR via the parser above), relationships, hierarchies, calculation groups, perspectives, descriptions, display folders
+- [x] Native SQL from M partitions (`Value.NativeQuery`, `Sql.Database` with `Query`) → `native_query`
+- [x] Data sources and binding status from M sources, including Import-mode blockers
+- [x] Harvest the `Copilot/` folder: `instructions.md` → `ai_context`, `schema.json` synonyms and visibility, example prompts; verified answers kept opaque and reported as a gap
+- [x] Synonyms fallback from `cultures/*.tmdl` `linguisticMetadata` (only `Authored`/`Generated` terms; drop `Suggested`)
+- [x] Add a fixture with a `Copilot/` folder (`fixtures/power-bi/synthetic`, hand-written)
+- [x] Noise filtering: hidden and helper objects, auto date tables, GUIDs and annotations
+- [x] Security: roles, RLS DAX filters, OLS
+- [x] Render calculation groups and parameters in the context builder's domain file, and drop their `context.not_rendered` coverage entries ([context-builder.md §12](./plans/context-builder.md#12-build-order))
+- [x] `extractPresentation`: reports, pages, visuals, for both PBIR (`definition/` folder) and PBIR-Legacy (`report.json`), normalized to one visual spec
+- [x] Add a PBIR-format report fixture (both current fixtures are PBIR-Legacy): in `fixtures/power-bi/synthetic`
+- [x] Saved-sample tests on `fixtures/power-bi/sales-pbip` and `bank-churn-directlake` (and `synthetic`), each with a `normalized.golden.json`
 
 ## 6. platforms: Metabase
 - [x] Write the Metabase section of `plans/platforms.md` (§9)
@@ -165,7 +166,7 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 - [x] Remove the bundle, `bindings.yaml` and `s2ac load` (2026-11-06; no direct Supaboard connection)
 - [x] Known gaps part in `supaboard-context.md`: migration blockers (unbound and BI-only datasets, Import mode, unreachable metrics, coverage gaps), 2026-11-07
 - [x] Size limit: Supaboard's knowledge caps (1 MB, 500 chunks); a too-big context becomes `supaboard-context/` with one file per topic and an `INDEX.md` (2026-11-07)
-- [ ] Security report (ADR-13); needs the Power BI driver's roles (plan 5), since Metabase OSS has no RLS
+- [ ] Security report (ADR-13); the Power BI driver's roles, RLS and OLS are in (plan 5, 2026-11-12)
 
 ## 9. dashboard-prompt-spec (`plans/dashboard-prompt-spec.md`)
 - [x] Write `plans/dashboard-prompt-spec.md`, defining all five sections (header, grounding, widgets, manual steps, done-when), with an example (2026-11-07; one prompt per report, one tab per page)

@@ -132,7 +132,7 @@ The config only holds references (`credentials: {token: {env: VAR}}`). Inline va
 ## 8. Platform drivers
 
 Written with each driver's item:
-- Power BI (item 5): file input (PBIP/TMDL), Fabric `getDefinition`, Scanner fallback, the DAX parser and its AST → IR mapping, `Copilot/`, presentation (PBIR and PBIR-Legacy).
+- Power BI (item 5): [§10](#10-power-bi-item-5).
 - Metabase (item 6): [§9](#9-metabase-item-6).
 - Tableau (item 11), including the Tableau calc parser.
 - Looker (item 12).
@@ -213,3 +213,53 @@ One source with several databases sets `domain = <database name>` on its dataset
 
 ### Not in v0
 OSI `ai_context` and Pro/Enterprise serialization input.
+
+## 10. Power BI (item 5)
+
+**Package:** `@s2ac/power-bi` (`platforms/power-bi/src`: `tmdl.ts`, `dax/` (`keywords.ts`, `lexer.ts`, `parser.ts`, `to-ir.ts`), `m.ts`, `linguistic.ts`, `copilot.ts`, `normalize.ts`, `scanner.ts`, `auth.ts`, `extract.ts`, `presentation.ts`). **Status:** done 2026-11-12, except a live check against a real tenant (below). Research: [research/platforms/power-bi.md](../research/platforms/power-bi.md), [research/dax-parsers.md](../research/dax-parsers.md).
+
+### Input and auth
+- **Files:** `path` is a `*.SemanticModel` folder, or a PBIP folder holding exactly one. Only the TMDL format is read (`definition/**/*.tmdl` plus `Copilot/**`); a TMSL `model.bim` is refused with a message. Reports are every `*.Report` folder under the path.
+- **API:** `url` is the Fabric item URL, `https://api.fabric.microsoft.com/v1/workspaces/<workspace id>/semanticModels/<model id>`. Credentials: `token` (a bearer token), or `tenant_id`, `client_id` and `client_secret` for a service principal (client-credentials flow, one token per scope).
+- **Least privilege:** `getDefinition` needs read **and write** on the model. Use a dedicated service principal with the Contributor role on just the workspaces in scope. Without write, the driver falls back to the Admin Scanner, which needs the tenant setting "Service principals can use read-only admin APIs" and, for schema and DAX, "Enhance admin APIs responses with detailed metadata" and "… with DAX and mashup expressions".
+- **Not verified on a real tenant yet.** The request and response shapes come from Microsoft's docs and are tested against saved responses only. Whether `getDefinition` works on a Pro-only (no capacity) tenant is still open; the docs list no capacity requirement.
+
+### Requests
+- `GET` the item (display name), then `POST …/getDefinition?format=TMDL`. A 200 carries the parts; a 202 is a long-running operation: poll `Location` (honouring `Retry-After`, default 2 s, at most 120 polls) until `Succeeded`, then `GET …/result`. Parts are base64; they become the same `files` map a PBIP folder gives, so `normalize` has one path.
+- Refusals become gaps, then the Scanner: 401/403 → `getdefinition_forbidden` (permission); an error code naming a label or protection → `sensitivity_label` (permission); `OperationNotSupportedForItem` → `operation_not_supported`; no parts → `null_definition` (some Direct Lake models).
+- **Scanner:** `POST admin/workspaces/getInfo?lineage=false&datasourceDetails=true&datasetSchema=true&datasetExpressions=true` for the model's workspace, poll `scanStatus/<id>`, then `scanResult/<id>`, all through its own `RateLimiter` (500 requests per hour, 16 at a time). The dataset is trimmed at the door (role **members**, `configuredBy` and users are never read) and turned into TMDL-shaped nodes (`scanner.ts`).
+- Report definitions are read from files only; for an API source, presentation records an `api_reports` note.
+
+### Mapping (`normalize.ts`)
+- **Datasets** from tables. Role: `calculation_group` (has `calculationGroup`), `parameter` (a field parameter: a column with `extendedProperty ParameterMetadata`), `date` (`dataCategory: Time`), `measures` (measures and no columns), `fact`/`dimension` by relationship side, else `unknown`. Hierarchies, keys (`isKey`), `///` descriptions, `isHidden`.
+- **Fields:** datatypes (`dateTime` becomes `date` or `time` by the `UnderlyingDateTimeDataType` annotation), `dataCategory` → `semantic_type`, `formatString`, `displayFolder`, `sortByColumn` → `sort_by`. A calculated column keeps its DAX and gets row-level IR.
+- **Bindings** (ADR-10) from partitions, read by `m.ts` (pattern matching over M, not an M parser): the connector (`Sql.Database`, `PostgreSQL.Database`, `Snowflake.Databases`, `AzureStorage.DataLake`, `Web.Contents`, …), host, database, `{[Schema, Item]}` navigation, and native SQL (`Value.NativeQuery`, `[Query = …]`) → `native_query (source)`. References to shared queries (`Source = Warehouse`, `#"RAW-Sales"`) are followed. A table with a warehouse table is `bound` (columns by `sourceColumn`); query-only tables are `unbound` with their `native_query`; anything else is `bi_only`. Direct Lake `entity` partitions are `bound` to the entity, through their `expressionSource`.
+- **Data sources:** one per connector, host and database; mode `import`, `direct` (DirectQuery), `direct_lake`; mixed use counts as `import`.
+- **Relationships:** `fromColumn`/`toColumn`, `isActive`, `fromCardinality`/`toCardinality` (a one-to-many is turned round so `from` is the many side), `crossFilteringBehavior: bothDirections` → `both`.
+- **Metrics** from measures: home table, DAX in `expressions[]` (KPI target, status and trend expressions after it, with a `kpi` note), IR from `to-ir.ts`, `null_semantics: dax_blank`, format, display folder.
+- **Calculation groups:** items with `SELECTEDMEASURE()` → `selected_metric`, `ordinal`, `precedence`; a literal `formatStringDefinition` becomes the item's format, a DAX one is kept as an extra expression.
+- **Parameters:** field parameters only (`choices` from the `NAMEOF(…)` rows of the calculated table). Power Query parameters (`meta [IsParameterQuery=true]`) only steer refresh and no question can set them, so they are reported (`m_parameters`, skipped) and left out.
+- **Security** (ADR-13): roles → `model_permission`; `tablePermission T = <DAX>` → a row filter (predicate via `to-ir.ts` in `T`'s row context; `dynamic` when it calls `USERPRINCIPALNAME`, `USERNAME`, `USEROBJECTID` or `CUSTOMDATA`); `metadataPermission: none` on a table and `columnPermission C = none` → object permissions. Members are never read.
+- **AI context:** `Copilot/Instructions/instructions.md` → model `ai_context.instructions`; `examplePrompts.json` → `examples`; `schema.json` synonyms per table, column and measure, and `visibility: Hidden` hides the object. Q&A `linguisticMetadata` in `cultures/*.tmdl` fills synonyms Copilot doesn't give, keeping `Authored`/`Generated` terms (and terms with no state) and dropping thesaurus `Suggested` ones. Verified answers are kept out (`verified_answer_opaque`).
+- **Noise:** `LocalDateTable_*`, `DateTableTemplate_*`, `isPrivate` tables and `RowNumber-*` columns are skipped; annotations and lineage GUIDs never reach the model (lineage tags go to `origin.key` only).
+
+### DAX (`dax/`)
+- **Parser** (ADR-4): a hand-written, case-insensitive lexer (comments, `""` / `''` / `]]` escaping, `dt"…"`) and a Pratt parser. Precedence, loosest first: `||`, `&&`, `NOT`, comparisons and `IN`, `&`, `+ -`, `* /`, unary sign, `^`. `VAR`/`RETURN`, table constructors, row tuples, empty arguments, and queries (`DEFINE`, `EVALUATE`, `ORDER BY`, `START AT`). Errors come back with offset, line and column; it never throws. The function and keyword list is ported from Tabular Editor 2's `DAXLexer.g4` (MIT, see NOTICE). Every DAX expression in the fixtures parses (a regression test).
+- **AST → IR** (`to-ir.ts`), matching the DAX/IR pairs in `core/src/testing/sales-model.ts`: plain aggregations, iterators over a table (or `FILTER` of one) → `aggregate` with a row expression, `AVERAGEX(VALUES(col), …)` → `iterate`, `COUNTROWS`, `DIVIDE` (`on_zero: null`; with an alternate result it is opaque), `/` (`on_zero: error`), arithmetic, scalar functions, `IF`, `SWITCH` (both forms), `ISBLANK`, `CALCULATE` → `in_context` (`set_filter replace` for column tests, `KEEPFILTERS` → `intersect`, `ALL`/`REMOVEFILTERS`/`ALLEXCEPT`/`ALLSELECTED` → `remove_filters`, `USERELATIONSHIP`), and time intelligence → `time` (`TOTALYTD/QTD/MTD` and `DATESYTD/QTD/MTD` with a fiscal year end, `SAMEPERIODLASTYEAR`, `DATEADD`, `PARALLELPERIOD`, `PREVIOUS*`/`NEXT*`, and `DATESINPERIOD` ending at `MAX`/`LASTDATE` of the date column → `rolling`). Everything else is `opaque` with a reason.
+- **`DISTINCTCOUNT`** counts BLANK as one value; IR `count_distinct` skips empty values. So it maps to `count_distinct + (1 if any row is empty, else 0)`; `DISTINCTCOUNTNOBLANK` maps to plain `count_distinct`. The hand-built Sales model uses the same form.
+- **Variables** are inlined, but a DAX variable is evaluated once where it is defined: a use inside `CALCULATE` or an iterator (another filter context) is opaque instead.
+
+### Presentation (`presentation.ts`)
+- PBIR-Legacy (`report.json`, with JSON inside strings) and PBIR (`definition/pages/*/page.json`, `visuals/*/visual.json`) are read into one shape. Legacy `Select` items are resolved through `From` aliases, never through their `Name` (which can be stale).
+- Pages: display name, order (Legacy `ordinal`, PBIR `pages.json` `pageOrder`), pixel size, hidden, page filters. Visuals: type (`card`/`cardVisual` → card, `tableEx` → table, `pivotTable` → matrix, `clusteredColumnChart` → column, `lineClusteredColumnComboChart` → combo, `azureMap` → map, …; custom visuals → `other` with a note), title, layout in pixels, measures (model metrics, or implicit aggregations as IR), dimensions (columns and hierarchy levels), sort, visual filters, Top N filters → `top_n`, text box text. Slicers: field, mode (`Between` → range, `Relative` → relative date, single or multi select), saved selection → default. Untitled visuals get an ID from Power BI's own title, "<values> by <groups>".
+- Filters: `In`, `Not`, `And`/`Or` and `Comparison` conditions → predicates; others are noted (`filter_unmapped`).
+
+### Coverage codes (prefix `pbi`)
+Blockers: `import_mode` (per data source), `m_transform` (built by Power Query with no warehouse table), `calculated_table`, `entered_data`. Unmapped: `dax_unmapped`, `dax_parse_error`, `rls_unmapped`, `m_source`, `relationship_unresolved`, `field_parameter`. Partial: `m_transform` (bound, but reshaped in Power Query), `scanner_fallback`, `scanner_lossy`, `scanner_schema_error`, `null_definition`, `verified_answer_opaque`, `copilot_unreadable`, `linguistic_unreadable`, `report_unreadable`. Permission: `getdefinition_forbidden`, `sensitivity_label`. Unsupported: `operation_not_supported`. Skipped: `auto_date_table`, `suggested_synonyms`, `m_parameters`. Notes: `kpi`, `custom_visual`, `unresolved_field`, `filter_unmapped`, `api_reports`.
+
+### Saved samples
+- `fixtures/power-bi/sales-pbip` and `bank-churn-directlake` (Microsoft samples, MIT) and `fixtures/power-bi/synthetic` (hand-written: Copilot, a PBIR report, native SQL, OLS, dynamic RLS, display folders, explicit cardinality, Authored Q&A terms). `driver.test.ts` runs each through `runSample` and compares model, presentation and coverage with `normalized.golden.json` next to the fixture (`S2AC_UPDATE_GOLDEN=1 bun test platforms/power-bi` rewrites them).
+- The Sales measures that `core/src/testing/sales-model.ts` also has must map to the same IR; the API tests check that `getDefinition` (through a long-running operation) gives the same model as the files, and cover the Scanner fallback with a service principal and the sensitivity-label refusal.
+
+### Not in v0
+Perspectives, translations other than synonyms, `refreshPolicy`, report definitions over the API, verified answers' visuals, what-if parameters as value parameters (they are calculated tables with `GENERATESERIES`), and more DAX patterns in `to-ir.ts` (`FILTER` inside `CALCULATE`, `RANKX`, `TOPN`, `SELECTEDVALUE`, `HASONEVALUE`, window functions).

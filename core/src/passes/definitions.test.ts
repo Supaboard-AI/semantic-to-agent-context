@@ -24,7 +24,8 @@ describe("definitions", () => {
       margin: "Sum of Quantity × (Net Price − Unit Cost) in Sales.",
       margin_pct: '"Margin" divided by "Sales Amount".',
       count_customers: "Number of rows in Customer.",
-      count_customers_with_sales: "Number of distinct CustomerKey values in Sales.",
+      count_customers_with_sales:
+        "(Number of distinct CustomerKey values in Sales) plus (if (Number of rows in Sales, counting only rows where CustomerKey is empty) > 0 then 1, otherwise 0).",
       sales_amount_ly: "Sales Amount Last Year considering a full month",
       sales_amount_ytd: '"Sales Amount" year to date (by Date (Calendar)).',
       sales_amount_ytd_ly:

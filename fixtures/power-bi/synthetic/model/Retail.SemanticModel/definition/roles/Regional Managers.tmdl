@@ -1,0 +1,10 @@
+/// Managers see their own customers, without credit limits
+role 'Regional Managers'
+	modelPermission: read
+
+	tablePermission Customers = Customers[Manager Email] = USERPRINCIPALNAME()
+
+		columnPermission 'Credit Limit' = none
+
+	tablePermission Dates
+		metadataPermission: none

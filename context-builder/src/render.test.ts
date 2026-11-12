@@ -179,14 +179,19 @@ test("glossary terms from the source get their own section above the synonyms", 
   expect(text.indexOf("## Business terms")).toBeLessThan(text.indexOf("## Synonyms"));
 });
 
-test("calculation groups and parameters are reported as not rendered", () => {
-  const manifest = JSON.parse(renderModels([salesModel()]).get("manifest.json") ?? "{}");
-  const entries = manifest.coverage[0].entries.filter(
-    (e: { code: string }) => e.code === "context.not_rendered",
+test("the domain file lists calculation groups and parameters", () => {
+  const text = renderModels([salesModel()]).get("domains/sales.md") ?? "";
+  expect(text).toContain("## Calculation groups");
+  expect(text).toContain(
+    "- `time_intelligence` Time Intelligence (pick an item with [Time Intelligence]",
   );
-  expect(entries.map((e: { object: { type: string; id: string } }) => e.object)).toEqual([
-    { type: "calculation_group", id: "time_intelligence", name: "Time Intelligence" },
-  ]);
+  expect(text).toContain("  - `ytd` YTD: ");
+  expect(text).toContain("## Parameters");
+  expect(text).toContain(
+    "- `metric_choice` Metric: switches the shown value between [Sales Amount]",
+  );
+  const manifest = JSON.parse(renderModels([salesModel()]).get("manifest.json") ?? "{}");
+  expect(JSON.stringify(manifest.coverage)).not.toContain("context.not_rendered");
 });
 
 test("markdown helpers escape cells, lengthen fences and print IR with op first", () => {

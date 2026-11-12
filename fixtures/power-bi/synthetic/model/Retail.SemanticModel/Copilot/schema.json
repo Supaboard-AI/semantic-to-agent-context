@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/copilot/schema/1.0.0/schema.json",
+  "tables": [
+    {
+      "name": "Orders",
+      "visibility": "Visible",
+      "synonyms": [
+        "order lines",
+        "sales"
+      ],
+      "columns": [
+        {
+          "name": "Channel",
+          "visibility": "Visible",
+          "synonyms": [
+            "sales channel"
+          ]
+        },
+        {
+          "name": "Discount",
+          "visibility": "Hidden",
+          "synonyms": []
+        }
+      ],
+      "measures": [
+        {
+          "name": "Revenue",
+          "visibility": "Visible",
+          "synonyms": [
+            "net revenue",
+            "net sales"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "visibility": "Visible",
+      "synonyms": [
+        "clients"
+      ],
+      "columns": [],
+      "measures": []
+    }
+  ]
+}

@@ -29,7 +29,7 @@
 | Metric | Definition | Variants |
 | --- | --- | --- |
 | [# Customers](../metrics/sales/count_customers.md) `count_customers` | Number of rows in Customer. |  |
-| [# Customers (with Sales)](../metrics/sales/count_customers_with_sales.md) `count_customers_with_sales` | Number of distinct CustomerKey values in Sales. |  |
+| [# Customers (with Sales)](../metrics/sales/count_customers_with_sales.md) `count_customers_with_sales` | (Number of distinct CustomerKey values in Sales) plus (if (Number of rows in Sales, counting only rows where CustomerKey is empty) > 0 then 1, otherwise 0). |  |
 | [Margin](../metrics/sales/margin.md) `margin` | Sum of Quantity × (Net Price − Unit Cost) in Sales. |  |
 | [Margin %](../metrics/sales/margin_pct.md) `margin_pct` | "Margin" divided by "Sales Amount". |  |
 | [Margin % Overall](../metrics/sales/margin_pct_overall.md) `margin_pct_overall` | ("Margin %" ignoring all filters) rounded to 2 decimals. |  |
@@ -43,6 +43,16 @@
 ## Named filters
 
 - `large_orders` on sales: {"op":"compare","cmp":"gte","field":"sales.quantity","value":{"op":"literal","value":10}}
+
+## Calculation groups
+
+- `time_intelligence` Time Intelligence (pick an item with [Time Intelligence](../entities/sales/time_intelligence.md)), precedence 1; each item rewrites the selected metric:
+  - `ytd` YTD: the selected measure year to date (by Date (Calendar))
+  - `py` PY: the selected measure for the same period one year earlier (by Date (Calendar))
+
+## Parameters
+
+- `metric_choice` Metric: switches the shown value between [Sales Amount](../metrics/sales/sales_amount.md), [Sales Amount (LY)](../metrics/sales/sales_amount_ly.md)
 
 ## Examples
 

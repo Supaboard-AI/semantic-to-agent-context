@@ -1,0 +1,8 @@
+{
+  "visual": {
+    "visualType": "clusteredBarChart"
+  },
+  "triggers": [
+    "revenue by region"
+  ]
+}

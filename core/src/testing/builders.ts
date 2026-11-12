@@ -118,6 +118,24 @@ export const ir = {
     dataset,
     expr: { op: "field", field },
   }),
+  /** DAX `DISTINCTCOUNT`: distinct non-empty values, plus one when any row is empty. */
+  distinctCountWithBlank: (dataset: string, field: FieldRef): MetricExpr => ({
+    op: "add",
+    args: [
+      { op: "aggregate", agg: "count_distinct", dataset, expr: { op: "field", field } },
+      {
+        op: "if",
+        condition: {
+          op: "compare_values",
+          left: { op: "aggregate", agg: "count_rows", dataset, filter: { op: "is_null", field } },
+          cmp: "gt",
+          right: { op: "literal", value: 0 },
+        },
+        when_true: { op: "literal", value: 1 },
+        when_false: { op: "literal", value: 0 },
+      },
+    ],
+  }),
   ref: (metric: string): MetricExpr => ({ op: "metric", metric }),
   divide: (numerator: MetricExpr, denominator: MetricExpr): MetricExpr => ({
     op: "divide",

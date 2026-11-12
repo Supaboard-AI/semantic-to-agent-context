@@ -13,6 +13,7 @@ Version 2.0 (metric IR version 2). This file defines the metric IR: what each co
 - [`add`, `subtract`, `multiply`, `negate`](#arithmetic)
 - [`divide`](#divide)
 - [`function`](#function)
+- [`if`](#if)
 - [`metric`](#metric)
 - [`selected_metric`](#selected-metric)
 - [`in_context`](#in-context)
@@ -24,6 +25,7 @@ Version 2.0 (metric IR version 2). This file defines the metric IR: what each co
 - [`time` transform `shift`](#time-shift)
 - [`iterate`](#iterate)
 - [Comparisons: `compare`, `in`, `between`, `is_null`, `text`](#comparisons)
+- [Value conditions: `compare_values`, `is_blank`](#value-conditions)
 - [`opaque`](#opaque)
 
 <a id="reading"></a>
@@ -197,6 +199,20 @@ A scalar function, applied to its `args` per cell (metric level) or per row (row
 | Function | Meaning | SQL | MongoDB | Note |
 |---|---|---|---|---|
 | `round` | Round to `n` decimals (second argument, default 0) | `ROUND(x, n)` | `$round: [x, n]` | DAX rounds halves away from zero; `$round` rounds halves to even |
+
+<a id="if"></a>
+
+## `if`
+
+If `condition` holds, the value is `when_true`; otherwise it is `when_false`, or empty when `when_false` is omitted.
+- **At metric level**, the condition compares per-cell values (see `compare_values`, `is_blank`).
+- **At row level**, it tests the row's fields.
+
+```json
+{"op":"if","condition":{"op":"compare_values","left":{"op":"metric","metric":"margin"},"cmp":"gt","right":{"op":"literal","value":0}},"when_true":{"op":"metric","metric":"margin"}}
+```
+
+SQL: `CASE WHEN m.margin > 0 THEN m.margin END`. MongoDB: `{ $cond: [{ $gt: ["$margin", 0] }, "$margin", null] }`
 
 <a id="metric"></a>
 
@@ -384,6 +400,20 @@ Under `null_semantics: dax_blank`, text equality ignores case (see null semantic
 | `between` | `BETWEEN low AND high` | `{ $gte: low, $lte: high }` |
 | `is_null` | `IS NULL` | `{ field: null }` (also matches a missing field) |
 | `text` contains | `LIKE '%v%'` (`ILIKE`, or `LOWER()` on both sides when not `case_sensitive`) | `$regex` with the value escaped; option `i` when not `case_sensitive` |
+
+<a id="value-conditions"></a>
+
+## Value conditions: `compare_values`, `is_blank`
+
+These conditions compare **computed values** rather than one field with a constant. They appear in `if` and in filters.
+- **`compare_values`:** compares `left` and `right` with `cmp`. Both sides are at the same level as where the condition appears: metric values per cell inside a metric-level `if`, row values inside a row-level one.
+- **`is_blank`:** true when `arg` is empty. Under `dax_blank`, `0` is not blank here.
+
+```json
+{"op":"if","condition":{"op":"is_blank","arg":{"op":"metric","metric":"sales_amount_ly"}},"when_true":{"op":"literal","value":0},"when_false":{"op":"metric","metric":"sales_amount_ly"}}
+```
+
+SQL: per-cell comparisons go in `CASE WHEN` over the per-cell results (or in `HAVING`); `is_blank` is `IS NULL`. MongoDB: `$cond` with `$gt`, … after the `$group`; `is_blank` is `{ $eq: [{ $ifNull: ["$x", null] }, null] }`.
 
 <a id="opaque"></a>
 

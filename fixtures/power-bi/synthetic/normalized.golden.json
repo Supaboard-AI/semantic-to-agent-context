@@ -1,0 +1,1121 @@
+{
+  "coverage": [
+    {
+      "code": "pbi.import_mode",
+      "kind": "blocker",
+      "level": "error",
+      "message": "Import mode: Power BI holds a copy of this data, so its numbers can differ from the source",
+      "object": {
+        "id": "sql_retail_example_retail_dw",
+        "name": "sql.retail.example/retail_dw",
+        "type": "datasource"
+      }
+    },
+    {
+      "code": "pbi.verified_answer_opaque",
+      "kind": "partial",
+      "level": "warning",
+      "message": "Copilot verified answer kept out: its visual definition is not mapped",
+      "object": {
+        "name": "revenue-by-region/definition.json",
+        "type": "verified_answer"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "DAX function RANKX is not mapped",
+      "object": {
+        "id": "revenue_rank",
+        "name": "Revenue Rank",
+        "type": "measure"
+      }
+    },
+    {
+      "code": "pbi.m_parameters",
+      "kind": "skipped",
+      "level": "info",
+      "message": "1 Power Query parameter(s) left out; they only affect data refresh: Server",
+      "object": {
+        "name": "Retail",
+        "type": "model"
+      }
+    },
+    {
+      "code": "pbi.suggested_synonyms",
+      "kind": "skipped",
+      "level": "info",
+      "message": "1 thesaurus-suggested Q&A term(s) left out",
+      "object": {
+        "name": "en-US",
+        "type": "culture"
+      }
+    }
+  ],
+  "model": {
+    "ai_context": {
+      "examples": [
+        "What was revenue by region last quarter?",
+        "Which channel grew fastest this fiscal year?"
+      ],
+      "instructions": "Revenue always means net revenue after discounts.\nThe fiscal year ends on 30 June.",
+      "synonyms": []
+    },
+    "calculation_groups": [],
+    "custom_extensions": [],
+    "datasets": [
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "clients"
+          ]
+        },
+        "binding": {
+          "database": "retail_dw",
+          "datasource": "sql_retail_example_retail_dw",
+          "status": "unbound"
+        },
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n\tSource = Value.NativeQuery(Warehouse, \"SELECT c.customer_id, c.name, c.region, c.manager_email, c.credit_limit#(lf)FROM crm.customers AS c#(lf)WHERE c.is_test = 0\", null, [EnableFolding=true])\nin\n\tSource"
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "customer_id",
+            "kind": "column",
+            "name": "Customer ID",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000301",
+              "path": "tables/Customers.tmdl#column:Customer ID"
+            }
+          },
+          {
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "name",
+            "kind": "column",
+            "name": "Name",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000302",
+              "path": "tables/Customers.tmdl#column:Name"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "territory"
+              ]
+            },
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "region",
+            "kind": "column",
+            "name": "Region",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000303",
+              "path": "tables/Customers.tmdl#column:Region"
+            }
+          },
+          {
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": true,
+            "id": "manager_email",
+            "kind": "column",
+            "name": "Manager Email",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000304",
+              "path": "tables/Customers.tmdl#column:Manager Email"
+            }
+          },
+          {
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": false,
+            "id": "credit_limit",
+            "kind": "column",
+            "name": "Credit Limit",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000305",
+              "path": "tables/Customers.tmdl#column:Credit Limit"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "customers",
+        "name": "Customers",
+        "native_query": {
+          "dialect": "tsql",
+          "language": "sql",
+          "origin": "source",
+          "text": "SELECT c.customer_id, c.name, c.region, c.manager_email, c.credit_limit\nFROM crm.customers AS c\nWHERE c.is_test = 0"
+        },
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000002",
+          "path": "tables/Customers.tmdl"
+        },
+        "primary_key": [
+          "customer_id"
+        ],
+        "role": "dimension",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "database": "retail_dw",
+          "datasource": "sql_retail_example_retail_dw",
+          "status": "unbound"
+        },
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n\tSource = Sql.Database(Server, \"retail_dw\", [Query=\"SELECT date, fiscal_year, month_name, month_number FROM dim.dates\"])\nin\n\tSource"
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true,
+              "time_grain": "day"
+            },
+            "expressions": [],
+            "format": "yyyy-mm-dd",
+            "hidden": false,
+            "id": "date",
+            "kind": "column",
+            "name": "Date",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000401",
+              "path": "tables/Dates.tmdl#column:Date"
+            }
+          },
+          {
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "fiscal_year",
+            "kind": "column",
+            "name": "Fiscal Year",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000402",
+              "path": "tables/Dates.tmdl#column:Fiscal Year"
+            }
+          },
+          {
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "month_name",
+            "kind": "column",
+            "name": "Month Name",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000403",
+              "path": "tables/Dates.tmdl#column:Month Name"
+            },
+            "sort_by": "month_number"
+          },
+          {
+            "binding": {
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "status": "unbound"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": true,
+            "id": "month_number",
+            "kind": "column",
+            "name": "Month Number",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000404",
+              "path": "tables/Dates.tmdl#column:Month Number"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [
+          {
+            "hidden": false,
+            "id": "fiscal",
+            "levels": [
+              {
+                "field": "fiscal_year",
+                "name": "Fiscal Year"
+              },
+              {
+                "field": "month_name",
+                "name": "Month"
+              }
+            ],
+            "name": "Fiscal"
+          }
+        ],
+        "id": "dates",
+        "name": "Dates",
+        "native_query": {
+          "dialect": "tsql",
+          "language": "sql",
+          "origin": "source",
+          "text": "SELECT date, fiscal_year, month_name, month_number FROM dim.dates"
+        },
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000003",
+          "path": "tables/Dates.tmdl"
+        },
+        "primary_key": [
+          "date"
+        ],
+        "role": "date",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "order lines",
+            "sales"
+          ]
+        },
+        "binding": {
+          "database": "retail_dw",
+          "datasource": "sql_retail_example_retail_dw",
+          "schema": "sales",
+          "status": "bound",
+          "table": "order_lines"
+        },
+        "description": "One row per order line",
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n\tSource = Warehouse,\n\tOrders = Source{[Schema=\"sales\",Item=\"order_lines\"]}[Data]\nin\n\tOrders"
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "column": "order_id",
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "schema": "sales",
+              "status": "bound",
+              "table": "order_lines"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "order_id",
+            "kind": "column",
+            "name": "Order ID",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000201",
+              "path": "tables/Orders.tmdl#column:Order ID"
+            }
+          },
+          {
+            "binding": {
+              "column": "customer_id",
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "schema": "sales",
+              "status": "bound",
+              "table": "order_lines"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": true,
+            "id": "customer_id",
+            "kind": "column",
+            "name": "Customer ID",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000202",
+              "path": "tables/Orders.tmdl#column:Customer ID"
+            }
+          },
+          {
+            "binding": {
+              "column": "order_date",
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "schema": "sales",
+              "status": "bound",
+              "table": "order_lines"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "yyyy-mm-dd",
+            "hidden": false,
+            "id": "order_date",
+            "kind": "column",
+            "name": "Order Date",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000203",
+              "path": "tables/Orders.tmdl#column:Order Date"
+            }
+          },
+          {
+            "binding": {
+              "column": "quantity",
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "schema": "sales",
+              "status": "bound",
+              "table": "order_lines"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": false,
+            "id": "quantity",
+            "kind": "column",
+            "name": "Quantity",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000204",
+              "path": "tables/Orders.tmdl#column:Quantity"
+            }
+          },
+          {
+            "binding": {
+              "column": "unit_price",
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "schema": "sales",
+              "status": "bound",
+              "table": "order_lines"
+            },
+            "datatype": "decimal",
+            "display_folder": "Prices",
+            "expressions": [],
+            "hidden": false,
+            "id": "unit_price",
+            "kind": "column",
+            "name": "Unit Price",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000205",
+              "path": "tables/Orders.tmdl#column:Unit Price"
+            }
+          },
+          {
+            "binding": {
+              "column": "discount",
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "schema": "sales",
+              "status": "bound",
+              "table": "order_lines"
+            },
+            "datatype": "decimal",
+            "display_folder": "Prices",
+            "expressions": [],
+            "hidden": true,
+            "id": "discount",
+            "kind": "column",
+            "name": "Discount",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000206",
+              "path": "tables/Orders.tmdl#column:Discount"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "sales channel"
+              ]
+            },
+            "binding": {
+              "column": "channel",
+              "database": "retail_dw",
+              "datasource": "sql_retail_example_retail_dw",
+              "schema": "sales",
+              "status": "bound",
+              "table": "order_lines"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "channel",
+            "kind": "column",
+            "name": "Channel",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000207",
+              "path": "tables/Orders.tmdl#column:Channel"
+            }
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "decimal",
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "Orders[Quantity] * Orders[Unit Price]"
+              }
+            ],
+            "hidden": false,
+            "id": "line_total",
+            "ir": {
+              "args": [
+                {
+                  "field": "orders.quantity",
+                  "op": "field"
+                },
+                {
+                  "field": "orders.unit_price",
+                  "op": "field"
+                }
+              ],
+              "op": "multiply"
+            },
+            "kind": "calculated",
+            "name": "Line Total",
+            "origin": {
+              "key": "6c1a0f1e-0000-4000-8000-000000000208",
+              "path": "tables/Orders.tmdl#column:Line Total"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "orders",
+        "name": "Orders",
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000001",
+          "path": "tables/Orders.tmdl"
+        },
+        "primary_key": [
+          "order_id"
+        ],
+        "role": "fact",
+        "tags": [],
+        "unique_keys": []
+      }
+    ],
+    "datasources": [
+      {
+        "database": "retail_dw",
+        "host": "sql.retail.example",
+        "id": "sql_retail_example_retail_dw",
+        "kind": "sqlserver",
+        "mode": "import",
+        "name": "sql.retail.example/retail_dw",
+        "origin": {
+          "key": "Sql.Database"
+        }
+      }
+    ],
+    "description": "Retail orders: a synthetic model covering what the public samples lack.",
+    "id": "sales",
+    "metrics": [
+      {
+        "dataset": "orders",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "CALCULATE ( [Revenue], KEEPFILTERS ( Orders[Channel] = \"Online\" ) )"
+          }
+        ],
+        "hidden": false,
+        "id": "online_revenue",
+        "ir": {
+          "modifiers": [
+            {
+              "mode": "intersect",
+              "op": "set_filter",
+              "predicate": {
+                "cmp": "eq",
+                "field": "orders.channel",
+                "op": "compare",
+                "value": {
+                  "op": "literal",
+                  "value": "Online"
+                }
+              }
+            }
+          ],
+          "of": {
+            "metric": "revenue",
+            "op": "metric"
+          },
+          "op": "in_context"
+        },
+        "name": "Online Revenue",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000105",
+          "path": "tables/Orders.tmdl#measure:Online Revenue"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "display_folder": "Sales\\Core",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "DISTINCTCOUNTNOBLANK ( Orders[Order ID] )"
+          }
+        ],
+        "format": "#,0",
+        "hidden": false,
+        "id": "order_count",
+        "ir": {
+          "agg": "count_distinct",
+          "dataset": "orders",
+          "expr": {
+            "field": "orders.order_id",
+            "op": "field"
+          },
+          "op": "aggregate"
+        },
+        "name": "Order Count",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000102",
+          "path": "tables/Orders.tmdl#measure:Order Count"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "net revenue",
+            "net sales"
+          ]
+        },
+        "dataset": "orders",
+        "description": "Revenue after discounts",
+        "display_folder": "Sales\\Core",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "SUMX ( Orders, Orders[Quantity] * Orders[Unit Price] * ( 1 - Orders[Discount] ) )"
+          }
+        ],
+        "format": "\\$#,0.00",
+        "hidden": false,
+        "id": "revenue",
+        "ir": {
+          "agg": "sum",
+          "dataset": "orders",
+          "expr": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "field": "orders.quantity",
+                    "op": "field"
+                  },
+                  {
+                    "field": "orders.unit_price",
+                    "op": "field"
+                  }
+                ],
+                "op": "multiply"
+              },
+              {
+                "args": [
+                  {
+                    "op": "literal",
+                    "value": 1
+                  },
+                  {
+                    "field": "orders.discount",
+                    "op": "field"
+                  }
+                ],
+                "op": "subtract"
+              }
+            ],
+            "op": "multiply"
+          },
+          "op": "aggregate"
+        },
+        "name": "Revenue",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000101",
+          "path": "tables/Orders.tmdl#measure:Revenue"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "display_folder": "Sales\\Time",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "CALCULATE ( [Revenue], DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -3, MONTH ) )"
+          }
+        ],
+        "hidden": false,
+        "id": "revenue_3m",
+        "ir": {
+          "of": {
+            "metric": "revenue",
+            "op": "metric"
+          },
+          "op": "time",
+          "time_field": "dates.date",
+          "transform": {
+            "count": 3,
+            "kind": "rolling",
+            "period": "month"
+          }
+        },
+        "name": "Revenue 3M",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000104",
+          "path": "tables/Orders.tmdl#measure:Revenue 3M"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "display_folder": "Sales\\Time",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "TOTALYTD ( [Revenue], Dates[Date], \"06-30\" )"
+          }
+        ],
+        "hidden": false,
+        "id": "revenue_fytd",
+        "ir": {
+          "of": {
+            "metric": "revenue",
+            "op": "metric"
+          },
+          "op": "time",
+          "time_field": "dates.date",
+          "transform": {
+            "kind": "to_date",
+            "period": "year",
+            "year_end": "06-30"
+          }
+        },
+        "name": "Revenue FYTD",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000103",
+          "path": "tables/Orders.tmdl#measure:Revenue FYTD"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "DIVIDE ( [Revenue], DISTINCTCOUNT ( Orders[Customer ID] ) )"
+          }
+        ],
+        "hidden": false,
+        "id": "revenue_per_customer",
+        "ir": {
+          "denominator": {
+            "args": [
+              {
+                "agg": "count_distinct",
+                "dataset": "orders",
+                "expr": {
+                  "field": "orders.customer_id",
+                  "op": "field"
+                },
+                "op": "aggregate"
+              },
+              {
+                "condition": {
+                  "cmp": "gt",
+                  "left": {
+                    "agg": "count_rows",
+                    "dataset": "orders",
+                    "filter": {
+                      "field": "orders.customer_id",
+                      "op": "is_null"
+                    },
+                    "op": "aggregate"
+                  },
+                  "op": "compare_values",
+                  "right": {
+                    "op": "literal",
+                    "value": 0
+                  }
+                },
+                "op": "if",
+                "when_false": {
+                  "op": "literal",
+                  "value": 0
+                },
+                "when_true": {
+                  "op": "literal",
+                  "value": 1
+                }
+              }
+            ],
+            "op": "add"
+          },
+          "numerator": {
+            "metric": "revenue",
+            "op": "metric"
+          },
+          "on_zero": "null",
+          "op": "divide"
+        },
+        "name": "Revenue per Customer",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000106",
+          "path": "tables/Orders.tmdl#measure:Revenue per Customer"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "orders",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "RANKX ( ALL ( Customers[Name] ), [Revenue] )"
+          }
+        ],
+        "hidden": true,
+        "id": "revenue_rank",
+        "ir": {
+          "fragment": "RANKX(ALL('Customers'[Name]), [Revenue])",
+          "op": "opaque",
+          "reason": "DAX function RANKX is not mapped"
+        },
+        "name": "Revenue Rank",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "6c1a0f1e-0000-4000-8000-000000000107",
+          "path": "tables/Orders.tmdl#measure:Revenue Rank"
+        },
+        "tags": [],
+        "variants": []
+      }
+    ],
+    "name": "Retail",
+    "named_filters": [],
+    "parameters": [],
+    "platform": "power-bi",
+    "relationships": [
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "cross_filter": "both",
+        "from": "orders",
+        "from_columns": [
+          "order_date"
+        ],
+        "id": "orders_order_date",
+        "to": "dates",
+        "to_columns": [
+          "date"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "cross_filter": "single",
+        "from": "orders",
+        "from_columns": [
+          "customer_id"
+        ],
+        "id": "orders_customer_id",
+        "to": "customers",
+        "to_columns": [
+          "customer_id"
+        ]
+      }
+    ],
+    "schema_version": 1,
+    "security": {
+      "roles": [
+        {
+          "description": "Managers see their own customers, without credit limits",
+          "id": "regional_managers",
+          "model_permission": "read",
+          "name": "Regional Managers",
+          "object_permissions": [
+            {
+              "access": "none",
+              "dataset": "customers",
+              "field": "credit_limit"
+            },
+            {
+              "access": "none",
+              "dataset": "dates"
+            }
+          ],
+          "origin": {
+            "path": "roles/Regional Managers.tmdl"
+          },
+          "row_filters": [
+            {
+              "dataset": "customers",
+              "dynamic": true,
+              "expressions": [
+                {
+                  "dialect": "dax",
+                  "expression": "Customers[Manager Email] = USERPRINCIPALNAME()"
+                }
+              ],
+              "predicate": {
+                "cmp": "eq",
+                "field": "customers.manager_email",
+                "op": "compare",
+                "value": {
+                  "attribute": "email",
+                  "op": "current_user"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "verified_queries": []
+  },
+  "presentation": {
+    "reports": [
+      {
+        "filters": [
+          {
+            "arg": {
+              "field": "orders.channel",
+              "op": "in",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "Test"
+                }
+              ]
+            },
+            "op": "not"
+          }
+        ],
+        "id": "retail",
+        "name": "Retail",
+        "origin": {
+          "path": "Retail.Report"
+        },
+        "pages": [
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "overview",
+            "name": "Overview",
+            "ordinal": 0,
+            "size": {
+              "height": 720,
+              "width": 1280
+            },
+            "slicers": [
+              {
+                "field": "orders.channel",
+                "id": "orders_channel",
+                "mode": "multi"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "net_revenue",
+                "layout": {
+                  "height": 160,
+                  "width": 320,
+                  "x": 0,
+                  "y": 0
+                },
+                "measures": [
+                  {
+                    "metric": "revenue"
+                  }
+                ],
+                "origin": {
+                  "key": "kpi1"
+                },
+                "sort": [],
+                "source_type": "card",
+                "title": "Net revenue",
+                "type": "card"
+              },
+              {
+                "dimensions": [
+                  "customers.region"
+                ],
+                "filters": [],
+                "id": "revenue_and_quantity_by_region",
+                "layout": {
+                  "height": 400,
+                  "width": 960,
+                  "x": 320,
+                  "y": 0
+                },
+                "measures": [
+                  {
+                    "metric": "revenue"
+                  },
+                  {
+                    "ir": {
+                      "agg": "sum",
+                      "dataset": "orders",
+                      "expr": {
+                        "field": "orders.quantity",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    },
+                    "label": "sum of Orders[Quantity]"
+                  }
+                ],
+                "origin": {
+                  "key": "bar1"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "revenue"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "clusteredBarChart",
+                "top_n": {
+                  "by": {
+                    "metric": "revenue"
+                  },
+                  "n": 5
+                },
+                "type": "bar"
+              }
+            ]
+          },
+          {
+            "filters": [
+              {
+                "field": "customers.region",
+                "op": "in",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "North"
+                  },
+                  {
+                    "op": "literal",
+                    "value": "South"
+                  }
+                ]
+              }
+            ],
+            "hidden": true,
+            "id": "customers",
+            "name": "Customers",
+            "ordinal": 1,
+            "size": {
+              "height": 720,
+              "width": 1280
+            },
+            "slicers": [],
+            "visuals": [
+              {
+                "dimensions": [
+                  "customers.name"
+                ],
+                "filters": [],
+                "id": "revenue_and_order_count_by_name",
+                "layout": {
+                  "height": 720,
+                  "width": 1280,
+                  "x": 0,
+                  "y": 0
+                },
+                "measures": [
+                  {
+                    "metric": "revenue"
+                  },
+                  {
+                    "metric": "order_count"
+                  }
+                ],
+                "origin": {
+                  "key": "table1"
+                },
+                "sort": [],
+                "source_type": "tableEx",
+                "type": "table"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+

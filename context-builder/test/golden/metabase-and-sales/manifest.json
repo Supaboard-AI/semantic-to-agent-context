@@ -17,19 +17,7 @@
         "verified_queries": 1,
         "visuals": 2
       },
-      "entries": [
-        {
-          "code": "context.not_rendered",
-          "kind": "unsupported",
-          "level": "warning",
-          "message": "not rendered in the markdown context yet; agents won't see it",
-          "object": {
-            "id": "time_intelligence",
-            "name": "Time Intelligence",
-            "type": "calculation_group"
-          }
-        }
-      ],
+      "entries": [],
       "platform": "power-bi",
       "source": "sales"
     },
@@ -57,19 +45,19 @@
   ],
   "files": [
     {
-      "bytes": 3260,
-      "est_tokens": 815,
+      "bytes": 3369,
+      "est_tokens": 843,
       "kind": "index",
       "path": "INDEX.md",
-      "sha256": "b9fcb449c62abe9b4b4995a3f069cb7ac7e1adef1b5be112f1520acbd4e4b6a2"
+      "sha256": "3fda14917e2014cc2a34d597affba0e4d04f9e591e21c2f514c037284f650d5a"
     },
     {
-      "bytes": 3313,
-      "est_tokens": 829,
+      "bytes": 3965,
+      "est_tokens": 992,
       "id": "sales",
       "kind": "domain",
       "path": "domains/sales.md",
-      "sha256": "37584d24fc90a396afcfc8024e3f01ba39e0c3fb8ba7cd8ecf4cbe0d0d1817f6"
+      "sha256": "edd60faeb043059edd1b0ca7e157cf7c9e0175e99ba49359fdd1d558da118e1e"
     },
     {
       "bytes": 2408,
@@ -199,11 +187,11 @@
       "sha256": "30447fe3a7e2725c9f2f24a0fa209aa142fea9d1dde5c4c952b263c6c716475c"
     },
     {
-      "bytes": 20757,
-      "est_tokens": 5190,
+      "bytes": 22369,
+      "est_tokens": 5593,
       "kind": "ir_spec",
       "path": "ir-spec.md",
-      "sha256": "b3bce470f0147975a5f2154d489f90643bb4e0b6c392464b43bc55dbbdef9e95"
+      "sha256": "0a77ad641bc5b5bc3d1725d47a3287c1a5e0831f08302d6031aa3c0ed2ac8a61"
     },
     {
       "bytes": 440,
@@ -214,12 +202,12 @@
       "sha256": "84344da4e21462871ebc48863097831b918a96708607f5763d521515c25cb1e2"
     },
     {
-      "bytes": 709,
-      "est_tokens": 178,
+      "bytes": 1448,
+      "est_tokens": 362,
       "id": "sales/count_customers_with_sales",
       "kind": "metric",
       "path": "metrics/sales/count_customers_with_sales.md",
-      "sha256": "d57b88126883d71aa4688679287e937ad4dab9b577dc33d705b72c6344ed8dae"
+      "sha256": "26c4f220548611f3ade91d6c75e88a2f4de5d4fed2f0ca3310b12b5e1df5efb3"
     },
     {
       "bytes": 1001,
@@ -385,6 +373,7 @@
       "arithmetic",
       "divide",
       "function",
+      "if",
       "metric",
       "selected-metric",
       "in-context",
@@ -396,6 +385,7 @@
       "time-shift",
       "iterate",
       "comparisons",
+      "value-conditions",
       "opaque"
     ],
     "version": "2.0"

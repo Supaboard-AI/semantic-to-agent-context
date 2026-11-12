@@ -1,0 +1,12 @@
+/// Retail orders: a synthetic model covering what the public samples lack.
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+
+ref table Orders
+ref table Customers
+ref table Dates
+
+ref role 'Regional Managers'
+
+ref culture en-US

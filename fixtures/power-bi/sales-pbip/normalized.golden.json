@@ -1,0 +1,5733 @@
+{
+  "coverage": [
+    {
+      "code": "pbi.calculated_table",
+      "kind": "blocker",
+      "level": "error",
+      "message": "a DAX calculated table: it exists only in Power BI",
+      "object": {
+        "id": "dynamic_measure",
+        "name": "Dynamic Measure",
+        "type": "table"
+      }
+    },
+    {
+      "code": "pbi.entered_data",
+      "kind": "blocker",
+      "level": "error",
+      "message": "data typed into Power BI (Enter data); it exists only in Power BI",
+      "object": {
+        "name": "About",
+        "type": "table"
+      }
+    },
+    {
+      "code": "pbi.import_mode",
+      "kind": "blocker",
+      "level": "error",
+      "message": "Import mode: Power BI holds a copy of this data, so its numbers can differ from the source",
+      "object": {
+        "id": "raw_githubusercontent_com",
+        "name": "raw.githubusercontent.com",
+        "type": "datasource"
+      }
+    },
+    {
+      "code": "pbi.m_transform",
+      "kind": "blocker",
+      "level": "error",
+      "message": "built by Power Query from a web source; there is no warehouse table to query",
+      "object": {
+        "name": "Calendar",
+        "type": "table"
+      }
+    },
+    {
+      "code": "pbi.m_transform",
+      "kind": "blocker",
+      "level": "error",
+      "message": "built by Power Query from a web source; there is no warehouse table to query",
+      "object": {
+        "name": "Customer",
+        "type": "table"
+      }
+    },
+    {
+      "code": "pbi.m_transform",
+      "kind": "blocker",
+      "level": "error",
+      "message": "built by Power Query from a web source; there is no warehouse table to query",
+      "object": {
+        "name": "Product",
+        "type": "table"
+      }
+    },
+    {
+      "code": "pbi.m_transform",
+      "kind": "blocker",
+      "level": "error",
+      "message": "built by Power Query from a web source; there is no warehouse table to query",
+      "object": {
+        "name": "Sales",
+        "type": "table"
+      }
+    },
+    {
+      "code": "pbi.m_transform",
+      "kind": "blocker",
+      "level": "error",
+      "message": "built by Power Query from a web source; there is no warehouse table to query",
+      "object": {
+        "name": "Store",
+        "type": "table"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "operator & gives a text or true/false value",
+      "object": {
+        "id": "smart_calcs.label_lm",
+        "name": "Smart Calcs[Label - ▲ LM]",
+        "type": "calculation_item"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "operator & gives a text or true/false value",
+      "object": {
+        "id": "smart_calcs.label_ly",
+        "name": "Smart Calcs[Label - ▲ LY]",
+        "type": "calculation_item"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "condition SELECTEDMEASURE() is not mapped; MINX over a table expression; MAXX over a table expression",
+      "object": {
+        "id": "smart_calcs.normalize",
+        "name": "Smart Calcs[Normalize]",
+        "type": "calculation_item"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "DAX function IFERROR is not mapped",
+      "object": {
+        "id": "smart_calcs.randomize",
+        "name": "Smart Calcs[Randomize]",
+        "type": "calculation_item"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "DAX function DATE is not mapped in a row expression",
+      "object": {
+        "id": "calendar.date_year_month",
+        "name": "Calendar[Date (Year-Month)]",
+        "type": "column"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "MINX over a table expression",
+      "object": {
+        "id": "sales_amount_12m_average",
+        "name": "Sales Amount (12M average)",
+        "type": "measure"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "MINX over a table expression",
+      "object": {
+        "id": "sales_amount_6m_average",
+        "name": "Sales Amount (6M average)",
+        "type": "measure"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "condition HASONEVALUE('Dynamic Measure'[Code]) is not mapped; DAX function SELECTEDVALUE is not mapped",
+      "object": {
+        "id": "value",
+        "name": "Value",
+        "type": "measure"
+      }
+    },
+    {
+      "code": "pbi.dax_unmapped",
+      "kind": "unmapped",
+      "level": "warning",
+      "message": "condition [Value] is not mapped; MINX over a table expression; MAXX over a table expression",
+      "object": {
+        "id": "value_normalized_by_date",
+        "name": "Value Normalized (by date)",
+        "type": "measure"
+      }
+    },
+    {
+      "code": "pbi.kpi",
+      "kind": "note",
+      "level": "info",
+      "message": "KPI target, status, trend kept as extra DAX expressions after the measure's own",
+      "object": {
+        "id": "margin",
+        "name": "Margin",
+        "type": "measure"
+      }
+    },
+    {
+      "code": "pbi.m_parameters",
+      "kind": "skipped",
+      "level": "info",
+      "message": "5 Power Query parameter(s) left out; they only affect data refresh: Environment, HttpSource, Randomizer, RangeEnd, RangeStart",
+      "object": {
+        "name": "Sales",
+        "type": "model"
+      }
+    },
+    {
+      "code": "pbi.suggested_synonyms",
+      "kind": "skipped",
+      "level": "info",
+      "message": "563 thesaurus-suggested Q&A term(s) left out",
+      "object": {
+        "name": "en-US",
+        "type": "culture"
+      }
+    },
+    {
+      "code": "pbi.custom_visual",
+      "kind": "note",
+      "level": "info",
+      "message": "visual type \"FilterByList507A2DBEC31244C8AAABDE9BA541F723\" has no equivalent; only its layout is kept",
+      "object": {
+        "name": "Sales / Sales Detail / FilterByList507A2DBEC31244C8AAABDE9BA541F723",
+        "type": "visual"
+      }
+    },
+    {
+      "code": "pbi.unresolved_field",
+      "kind": "note",
+      "level": "info",
+      "message": "Sales[_Margin Status] is not in the model",
+      "object": {
+        "name": "Sales / KPI / pivotTable",
+        "type": "visual"
+      }
+    }
+  ],
+  "model": {
+    "calculation_groups": [
+      {
+        "dataset": "smart_calcs",
+        "id": "smart_calcs",
+        "items": [
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "VAR DetailValue = SELECTEDMEASURE()\n\nreturn if (DetailValue,\n\n    VAR MinOfGroup = MINX(ALLSELECTED('Calendar'), SELECTEDMEASURE())\n    VAR MaxOfGroup = MAXX(ALLSELECTED('Calendar'), SELECTEDMEASURE())\n\n    RETURN DIVIDE(DetailValue - MinOfGroup, MaxOfGroup - MinOfGroup)\n)"
+              }
+            ],
+            "format": "0.0",
+            "id": "normalize",
+            "ir": {
+              "condition": {
+                "fragment": "SELECTEDMEASURE()",
+                "op": "opaque",
+                "reason": "condition SELECTEDMEASURE() is not mapped"
+              },
+              "op": "if",
+              "when_true": {
+                "denominator": {
+                  "args": [
+                    {
+                      "fragment": "MAXX(ALLSELECTED('Calendar'), SELECTEDMEASURE())",
+                      "op": "opaque",
+                      "reason": "MAXX over a table expression"
+                    },
+                    {
+                      "fragment": "MINX(ALLSELECTED('Calendar'), SELECTEDMEASURE())",
+                      "op": "opaque",
+                      "reason": "MINX over a table expression"
+                    }
+                  ],
+                  "op": "subtract"
+                },
+                "numerator": {
+                  "args": [
+                    {
+                      "op": "selected_metric"
+                    },
+                    {
+                      "fragment": "MINX(ALLSELECTED('Calendar'), SELECTEDMEASURE())",
+                      "op": "opaque",
+                      "reason": "MINX over a table expression"
+                    }
+                  ],
+                  "op": "subtract"
+                },
+                "on_zero": "null",
+                "op": "divide"
+              }
+            },
+            "name": "Normalize",
+            "ordinal": 0
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "IFERROR(SELECTEDMEASURE() * RAND(), SELECTEDMEASURE())"
+              }
+            ],
+            "id": "randomize",
+            "ir": {
+              "fragment": "IFERROR(SELECTEDMEASURE() * RAND(), SELECTEDMEASURE())",
+              "op": "opaque",
+              "reason": "DAX function IFERROR is not mapped"
+            },
+            "name": "Randomize",
+            "ordinal": 1
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "var vValue = SELECTEDMEASURE()\nvar vValueLY = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('Calendar'[Date]))\nvar vGrowth = DIVIDE(vValue - vValueLY, vValueLY)\nvar vFormat = SELECTEDMEASUREFORMATSTRING()\n\nreturn\n    FORMAT(vValue, vFormat)\n    & IF (ISBLANK(vGrowth)\n        , BLANK()\n        , \" | \"\n        & IF (vGrowth >= 0, \"▲\" , \"▼\") & FORMAT(vGrowth, \"0%\")\n    )"
+              },
+              {
+                "dialect": "dax",
+                "expression": "SELECTEDMEASUREFORMATSTRING()"
+              }
+            ],
+            "id": "label_ly",
+            "ir": {
+              "fragment": "FORMAT(vValue, vFormat) & IF(ISBLANK(vGrowth), BLANK(), \" | \" & IF(vGrowth >= 0, \"▲\", \"▼\") & FORMAT(vGrowth, \"0%\"))",
+              "op": "opaque",
+              "reason": "operator & gives a text or true/false value"
+            },
+            "name": "Label - ▲ LY",
+            "ordinal": 2
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "SELECTEDMEASURE()"
+              },
+              {
+                "dialect": "dax",
+                "expression": "IF (\n    // Only do this for the 'Dynamic Measure' Measures\n    ISSELECTEDMEASURE ( [Value], [Value (ly)], [Value (ytd)], [Value Avg per Month] ),\n        VAR measureCode =\n            SELECTEDVALUE ( 'Dynamic Measure'[Code] )\n        VAR measureFormat =\n            IF (\n                measureCode <> BLANK (),\n                LOOKUPVALUE ( 'Dynamic Measure'[Format], 'Dynamic Measure'[Code], measureCode )\n            )\n        RETURN\n            IF ( measureFormat <> BLANK (), measureFormat, SELECTEDMEASUREFORMATSTRING () )\n\n   , SELECTEDMEASUREFORMATSTRING ()\n)"
+              }
+            ],
+            "id": "dynamic_measure_apply_format",
+            "ir": {
+              "op": "selected_metric"
+            },
+            "name": "Dynamic Measure - Apply Format",
+            "ordinal": 3
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "var vValue = SELECTEDMEASURE()\nvar vValueLM = CALCULATE(SELECTEDMEASURE(), PREVIOUSMONTH('Calendar'[Date]))\nvar vGrowth = DIVIDE(vValue - vValueLM, vValueLM)\nvar vFormat = SELECTEDMEASUREFORMATSTRING()\n\nreturn\n    FORMAT(vValue, vFormat)\n    & IF (ISBLANK(vGrowth)\n        , BLANK()\n        , \" | \"\n        & IF (vGrowth >= 0, \"▲\" , \"▼\") & FORMAT(vGrowth, \"0%\")\n    )"
+              },
+              {
+                "dialect": "dax",
+                "expression": "SELECTEDMEASUREFORMATSTRING()"
+              }
+            ],
+            "id": "label_lm",
+            "ir": {
+              "fragment": "FORMAT(vValue, vFormat) & IF(ISBLANK(vGrowth), BLANK(), \" | \" & IF(vGrowth >= 0, \"▲\", \"▼\") & FORMAT(vGrowth, \"0%\"))",
+              "op": "opaque",
+              "reason": "operator & gives a text or true/false value"
+            },
+            "name": "Label - ▲ LM",
+            "ordinal": 4
+          }
+        ],
+        "name": "Smart Calcs",
+        "origin": {
+          "key": "fa79b28a-6a9c-43b1-a775-099dabcd4428",
+          "path": "tables/Smart Calcs.tmdl"
+        },
+        "precedence": 0
+      },
+      {
+        "dataset": "time_intelligence",
+        "id": "time_intelligence",
+        "items": [
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "CALCULATE (\n    SELECTEDMEASURE (),\n    DATESYTD ( 'Calendar'[Date] )\n)"
+              }
+            ],
+            "id": "ytd",
+            "ir": {
+              "of": {
+                "op": "selected_metric"
+              },
+              "op": "time",
+              "time_field": "calendar.date",
+              "transform": {
+                "kind": "to_date",
+                "period": "year"
+              }
+            },
+            "name": "YTD",
+            "ordinal": 0
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "CALCULATE (\n    SELECTEDMEASURE (),\n    DATESQTD ( 'Calendar'[Date] )\n)"
+              }
+            ],
+            "id": "qtd",
+            "ir": {
+              "of": {
+                "op": "selected_metric"
+              },
+              "op": "time",
+              "time_field": "calendar.date",
+              "transform": {
+                "kind": "to_date",
+                "period": "quarter"
+              }
+            },
+            "name": "QTD",
+            "ordinal": 1
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "CALCULATE (\n    SELECTEDMEASURE (),\n    DATESMTD ( 'Calendar'[Date] )\n)"
+              }
+            ],
+            "id": "mtd",
+            "ir": {
+              "of": {
+                "op": "selected_metric"
+              },
+              "op": "time",
+              "time_field": "calendar.date",
+              "transform": {
+                "kind": "to_date",
+                "period": "month"
+              }
+            },
+            "name": "MTD",
+            "ordinal": 2
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "CALCULATE (\n    SELECTEDMEASURE (),\n    SAMEPERIODLASTYEAR ( 'Calendar'[Date] )\n)"
+              }
+            ],
+            "id": "py",
+            "ir": {
+              "of": {
+                "op": "selected_metric"
+              },
+              "op": "time",
+              "time_field": "calendar.date",
+              "transform": {
+                "kind": "shift",
+                "offset": -1,
+                "period": "year"
+              }
+            },
+            "name": "PY",
+            "ordinal": 3
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "DIVIDE (\n    CALCULATE (\n        SELECTEDMEASURE (),\n        'Time Intelligence'[Show as] = \"YOY\"\n    ),\n    CALCULATE (\n        SELECTEDMEASURE (),\n        'Time Intelligence'[Show as] = \"PY\"\n    )\n)"
+              }
+            ],
+            "format": "#,##0.00%",
+            "id": "yoy_pct",
+            "ir": {
+              "denominator": {
+                "modifiers": [
+                  {
+                    "mode": "replace",
+                    "op": "set_filter",
+                    "predicate": {
+                      "cmp": "eq",
+                      "field": "time_intelligence.show_as",
+                      "op": "compare",
+                      "value": {
+                        "op": "literal",
+                        "value": "PY"
+                      }
+                    }
+                  }
+                ],
+                "of": {
+                  "op": "selected_metric"
+                },
+                "op": "in_context"
+              },
+              "numerator": {
+                "modifiers": [
+                  {
+                    "mode": "replace",
+                    "op": "set_filter",
+                    "predicate": {
+                      "cmp": "eq",
+                      "field": "time_intelligence.show_as",
+                      "op": "compare",
+                      "value": {
+                        "op": "literal",
+                        "value": "YOY"
+                      }
+                    }
+                  }
+                ],
+                "of": {
+                  "op": "selected_metric"
+                },
+                "op": "in_context"
+              },
+              "on_zero": "null",
+              "op": "divide"
+            },
+            "name": "YOY%",
+            "ordinal": 4
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "SELECTEDMEASURE ()\n    - CALCULATE (\n        SELECTEDMEASURE (),\n        'Time intelligence'[Show as] = \"PY\"\n    )"
+              }
+            ],
+            "id": "yoy",
+            "ir": {
+              "args": [
+                {
+                  "op": "selected_metric"
+                },
+                {
+                  "modifiers": [
+                    {
+                      "mode": "replace",
+                      "op": "set_filter",
+                      "predicate": {
+                        "cmp": "eq",
+                        "field": "time_intelligence.show_as",
+                        "op": "compare",
+                        "value": {
+                          "op": "literal",
+                          "value": "PY"
+                        }
+                      }
+                    }
+                  ],
+                  "of": {
+                    "op": "selected_metric"
+                  },
+                  "op": "in_context"
+                }
+              ],
+              "op": "subtract"
+            },
+            "name": "YOY",
+            "ordinal": 5
+          },
+          {
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "SELECTEDMEASURE()"
+              }
+            ],
+            "id": "current",
+            "ir": {
+              "op": "selected_metric"
+            },
+            "name": "Current",
+            "ordinal": 6
+          }
+        ],
+        "name": "Time Intelligence",
+        "origin": {
+          "key": "fdbc6d0f-8c72-46c3-8235-34dac0ad3009",
+          "path": "tables/Time Intelligence.tmdl"
+        },
+        "precedence": 1
+      }
+    ],
+    "custom_extensions": [],
+    "datasets": [
+      {
+        "binding": {
+          "status": "bi_only"
+        },
+        "description": "Table with information about the model.\nKey/Value representation, with properties like: last refresh; model creator;...",
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n    Source = #table({ \"Key\", \"Value\" },{\n        { \"Developed by\", \"Microsoft\" },\n        { \"Version\", \"1.0\" },\n        { \"Description\", \"Sales.pbip\" },\n        { \"Last Refresh\", DateTime.ToText(DateTime.LocalNow(), \"yyyy-MM-dd HH:mm:ss\") }\n    }),\n    #\"Added Index\" = Table.AddIndexColumn(Source, \"Order\", 1, 1),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Added Index\",{{\"Key\", type text},  {\"Value\", type text},{\"Order\", Int64.Type}}),\n    #\"Reordered Columns\" = Table.ReorderColumns(#\"Changed Type\",{\"Key\", \"Value\", \"Order\"})\nin\n    #\"Reordered Columns\""
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "key",
+            "kind": "column",
+            "name": "Key",
+            "origin": {
+              "key": "64fdcf75-33e0-4134-a5b8-677f8fefa7ed",
+              "path": "tables/About.tmdl#column:Key"
+            }
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "value",
+            "kind": "column",
+            "name": "Value",
+            "origin": {
+              "key": "41af608f-f46f-4878-be03-184d0cad44cf",
+              "path": "tables/About.tmdl#column:Value"
+            }
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "order",
+            "kind": "column",
+            "name": "Order",
+            "origin": {
+              "key": "93bae8d8-9794-480e-8753-d51693dfa9ad",
+              "path": "tables/About.tmdl#column:Order"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "about",
+        "name": "About",
+        "origin": {
+          "key": "68907830-e8ac-4c12-98d9-f70711413080",
+          "path": "tables/About.tmdl"
+        },
+        "primary_key": [],
+        "role": "unknown",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "raw_githubusercontent_com",
+          "status": "bi_only"
+        },
+        "description": "Calendar table",
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n\n    P_Today =  DateTime.LocalNow(),\n    P_StartDate = #date(Date.Year(List.Min(#\"RAW-SalesDateAdjustedAndSalesRandomized\"[Order Date])), 1, 1),\n    P_EndDate  = #date(Date.Year(List.Max(#\"RAW-SalesDateAdjustedAndSalesRandomized\"[Order Date])), 12, 31),\n    P_FirstDayOfWeek = 1,\n    P_IsCarnivalHoliday = true,\n    P_UseIsoWeek = true,\n    P_Culture = \"en-US\",\n    DayCount = Duration.Days(Duration.From(P_EndDate - P_StartDate)) + 1,\n    Source = List.Dates(P_StartDate,DayCount,#duration(1,0,0,0)),\n    TableFromList = Table.FromList(Source, Splitter.SplitByNothing()),\n    ChangedType = Table.TransformColumnTypes(TableFromList,{{\"Column1\", type date}}),\n    RenamedColumns = Table.RenameColumns(ChangedType,{{\"Column1\", \"Date\"}}),\n    InsertId = Table.AddColumn(RenamedColumns, \"DateId\", each Date.Year([Date])*10000 + Date.Month([Date])*100 +Date.Day([Date])),\n    InsertYear = Table.AddColumn(InsertId, \"Year\", each Date.Year([Date])),\n    InsertQuarter = Table.AddColumn(InsertYear, \"Quarter\", each Date.QuarterOfYear([Date])),\n    InsertSemester = Table.AddColumn(InsertQuarter, \"Semester\", each if [Quarter] < 3 then 1 else 2),\n    InsertMonth = Table.AddColumn(InsertSemester, \"Month (#)\", each Date.Month([Date])),\n        // Simple week\n    InsertWeekYear = Table.AddColumn(InsertMonth, \"WeekYear\", each [Year]),\n    InsertWeek = Table.AddColumn(InsertWeekYear, \"Week\", each Date.WeekOfYear([Date], P_FirstDayOfWeek )),\n    // ISO Week\n    InsertIsoYear = Table.AddColumn(InsertMonth, \"WeekYear\", each Date.Year(Date.AddDays([Date], 4-(Date.DayOfWeek([Date], Day.Monday) + 1)))),\n    InsertIsoWeek = Table.AddColumn(InsertIsoYear, \"Week\", each Duration.Days(Date.AddDays( [Date], 4-(Date.DayOfWeek([Date], Day.Monday) + 1)) - #date([WeekYear], 1 , 7 - Date.DayOfWeek( #date([WeekYear],1,4), Day.Monday)) ) / 7  + 1),\n    // Choose beetween simple Week and Iso Week according to parameter\n    ChosenWeek = if P_UseIsoWeek = true then InsertIsoWeek else InsertWeek,\n\n    InsertDay = Table.AddColumn(ChosenWeek, \"Day\", each Date.Day([Date])),\n    InsertMonthName = Table.AddColumn(InsertDay, \"Month (Long)\", each Date.ToText([Date], \"MMMM\", P_Culture), type text),\n    InsertShortMonthName = Table.AddColumn(InsertMonthName, \"Month\", each try(Text.Range([#\"Month (Long)\"],0,3)) otherwise [#\"Month (Long)\"]),\n    InsertCalendarWeek = Table.AddColumn(InsertShortMonthName, \"Week (Year)\", each \"W\" & Number.ToText([Week]) & \" \" & Number.ToText([WeekYear])),\n    InsertCalendarMonth = Table.AddColumn(InsertCalendarWeek, \"Month (Year)\", each [#\"Month\"] & \" \" & Number.ToText([Year])),\n    InsertCalendarQtr = Table.AddColumn(InsertCalendarMonth, \"Quarter (Year)\", each \"Q\" & Number.ToText([Quarter]) & \" \" & Number.ToText([Year])),\n    InsertCalendarSem = Table.AddColumn(InsertCalendarQtr, \"Semester (Year)\", each \"S\" & Number.ToText([Semester]) & \" \" & Number.ToText([Year])),\n    InsertDayWeek = Table.AddColumn(InsertCalendarSem , \"Week Day (#)\", each Date.DayOfWeek([Date], P_FirstDayOfWeek ) + 1),\n    InsertDayName = Table.AddColumn(InsertDayWeek, \"Week Day\", each Date.ToText([Date], \"dddd\", P_Culture), type text),\n    InsertWeekYearId = Table.AddColumn(InsertDayName, \"WeekYearId\", each [WeekYear] * 100 + [Week]),\n    InsertMonthYear = Table.AddColumn(InsertWeekYearId, \"MonthYearId\", each [Year] *100 + [#\"Month (#)\"]),\n    InsertWeekStartDate = Table.AddColumn(InsertMonthYear , \"Week Start Date\", each Date.StartOfWeek([Date], P_FirstDayOfWeek), type date),\n    InsertWeekEndDate = Table.AddColumn(InsertWeekStartDate , \"Week End Date\", each Date.EndOfWeek([Date], P_FirstDayOfWeek), type date),\n    InsertQuarterYear = Table.AddColumn(InsertWeekEndDate, \"QuarterYearId\", each [Year] * 100 + [Quarter]),\n    InsertSemesterYear = Table.AddColumn(InsertQuarterYear, \"SemesterYearId\", each [Year] * 100 + [Semester]),\n    #\"Capitalized Each Word\" = Table.TransformColumns(InsertSemesterYear,{{\"Month (Long)\", Text.Proper}, {\"Month\", Text.Proper}, {\"Month (Year)\", Text.Proper}, {\"Week Day\", Text.Proper}}),\n    #\"Relative (Year)\" = Table.AddColumn(#\"Capitalized Each Word\", \"Year (Relative)\", each [Year] - Date.Year(P_Today)),\n    #\"Relative (Month)\" = Table.AddColumn(#\"Relative (Year)\", \"Month (Relative)\", each [#\"Year (Relative)\"] * 12 + ([#\"Month (#)\"] - Date.Month(P_Today))),\n    #\"Relative (Week)\" = Table.AddColumn(#\"Relative (Month)\", \"Week (Relative)\", each Duration.TotalDays(DateTime.Date(Date.StartOfWeek([Date])) - DateTime.Date(Date.StartOfWeek(P_Today))) / 7),\n    #\"Relative (Day)\" = Table.AddColumn(#\"Relative (Week)\", \"Day (Relative)\", each Duration.TotalDays([Date] - DateTime.Date(P_Today))),\n    AddedWorkDay =Table.AddColumn(#\"Relative (Day)\", \"Work Day\", each if [#\"Week Day (#)\"] > 5 then \"Weekend\" else \"WorkDay\"),\n    #\"Reordered Columns\" = Table.ReorderColumns(AddedWorkDay,{\"Date\", \"Day\", \"Week Day (#)\", \"Week Day\", \"Week\", \"Month (Long)\", \"Month\", \"Month (#)\", \"Quarter\", \"Semester\", \"Year\", \"Week (Year)\", \"Month (Year)\", \"Quarter (Year)\", \"Semester (Year)\", \"WeekYearId\", \"MonthYearId\", \"QuarterYearId\", \"SemesterYearId\", \"Day (Relative)\", \"Week (Relative)\", \"Month (Relative)\", \"Year (Relative)\", \"Work Day\"}),\n    #\"Removed Columns\" = Table.RemoveColumns(#\"Reordered Columns\",{\"WeekYear\"}),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Removed Columns\",{{\"Day\", Int64.Type}, {\"Week Day (#)\", Int64.Type}, {\"Week\", Int64.Type}, {\"Month (#)\", Int64.Type}, {\"Quarter\", Int64.Type}, {\"Semester\", Int64.Type}, {\"Year\", Int64.Type}, {\"Week (Year)\", type text}, {\"Quarter (Year)\", type text}, {\"Semester (Year)\", type text}, {\"WeekYearId\", Int64.Type}, {\"SemesterYearId\", Int64.Type}, {\"MonthYearId\", Int64.Type}, {\"QuarterYearId\", Int64.Type}, {\"Day (Relative)\", Int64.Type}, {\"Month (Relative)\", Int64.Type}, {\"Year (Relative)\", Int64.Type},  {\"Work Day\", type text}, {\"DateId\", Int64.Type}, {\"Week (Relative)\", Int64.Type}}),\n    #\"Added Custom\" = Table.AddColumn(#\"Changed Type\", \"Month Start Date\", each #date([Year],[#\"Month (#)\"],1)),\n    #\"Changed Type1\" = Table.TransformColumnTypes(#\"Added Custom\",{{\"Month Start Date\", type date}})\nin\n    #\"Changed Type1\""
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true,
+              "time_grain": "day"
+            },
+            "expressions": [],
+            "format": "yyyy-mm-dd",
+            "hidden": false,
+            "id": "date",
+            "kind": "column",
+            "name": "Date",
+            "origin": {
+              "key": "ede68123-9903-412b-8747-d0cb8117ed41",
+              "path": "tables/Calendar.tmdl#column:Date"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "day",
+            "kind": "column",
+            "name": "Day",
+            "origin": {
+              "key": "15ee1357-a55a-4206-b87f-4537950cefd1",
+              "path": "tables/Calendar.tmdl#column:Day"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "week_day",
+            "kind": "column",
+            "name": "Week Day",
+            "origin": {
+              "key": "b249ac49-0964-4b34-ab62-786c1f6d7709",
+              "path": "tables/Calendar.tmdl#column:Week Day"
+            },
+            "sort_by": "week_day_count"
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "week",
+            "kind": "column",
+            "name": "Week",
+            "origin": {
+              "key": "0b47fd7c-b526-4a87-8304-50f9da4c79ed",
+              "path": "tables/Calendar.tmdl#column:Week"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "month",
+            "kind": "column",
+            "name": "Month",
+            "origin": {
+              "key": "229b9d13-a91e-42b0-9d59-bf1aa3568da7",
+              "path": "tables/Calendar.tmdl#column:Month"
+            },
+            "sort_by": "month_count"
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "quarter",
+            "kind": "column",
+            "name": "Quarter",
+            "origin": {
+              "key": "0d2804c4-111e-4544-aaf6-c6a6988e49a1",
+              "path": "tables/Calendar.tmdl#column:Quarter"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "semester",
+            "kind": "column",
+            "name": "Semester",
+            "origin": {
+              "key": "1fa538c1-2ae2-4bbf-81ba-ef222e5944ed",
+              "path": "tables/Calendar.tmdl#column:Semester"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "year",
+            "kind": "column",
+            "name": "Year",
+            "origin": {
+              "key": "e2e54129-d9ea-422d-a07a-747ce9981020",
+              "path": "tables/Calendar.tmdl#column:Year"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "week"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "week_year",
+            "kind": "column",
+            "name": "Week (Year)",
+            "origin": {
+              "key": "6977be25-6a48-4eac-846f-85a3c3c271fe",
+              "path": "tables/Calendar.tmdl#column:Week (Year)"
+            },
+            "sort_by": "weekyearid"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "month"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "month_year",
+            "kind": "column",
+            "name": "Month (Year)",
+            "origin": {
+              "key": "557c5e05-696f-4418-85cc-b086c08c3d61",
+              "path": "tables/Calendar.tmdl#column:Month (Year)"
+            },
+            "sort_by": "monthyearid"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "quarter"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "quarter_year",
+            "kind": "column",
+            "name": "Quarter (Year)",
+            "origin": {
+              "key": "c0e2abff-7224-4166-b0a9-2fef49976c82",
+              "path": "tables/Calendar.tmdl#column:Quarter (Year)"
+            },
+            "sort_by": "quarteryearid"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "semester"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "semester_year",
+            "kind": "column",
+            "name": "Semester (Year)",
+            "origin": {
+              "key": "b2b0b830-1b3e-4e9e-b87d-585f4a23deeb",
+              "path": "tables/Calendar.tmdl#column:Semester (Year)"
+            },
+            "sort_by": "semesteryearid"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "week year",
+                "week year id",
+                "year id"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "weekyearid",
+            "kind": "column",
+            "name": "WeekYearId",
+            "origin": {
+              "key": "90bba6d9-d308-40f6-826b-e4d5ca8fda78",
+              "path": "tables/Calendar.tmdl#column:WeekYearId"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "month year",
+                "month year id",
+                "year id"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "monthyearid",
+            "kind": "column",
+            "name": "MonthYearId",
+            "origin": {
+              "key": "81e0ba4a-f927-4152-843a-dfc0e3bd858c",
+              "path": "tables/Calendar.tmdl#column:MonthYearId"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "quarter year",
+                "quarter year id",
+                "year id"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "quarteryearid",
+            "kind": "column",
+            "name": "QuarterYearId",
+            "origin": {
+              "key": "72f566a1-f253-4c96-ba97-47c76d5ce07c",
+              "path": "tables/Calendar.tmdl#column:QuarterYearId"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "semester year",
+                "semester year id",
+                "year id"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "semesteryearid",
+            "kind": "column",
+            "name": "SemesterYearId",
+            "origin": {
+              "key": "9c42bf51-c759-439c-b02e-1861c41f56c4",
+              "path": "tables/Calendar.tmdl#column:SemesterYearId"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "week day"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "week_day_count",
+            "kind": "column",
+            "name": "Week Day (#)",
+            "origin": {
+              "key": "5559c18c-3ef4-4f17-bce2-e0a7cd5e6dea",
+              "path": "tables/Calendar.tmdl#column:Week Day (#)"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "month"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "month_count",
+            "kind": "column",
+            "name": "Month (#)",
+            "origin": {
+              "key": "337dbbc4-139c-47a8-bb39-85c6deba31c8",
+              "path": "tables/Calendar.tmdl#column:Month (#)"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "day"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "day_relative",
+            "kind": "column",
+            "name": "Day (Relative)",
+            "origin": {
+              "key": "6eee588e-1d25-4994-a6f6-1f94ef196fef",
+              "path": "tables/Calendar.tmdl#column:Day (Relative)"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "month"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "month_relative",
+            "kind": "column",
+            "name": "Month (Relative)",
+            "origin": {
+              "key": "f884824e-2aa5-4a3c-9b59-89e31181a6bb",
+              "path": "tables/Calendar.tmdl#column:Month (Relative)"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "year"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "year_relative",
+            "kind": "column",
+            "name": "Year (Relative)",
+            "origin": {
+              "key": "f9ccaf5a-3f08-42f5-bce9-2f67e78a4173",
+              "path": "tables/Calendar.tmdl#column:Year (Relative)"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "work_day",
+            "kind": "column",
+            "name": "Work Day",
+            "origin": {
+              "key": "f58c6828-fdf1-4c2a-9e2f-59454b2f43b5",
+              "path": "tables/Calendar.tmdl#column:Work Day"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "date id"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "dateid",
+            "kind": "column",
+            "name": "DateId",
+            "origin": {
+              "key": "5e5b06be-4f4f-4624-a922-74de16645764",
+              "path": "tables/Calendar.tmdl#column:DateId"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "month"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "month_long",
+            "kind": "column",
+            "name": "Month (Long)",
+            "origin": {
+              "key": "b27d8a5e-c4bd-4a82-a4c8-bb402aefa873",
+              "path": "tables/Calendar.tmdl#column:Month (Long)"
+            },
+            "sort_by": "month_count"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "week"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "week_relative",
+            "kind": "column",
+            "name": "Week (Relative)",
+            "origin": {
+              "key": "9e0d9793-9a33-451a-bc05-24d7878c8964",
+              "path": "tables/Calendar.tmdl#column:Week (Relative)"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "start date"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "yyyy-mm-dd",
+            "hidden": false,
+            "id": "week_start_date",
+            "kind": "column",
+            "name": "Week Start Date",
+            "origin": {
+              "key": "138a3a63-bb64-469c-a94e-1a65757bd1d1",
+              "path": "tables/Calendar.tmdl#column:Week Start Date"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "end date"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "yyyy-mm-dd",
+            "hidden": false,
+            "id": "week_end_date",
+            "kind": "column",
+            "name": "Week End Date",
+            "origin": {
+              "key": "c91844bb-d8e2-49b1-97e8-7ff79f35faf6",
+              "path": "tables/Calendar.tmdl#column:Week End Date"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "start date"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "yyyy-mmm",
+            "hidden": false,
+            "id": "month_start_date",
+            "kind": "column",
+            "name": "Month Start Date",
+            "origin": {
+              "key": "9398fb3c-c0de-4357-afc0-69df70186f6d",
+              "path": "tables/Calendar.tmdl#column:Month Start Date"
+            }
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "datetime",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [
+              {
+                "dialect": "dax",
+                "expression": "DATE([Year], [Month (#)],1)"
+              }
+            ],
+            "format": "mmm yyyy",
+            "hidden": false,
+            "id": "date_year_month",
+            "ir": {
+              "fragment": "DATE([Year], [Month (#)], 1)",
+              "op": "opaque",
+              "reason": "DAX function DATE is not mapped in a row expression"
+            },
+            "kind": "calculated",
+            "name": "Date (Year-Month)",
+            "origin": {
+              "key": "0e65a7a5-6c15-437d-8333-10653d8d673f",
+              "path": "tables/Calendar.tmdl#column:Date (Year-Month)"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [
+          {
+            "hidden": false,
+            "id": "year_month_day",
+            "levels": [
+              {
+                "field": "year",
+                "name": "Year"
+              },
+              {
+                "field": "month",
+                "name": "Month"
+              },
+              {
+                "field": "day",
+                "name": "Day"
+              }
+            ],
+            "name": "Year-Month-Day"
+          }
+        ],
+        "id": "calendar",
+        "name": "Calendar",
+        "origin": {
+          "key": "bfa0074c-0a44-4a9c-8bba-c87af778b3d7",
+          "path": "tables/Calendar.tmdl"
+        },
+        "primary_key": [
+          "date"
+        ],
+        "role": "date",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "raw_githubusercontent_com",
+          "status": "bi_only"
+        },
+        "description": "Customer data",
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n    Source = #\"RAW-Customer\",\n    #\"Renamed Columns\" = Table.RenameColumns(Source,{{\"Name\", \"Customer\"}})\nin\n    #\"Renamed Columns\""
+          }
+        ],
+        "fields": [
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "customer key",
+                "key"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "customerkey",
+            "kind": "column",
+            "name": "CustomerKey",
+            "origin": {
+              "key": "901662ed-f0ae-41f6-96b3-4aa68bad1c7a",
+              "path": "tables/Customer.tmdl#column:CustomerKey"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "gender",
+            "kind": "column",
+            "name": "Gender",
+            "origin": {
+              "key": "7e0ce5eb-3e63-4870-b30a-032f5186375d",
+              "path": "tables/Customer.tmdl#column:Gender"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "customer name"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "customer",
+            "kind": "column",
+            "name": "Customer",
+            "origin": {
+              "key": "8845f8b5-b069-41a0-8af8-12e402b113e9",
+              "path": "tables/Customer.tmdl#column:Customer"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "address",
+            "kind": "column",
+            "name": "Address",
+            "origin": {
+              "key": "adbeb074-7c67-40ee-be2d-d46775ce5e17",
+              "path": "tables/Customer.tmdl#column:Address"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "city",
+            "kind": "column",
+            "name": "City",
+            "origin": {
+              "key": "a791eb8c-7fab-418d-844a-f8b094453037",
+              "path": "tables/Customer.tmdl#column:City"
+            },
+            "semantic_type": "City"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "state or province"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "state_code",
+            "kind": "column",
+            "name": "State Code",
+            "origin": {
+              "key": "29de3d16-fffa-4f61-8c39-c1a2a36d737a",
+              "path": "tables/Customer.tmdl#column:State Code"
+            },
+            "semantic_type": "StateOrProvince"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "state or province"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "state",
+            "kind": "column",
+            "name": "State",
+            "origin": {
+              "key": "923b4cc1-6137-4bb4-bcb2-3a90c5f76c5e",
+              "path": "tables/Customer.tmdl#column:State"
+            },
+            "semantic_type": "StateOrProvince"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "postal code"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "zip_code",
+            "kind": "column",
+            "name": "Zip Code",
+            "origin": {
+              "key": "439ce0ee-437e-4770-90c4-c4d53ebfb35b",
+              "path": "tables/Customer.tmdl#column:Zip Code"
+            },
+            "semantic_type": "PostalCode"
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "country_code",
+            "kind": "column",
+            "name": "Country Code",
+            "origin": {
+              "key": "f3eea279-4255-446b-9f83-f40f66abf6d1",
+              "path": "tables/Customer.tmdl#column:Country Code"
+            },
+            "semantic_type": "Country"
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "country",
+            "kind": "column",
+            "name": "Country",
+            "origin": {
+              "key": "99af44ae-86e9-4b75-98a3-e4b6e53fe806",
+              "path": "tables/Customer.tmdl#column:Country"
+            },
+            "semantic_type": "Country"
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "continent",
+            "kind": "column",
+            "name": "Continent",
+            "origin": {
+              "key": "53b840d2-962c-44c4-8733-6cc003fb9a83",
+              "path": "tables/Customer.tmdl#column:Continent"
+            },
+            "semantic_type": "Continent"
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "date"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "Long Date",
+            "hidden": false,
+            "id": "birthday",
+            "kind": "column",
+            "name": "Birthday",
+            "origin": {
+              "key": "afa5e191-c690-45c1-a725-41c9d3ca9434",
+              "path": "tables/Customer.tmdl#column:Birthday"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "age",
+            "kind": "column",
+            "name": "Age",
+            "origin": {
+              "key": "5c487309-c061-45ed-aa74-aba4d20bde3b",
+              "path": "tables/Customer.tmdl#column:Age"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "customer",
+        "name": "Customer",
+        "origin": {
+          "key": "04227f5a-0aeb-4448-b5c5-dbf3e276da85",
+          "path": "tables/Customer.tmdl"
+        },
+        "primary_key": [
+          "customerkey"
+        ],
+        "role": "dimension",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "status": "bi_only"
+        },
+        "description": "Dynamic Measure table\nUseful to explore measure \"as a dimension\"",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "DATATABLE (\n    \"Code\", INTEGER,\n    \"Order\", INTEGER,\n    \"Measure\", STRING,\n    \"Area\", STRING,\n    \"Format\", STRING,\n    {\n        { 1, 1, \"Sales Amount\", \"Sales\", \"\\$#,0.00;(\\$#,0.00);\\$#,0.00\" },\n        { 2, 2, \"Sales Growth vs LY\", \"Sales\", \"0.000%\"},\n        { 3, 4, \"# Customers\", \"Marketing\", \"#,#\" },\n        { 4, 2, \"Sales Qty\", \"Sales\", \"#,#\" },\n        { 5, 2, \"Sales Margin\", \"Sales\", \"\\$#,0.00;(\\$#,0.00);\\$#,0.00\" }\n    }\n)"
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "code",
+            "kind": "column",
+            "name": "Code",
+            "origin": {
+              "key": "a5db8d3b-70af-483d-bcab-5c0fcc7478c2",
+              "path": "tables/Dynamic Measure.tmdl#column:Code"
+            }
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "order",
+            "kind": "column",
+            "name": "Order",
+            "origin": {
+              "key": "c7824b9c-021c-4bff-b363-c04b3cb2c681",
+              "path": "tables/Dynamic Measure.tmdl#column:Order"
+            }
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "measure",
+            "kind": "column",
+            "name": "Measure",
+            "origin": {
+              "key": "d8e3ae78-fda2-49e6-b8cb-b6257e927261",
+              "path": "tables/Dynamic Measure.tmdl#column:Measure"
+            }
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "area",
+            "kind": "column",
+            "name": "Area",
+            "origin": {
+              "key": "364ae39d-73bd-4527-91e4-0e649a23d8a7",
+              "path": "tables/Dynamic Measure.tmdl#column:Area"
+            }
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "format",
+            "kind": "column",
+            "name": "Format",
+            "origin": {
+              "key": "ec17695c-dc59-4674-bdaa-bbdeb4131593",
+              "path": "tables/Dynamic Measure.tmdl#column:Format"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "dynamic_measure",
+        "name": "Dynamic Measure",
+        "origin": {
+          "key": "208f785d-03c1-41ca-b33a-c56c36916caa",
+          "path": "tables/Dynamic Measure.tmdl"
+        },
+        "primary_key": [],
+        "role": "unknown",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "status": "bi_only"
+        },
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "{\n    (\"Customer\", NAMEOF('Customer'[Customer]), 0),\n    (\"Product\", NAMEOF('Product'[Product]), 1),\n    (\"Store\", NAMEOF('Store'[Store]), 2)\n}"
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "parameter_dimension",
+            "kind": "column",
+            "name": "Parameter - Dimension",
+            "origin": {
+              "key": "f29057e2-1184-48f8-b6c5-08f85cfd5ec1",
+              "path": "tables/Parameter - Dimension.tmdl#column:Parameter - Dimension"
+            },
+            "sort_by": "parameter_dimension_order"
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": true,
+            "id": "parameter_dimension_fields",
+            "kind": "column",
+            "name": "Parameter - Dimension Fields",
+            "origin": {
+              "key": "dc604c44-bcb1-44cd-acb7-55201a651d63",
+              "path": "tables/Parameter - Dimension.tmdl#column:Parameter - Dimension Fields"
+            },
+            "sort_by": "parameter_dimension_order"
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "parameter_dimension_order",
+            "kind": "column",
+            "name": "Parameter - Dimension Order",
+            "origin": {
+              "key": "2102f8c8-0503-42f5-ac07-b1a606810a4a",
+              "path": "tables/Parameter - Dimension.tmdl#column:Parameter - Dimension Order"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "parameter_dimension",
+        "name": "Parameter - Dimension",
+        "origin": {
+          "key": "29294de5-e93a-47f4-bd78-26ec8efe7786",
+          "path": "tables/Parameter - Dimension.tmdl"
+        },
+        "primary_key": [],
+        "role": "parameter",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "status": "bi_only"
+        },
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "{\n    (\"# Sales\", NAMEOF('Sales'[# Sales]), 0),\n    (\"# Products (with Sales)\", NAMEOF('Sales'[# Products (with Sales)]), 1),\n    (\"# Customers (with Sales)\", NAMEOF('Sales'[# Customers (with Sales)]), 2),\n    (\"Margin\", NAMEOF('Sales'[Margin]), 3),\n    (\"Sales Amount\", NAMEOF('Sales'[Sales Amount]), 4),\n    (\"Sales Qty\", NAMEOF('Sales'[Sales Qty]), 5)\n}"
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "parameter_measure",
+            "kind": "column",
+            "name": "Parameter - Measure",
+            "origin": {
+              "key": "f2f4b00e-fa13-46c5-9726-16717f325e26",
+              "path": "tables/Parameter - Measure.tmdl#column:Parameter - Measure"
+            },
+            "sort_by": "parameter_measure_order"
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": true,
+            "id": "parameter_measure_fields",
+            "kind": "column",
+            "name": "Parameter - Measure Fields",
+            "origin": {
+              "key": "4787b049-3037-4007-9719-bfeed93a7cff",
+              "path": "tables/Parameter - Measure.tmdl#column:Parameter - Measure Fields"
+            },
+            "sort_by": "parameter_measure_order"
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "parameter_measure_order",
+            "kind": "column",
+            "name": "Parameter - Measure Order",
+            "origin": {
+              "key": "5898d688-d0af-4285-9d33-3a41d2401e4b",
+              "path": "tables/Parameter - Measure.tmdl#column:Parameter - Measure Order"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "parameter_measure",
+        "name": "Parameter - Measure",
+        "origin": {
+          "key": "eee26640-bfec-44ed-b1e7-d56562bc25ed",
+          "path": "tables/Parameter - Measure.tmdl"
+        },
+        "primary_key": [],
+        "role": "parameter",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "raw_githubusercontent_com",
+          "status": "bi_only"
+        },
+        "description": "Product Catalog",
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n    Source = #\"RAW-Product\",\n    #\"Renamed Columns\" = Table.RenameColumns(Source,{{\"Product Name\", \"Product\"}})\nin\n    #\"Renamed Columns\""
+          }
+        ],
+        "fields": [
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "product name"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "product",
+            "kind": "column",
+            "name": "Product",
+            "origin": {
+              "key": "da435585-1f9a-44bd-ba2c-34c98f298cfc",
+              "path": "tables/Product.tmdl#column:Product"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "key",
+                "product key"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "productkey",
+            "kind": "column",
+            "name": "ProductKey",
+            "origin": {
+              "key": "4184d53e-cd2d-4cbe-b8cb-04c72a750bc4",
+              "path": "tables/Product.tmdl#column:ProductKey"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "code"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "product_code",
+            "kind": "column",
+            "name": "Product Code",
+            "origin": {
+              "key": "e9d204ad-76d8-4db9-9d1a-b9c07a4b50b2",
+              "path": "tables/Product.tmdl#column:Product Code"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "manufacturer",
+            "kind": "column",
+            "name": "Manufacturer",
+            "origin": {
+              "key": "59e45f50-f68d-44c3-becd-70ccd5a7eb7d",
+              "path": "tables/Product.tmdl#column:Manufacturer"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "brand",
+            "kind": "column",
+            "name": "Brand",
+            "origin": {
+              "key": "a71b235d-8f7e-4678-85a3-96a78d64bf87",
+              "path": "tables/Product.tmdl#column:Brand"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "color",
+            "kind": "column",
+            "name": "Color",
+            "origin": {
+              "key": "7054b4d0-6d93-4c96-be74-800d02d96e43",
+              "path": "tables/Product.tmdl#column:Color"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "unit measure"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "weight_unit_measure",
+            "kind": "column",
+            "name": "Weight Unit Measure",
+            "origin": {
+              "key": "78fcf7c4-2b5d-45b0-abf9-6ee3b3aa255b",
+              "path": "tables/Product.tmdl#column:Weight Unit Measure"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": false,
+            "id": "weight",
+            "kind": "column",
+            "name": "Weight",
+            "origin": {
+              "key": "a6299b36-bd05-4b41-8493-e45359af237b",
+              "path": "tables/Product.tmdl#column:Weight"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "cost"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": false,
+            "id": "unit_cost",
+            "kind": "column",
+            "name": "Unit Cost",
+            "origin": {
+              "key": "f89fa3e3-061d-4269-8cd3-aa6ce2a464d2",
+              "path": "tables/Product.tmdl#column:Unit Cost"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "price"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": false,
+            "id": "unit_price",
+            "kind": "column",
+            "name": "Unit Price",
+            "origin": {
+              "key": "ef300027-e4eb-4c7d-9770-ab8f6dab6b15",
+              "path": "tables/Product.tmdl#column:Unit Price"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "subcategory_code",
+            "kind": "column",
+            "name": "Subcategory Code",
+            "origin": {
+              "key": "7cd08eb9-2cad-4263-ae88-8c5121a68b7e",
+              "path": "tables/Product.tmdl#column:Subcategory Code"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "subcategory",
+            "kind": "column",
+            "name": "Subcategory",
+            "origin": {
+              "key": "0a208c62-4bdd-4873-af18-ebc286c5b3bb",
+              "path": "tables/Product.tmdl#column:Subcategory"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "category_code",
+            "kind": "column",
+            "name": "Category Code",
+            "origin": {
+              "key": "c0fc218a-5a06-4757-9172-2d303a67f3ff",
+              "path": "tables/Product.tmdl#column:Category Code"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "category",
+            "kind": "column",
+            "name": "Category",
+            "origin": {
+              "key": "0f4b99cc-fdb6-4f04-b7d9-bbdcf7b2c601",
+              "path": "tables/Product.tmdl#column:Category"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [
+          {
+            "hidden": false,
+            "id": "product_hierarchy",
+            "levels": [
+              {
+                "field": "category",
+                "name": "Category"
+              },
+              {
+                "field": "subcategory",
+                "name": "Subcategory"
+              },
+              {
+                "field": "product",
+                "name": "Product"
+              }
+            ],
+            "name": "Product Hierarchy"
+          }
+        ],
+        "id": "product",
+        "name": "Product",
+        "origin": {
+          "key": "e9374b9a-faee-4f9e-b2e7-d9aafb9d6a91",
+          "path": "tables/Product.tmdl"
+        },
+        "primary_key": [
+          "productkey"
+        ],
+        "role": "dimension",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "sale"
+          ]
+        },
+        "binding": {
+          "datasource": "raw_githubusercontent_com",
+          "status": "bi_only"
+        },
+        "description": "Sales table for year over year analysis",
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n    Source = #\"RAW-SalesDateAdjustedAndSalesRandomized\",\n    #\"Removed Columns\" = Table.RemoveColumns(Source,{\"Unit Price\"}),\n    #\"Changed Type1\" = Table.TransformColumnTypes(#\"Removed Columns\",{{\"Delivery Date\", type datetime}, {\"Order Date\", type datetime}}),\n    #\"Filtered Rows\" = Table.SelectRows(#\"Changed Type1\", each [Order Date] >= RangeStart and [Order Date] <= RangeEnd),\n    #\"Changed Type2\" = Table.TransformColumnTypes(#\"Filtered Rows\",{{\"Delivery Date\", type date}, {\"Order Date\", type date}}),\n    #\"Added Custom\" = Table.AddColumn(#\"Changed Type2\", \"Environment\", each Environment, type text)\nin\n    #\"Added Custom\""
+          }
+        ],
+        "fields": [
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "quantity",
+            "kind": "column",
+            "name": "Quantity",
+            "origin": {
+              "key": "0aaf711e-9b42-4cfb-9ab6-bee80e843a12",
+              "path": "tables/Sales.tmdl#column:Quantity"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "order_number",
+            "kind": "column",
+            "name": "Order Number",
+            "origin": {
+              "key": "e2e629f1-f1fb-4444-a627-b121d77fdc06",
+              "path": "tables/Sales.tmdl#column:Order Number"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "line_number",
+            "kind": "column",
+            "name": "Line Number",
+            "origin": {
+              "key": "d4046972-90a5-46b2-badb-709e834b99af",
+              "path": "tables/Sales.tmdl#column:Line Number"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "date"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "Long Date",
+            "hidden": false,
+            "id": "order_date",
+            "kind": "column",
+            "name": "Order Date",
+            "origin": {
+              "key": "d2d074d6-be1f-4dfd-b826-cd99fe83bc3a",
+              "path": "tables/Sales.tmdl#column:Order Date"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "date"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "Long Date",
+            "hidden": false,
+            "id": "delivery_date",
+            "kind": "column",
+            "name": "Delivery Date",
+            "origin": {
+              "key": "1056fc0f-d1e5-4872-a39b-25603dba5cf5",
+              "path": "tables/Sales.tmdl#column:Delivery Date"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "customer key",
+                "key"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "customerkey",
+            "kind": "column",
+            "name": "CustomerKey",
+            "origin": {
+              "key": "4de77f33-318d-4006-85db-580cb119fc6a",
+              "path": "tables/Sales.tmdl#column:CustomerKey"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "key",
+                "store key"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "storekey",
+            "kind": "column",
+            "name": "StoreKey",
+            "origin": {
+              "key": "cf26d73c-10d7-40ac-83a3-c91c04e948d8",
+              "path": "tables/Sales.tmdl#column:StoreKey"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "key",
+                "product key"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": true,
+            "id": "productkey",
+            "kind": "column",
+            "name": "ProductKey",
+            "origin": {
+              "key": "595525b1-f5ca-442e-a226-0cc478b823c0",
+              "path": "tables/Sales.tmdl#column:ProductKey"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "price"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": true,
+            "id": "net_price",
+            "kind": "column",
+            "name": "Net Price",
+            "origin": {
+              "key": "d4df8046-8db3-4910-8759-33b904a0cac6",
+              "path": "tables/Sales.tmdl#column:Net Price"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "cost"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": true,
+            "id": "unit_cost",
+            "kind": "column",
+            "name": "Unit Cost",
+            "origin": {
+              "key": "03a43676-2ce4-4678-a4a7-0ee8f4e00b17",
+              "path": "tables/Sales.tmdl#column:Unit Cost"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "currency_code",
+            "kind": "column",
+            "name": "Currency Code",
+            "origin": {
+              "key": "a75ba79f-22a3-4bfd-9b52-80e5d73247a9",
+              "path": "tables/Sales.tmdl#column:Currency Code"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "rate"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "decimal",
+            "expressions": [],
+            "hidden": false,
+            "id": "exchange_rate",
+            "kind": "column",
+            "name": "Exchange Rate",
+            "origin": {
+              "key": "0b3f913f-1587-4280-a8bb-21ab7d661086",
+              "path": "tables/Sales.tmdl#column:Exchange Rate"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "environment",
+            "kind": "column",
+            "name": "Environment",
+            "origin": {
+              "key": "05fb6ae8-19b4-40c5-81b2-e40a6edd8692",
+              "path": "tables/Sales.tmdl#column:Environment"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "time",
+            "expressions": [],
+            "format": "Long Time",
+            "hidden": false,
+            "id": "time",
+            "kind": "column",
+            "name": "Time",
+            "origin": {
+              "key": "00586e3b-f4b1-4314-9cff-0a9695c99eb2",
+              "path": "tables/Sales.tmdl#column:Time"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "sales",
+        "name": "Sales",
+        "origin": {
+          "key": "97143e5b-7736-4fcb-8042-26b92b1f5684",
+          "path": "tables/Sales.tmdl"
+        },
+        "primary_key": [],
+        "role": "fact",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "smart calc"
+          ]
+        },
+        "binding": {
+          "status": "bi_only"
+        },
+        "expressions": [],
+        "fields": [
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "smart calc name"
+              ]
+            },
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "smart_calc",
+            "kind": "column",
+            "name": "Smart Calc",
+            "origin": {
+              "key": "005e8b9e-378a-421a-905c-f21dad946ceb",
+              "path": "tables/Smart Calcs.tmdl#column:Smart Calc"
+            },
+            "sort_by": "ordinal"
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "hidden": true,
+            "id": "ordinal",
+            "kind": "column",
+            "name": "Ordinal",
+            "origin": {
+              "key": "2532b358-06e7-449d-a944-810f51fff7a5",
+              "path": "tables/Smart Calcs.tmdl#column:Ordinal"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "smart_calcs",
+        "name": "Smart Calcs",
+        "origin": {
+          "key": "fa79b28a-6a9c-43b1-a775-099dabcd4428",
+          "path": "tables/Smart Calcs.tmdl"
+        },
+        "primary_key": [],
+        "role": "calculation_group",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "datasource": "raw_githubusercontent_com",
+          "status": "bi_only"
+        },
+        "description": "Store metadata",
+        "expressions": [
+          {
+            "dialect": "m",
+            "expression": "let\n    Source = #\"RAW-Store\",\n    #\"Renamed Columns\" = Table.RenameColumns(Source,{{\"Name\", \"Store\"}})\nin\n    #\"Renamed Columns\""
+          }
+        ],
+        "fields": [
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "key",
+                "store key"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "storekey",
+            "kind": "column",
+            "name": "StoreKey",
+            "origin": {
+              "key": "b63bc7b8-266a-4424-9676-c3e68501b2ec",
+              "path": "tables/Store.tmdl#column:StoreKey"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "code"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "store_code",
+            "kind": "column",
+            "name": "Store Code",
+            "origin": {
+              "key": "307e3348-2132-4db3-b76a-771ac4561ef5",
+              "path": "tables/Store.tmdl#column:Store Code"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "country",
+            "kind": "column",
+            "name": "Country",
+            "origin": {
+              "key": "7564fe29-ad01-43e0-ba93-2e1634e1a9b3",
+              "path": "tables/Store.tmdl#column:Country"
+            },
+            "semantic_type": "Country"
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "state",
+            "kind": "column",
+            "name": "State",
+            "origin": {
+              "key": "f471c9c0-1924-46e4-99d8-59ccf0f64cba",
+              "path": "tables/Store.tmdl#column:State"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "store name"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "store",
+            "kind": "column",
+            "name": "Store",
+            "origin": {
+              "key": "7bee915f-7eb7-4dbc-a16f-e796f410b3f5",
+              "path": "tables/Store.tmdl#column:Store"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "meter",
+                "square meter"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "square_meters",
+            "kind": "column",
+            "name": "Square Meters",
+            "origin": {
+              "key": "1596588a-acc4-41c4-a692-310fd28994bb",
+              "path": "tables/Store.tmdl#column:Square Meters"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "date"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "Long Date",
+            "hidden": false,
+            "id": "open_date",
+            "kind": "column",
+            "name": "Open Date",
+            "origin": {
+              "key": "66cf5168-4add-4a05-b2c8-0380a85b0539",
+              "path": "tables/Store.tmdl#column:Open Date"
+            }
+          },
+          {
+            "ai_context": {
+              "examples": [],
+              "synonyms": [
+                "date"
+              ]
+            },
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "date",
+            "dimension": {
+              "is_time": true
+            },
+            "expressions": [],
+            "format": "Long Date",
+            "hidden": false,
+            "id": "close_date",
+            "kind": "column",
+            "name": "Close Date",
+            "origin": {
+              "key": "e627ea17-3b62-46f2-a2f4-549dc98beb06",
+              "path": "tables/Store.tmdl#column:Close Date"
+            }
+          },
+          {
+            "binding": {
+              "datasource": "raw_githubusercontent_com",
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "status",
+            "kind": "column",
+            "name": "Status",
+            "origin": {
+              "key": "93122991-3d6a-413c-ad26-3610fa90013b",
+              "path": "tables/Store.tmdl#column:Status"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "store",
+        "name": "Store",
+        "origin": {
+          "key": "54d5f884-12db-4e03-a120-08cd725db2c4",
+          "path": "tables/Store.tmdl"
+        },
+        "primary_key": [
+          "storekey"
+        ],
+        "role": "dimension",
+        "tags": [],
+        "unique_keys": []
+      },
+      {
+        "binding": {
+          "status": "bi_only"
+        },
+        "expressions": [],
+        "fields": [
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "string",
+            "expressions": [],
+            "hidden": false,
+            "id": "show_as",
+            "kind": "column",
+            "name": "Show as",
+            "origin": {
+              "key": "b4d28228-3c81-41a7-b590-b4d269d6b4a8",
+              "path": "tables/Time Intelligence.tmdl#column:Show as"
+            },
+            "sort_by": "ordinal"
+          },
+          {
+            "binding": {
+              "status": "bi_only"
+            },
+            "datatype": "integer",
+            "expressions": [],
+            "format": "0",
+            "hidden": false,
+            "id": "ordinal",
+            "kind": "column",
+            "name": "Ordinal",
+            "origin": {
+              "key": "018e5f9f-f246-420c-b126-3f455c86d0ec",
+              "path": "tables/Time Intelligence.tmdl#column:Ordinal"
+            }
+          }
+        ],
+        "hidden": false,
+        "hierarchies": [],
+        "id": "time_intelligence",
+        "name": "Time Intelligence",
+        "origin": {
+          "key": "fdbc6d0f-8c72-46c3-8235-34dac0ad3009",
+          "path": "tables/Time Intelligence.tmdl"
+        },
+        "primary_key": [],
+        "role": "calculation_group",
+        "tags": [],
+        "unique_keys": []
+      }
+    ],
+    "datasources": [
+      {
+        "host": "raw.githubusercontent.com",
+        "id": "raw_githubusercontent_com",
+        "kind": "web",
+        "mode": "import",
+        "name": "raw.githubusercontent.com",
+        "origin": {
+          "key": "Web.Contents"
+        }
+      }
+    ],
+    "id": "sales",
+    "metrics": [
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "SUMX ( Sales, Sales[Quantity] * Sales[Unit Cost] )"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "cost",
+        "ir": {
+          "agg": "sum",
+          "dataset": "sales",
+          "expr": {
+            "args": [
+              {
+                "field": "sales.quantity",
+                "op": "field"
+              },
+              {
+                "field": "sales.unit_cost",
+                "op": "field"
+              }
+            ],
+            "op": "multiply"
+          },
+          "op": "aggregate"
+        },
+        "name": "Cost",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "3e5cb67e-a411-476f-ad34-7ec10dfd084d",
+          "path": "tables/Sales.tmdl#measure:Cost"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "customer",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "COUNTROWS('Customer')"
+          }
+        ],
+        "format": "#,##0",
+        "hidden": false,
+        "id": "count_customers",
+        "ir": {
+          "agg": "count_rows",
+          "dataset": "customer",
+          "op": "aggregate"
+        },
+        "name": "# Customers",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "a8dc565a-aa9b-40dc-902c-1ba2596b0977",
+          "path": "tables/Customer.tmdl#measure:# Customers"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "# customers"
+          ]
+        },
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "DISTINCTCOUNT('Sales'[CustomerKey])"
+          }
+        ],
+        "format": "#,##0",
+        "hidden": false,
+        "id": "count_customers_with_sales",
+        "ir": {
+          "args": [
+            {
+              "agg": "count_distinct",
+              "dataset": "sales",
+              "expr": {
+                "field": "sales.customerkey",
+                "op": "field"
+              },
+              "op": "aggregate"
+            },
+            {
+              "condition": {
+                "cmp": "gt",
+                "left": {
+                  "agg": "count_rows",
+                  "dataset": "sales",
+                  "filter": {
+                    "field": "sales.customerkey",
+                    "op": "is_null"
+                  },
+                  "op": "aggregate"
+                },
+                "op": "compare_values",
+                "right": {
+                  "op": "literal",
+                  "value": 0
+                }
+              },
+              "op": "if",
+              "when_false": {
+                "op": "literal",
+                "value": 0
+              },
+              "when_true": {
+                "op": "literal",
+                "value": 1
+              }
+            }
+          ],
+          "op": "add"
+        },
+        "name": "# Customers (with Sales)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "4ec872f0-a42d-4aa9-bf6b-1ca7c4916336",
+          "path": "tables/Sales.tmdl#measure:# Customers (with Sales)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "product",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "COUNTROWS('Product')"
+          }
+        ],
+        "format": "#,##0",
+        "hidden": false,
+        "id": "count_products",
+        "ir": {
+          "agg": "count_rows",
+          "dataset": "product",
+          "op": "aggregate"
+        },
+        "name": "# Products",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "1f8f1a2a-06b6-4989-8af7-212719cf3617",
+          "path": "tables/Product.tmdl#measure:# Products"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "# products"
+          ]
+        },
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "DISTINCTCOUNT('Sales'[ProductKey])"
+          }
+        ],
+        "format": "#,##0",
+        "hidden": false,
+        "id": "count_products_with_sales",
+        "ir": {
+          "args": [
+            {
+              "agg": "count_distinct",
+              "dataset": "sales",
+              "expr": {
+                "field": "sales.productkey",
+                "op": "field"
+              },
+              "op": "aggregate"
+            },
+            {
+              "condition": {
+                "cmp": "gt",
+                "left": {
+                  "agg": "count_rows",
+                  "dataset": "sales",
+                  "filter": {
+                    "field": "sales.productkey",
+                    "op": "is_null"
+                  },
+                  "op": "aggregate"
+                },
+                "op": "compare_values",
+                "right": {
+                  "op": "literal",
+                  "value": 0
+                }
+              },
+              "op": "if",
+              "when_false": {
+                "op": "literal",
+                "value": 0
+              },
+              "when_true": {
+                "op": "literal",
+                "value": 1
+              }
+            }
+          ],
+          "op": "add"
+        },
+        "name": "# Products (with Sales)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "b11c3386-30b8-4303-8ddb-ac0d2fa7660d",
+          "path": "tables/Sales.tmdl#measure:# Products (with Sales)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "COUNTROWS('Sales')"
+          }
+        ],
+        "format": "#,##0",
+        "hidden": false,
+        "id": "count_sales",
+        "ir": {
+          "agg": "count_rows",
+          "dataset": "sales",
+          "op": "aggregate"
+        },
+        "name": "# Sales",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "67791bd1-5f33-4a29-a9ac-be0ad2453fcf",
+          "path": "tables/Sales.tmdl#measure:# Sales"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "store",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "COUNTROWS('Store')"
+          }
+        ],
+        "format": "#,##0",
+        "hidden": false,
+        "id": "count_stores",
+        "ir": {
+          "agg": "count_rows",
+          "dataset": "store",
+          "op": "aggregate"
+        },
+        "name": "# Stores",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "868df9c8-f579-47d1-a776-3d29121df7c7",
+          "path": "tables/Store.tmdl#measure:# Stores"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "SUMX (\n    Sales,\n    Sales[Quantity]\n        * ( Sales[Net Price] - Sales[Unit Cost] )\n)"
+          },
+          {
+            "dialect": "dax",
+            "expression": "[Margin % Overall]"
+          },
+          {
+            "dialect": "dax",
+            "expression": "VAR MarginPercentage = [Margin %]\nVAR MarginTolerance = 0.02\nVAR MarginGoal = 0.3\nRETURN\n    IF (\n        NOT ISBLANK ( MarginPercentage ),\n        SWITCH (\n            TRUE,\n            MarginPercentage < MarginGoal - MarginTolerance, -1,     -- Negative\n            MarginPercentage > MarginGoal + MarginTolerance, 1,      -- Positive\n            0\n        )\n    )"
+          },
+          {
+            "dialect": "dax",
+            "expression": "-- DAX code for Trend Expression\nVAR MarginPerc = [Margin %]\nVAR PrevMarginPerc =\n    CALCULATE (\n        [Margin %],\n        PREVIOUSYEAR( 'Calendar'[Date] )\n    )\nRETURN\n    IF (\n        NOT ISBLANK ( MarginPerc ) && NOT ISBLANK ( PrevMarginPerc ),\n        SWITCH (\n            TRUE,\n            MarginPerc > PrevMarginPerc, 1,  -- Positive\n            MarginPerc < PrevMarginPerc, -1, -- Negative\n            0\n        )\n    )"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "margin",
+        "ir": {
+          "agg": "sum",
+          "dataset": "sales",
+          "expr": {
+            "args": [
+              {
+                "field": "sales.quantity",
+                "op": "field"
+              },
+              {
+                "args": [
+                  {
+                    "field": "sales.net_price",
+                    "op": "field"
+                  },
+                  {
+                    "field": "sales.unit_cost",
+                    "op": "field"
+                  }
+                ],
+                "op": "subtract"
+              }
+            ],
+            "op": "multiply"
+          },
+          "op": "aggregate"
+        },
+        "name": "Margin",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "d22a262b-b776-4ccd-b9bd-7ef9c90eba51",
+          "path": "tables/Sales.tmdl#measure:Margin"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "margin"
+          ]
+        },
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "CALCULATE([Margin], SAMEPERIODLASTYEAR('Calendar'[Date]))"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "margin_ly",
+        "ir": {
+          "of": {
+            "metric": "margin",
+            "op": "metric"
+          },
+          "op": "time",
+          "time_field": "calendar.date",
+          "transform": {
+            "kind": "shift",
+            "offset": -1,
+            "period": "year"
+          }
+        },
+        "name": "Margin (ly)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "bdf081eb-1952-439f-96b1-a27e1a13f1a3",
+          "path": "tables/Sales.tmdl#measure:Margin (ly)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "DIVIDE ( [Margin], [Sales Amount] )"
+          }
+        ],
+        "format": "#,##0.00 %",
+        "hidden": false,
+        "id": "margin_pct",
+        "ir": {
+          "denominator": {
+            "metric": "sales_amount",
+            "op": "metric"
+          },
+          "numerator": {
+            "metric": "margin",
+            "op": "metric"
+          },
+          "on_zero": "null",
+          "op": "divide"
+        },
+        "name": "Margin %",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "91a7a901-c646-41fe-a1ed-6e82b421d140",
+          "path": "tables/Sales.tmdl#measure:Margin %"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "ROUND ( CALCULATE( [Margin %], REMOVEFILTERS () ), 2 )"
+          }
+        ],
+        "format": "#,##0.00 %",
+        "hidden": false,
+        "id": "margin_pct_overall",
+        "ir": {
+          "args": [
+            {
+              "modifiers": [
+                {
+                  "op": "remove_filters",
+                  "scope": "all"
+                }
+              ],
+              "of": {
+                "metric": "margin_pct",
+                "op": "metric"
+              },
+              "op": "in_context"
+            },
+            {
+              "op": "literal",
+              "value": 2
+            }
+          ],
+          "name": "round",
+          "op": "function"
+        },
+        "name": "Margin % Overall",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "b2155351-e104-4bae-941b-3e651804cee5",
+          "path": "tables/Sales.tmdl#measure:Margin % Overall"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "sales"
+          ]
+        },
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "SUMX('Sales', 'Sales'[Quantity] * 'Sales'[Net Price])"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "sales_amount",
+        "ir": {
+          "agg": "sum",
+          "dataset": "sales",
+          "expr": {
+            "args": [
+              {
+                "field": "sales.quantity",
+                "op": "field"
+              },
+              {
+                "field": "sales.net_price",
+                "op": "field"
+              }
+            ],
+            "op": "multiply"
+          },
+          "op": "aggregate"
+        },
+        "name": "Sales Amount",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "a8e95485-02a2-4525-b02a-b2418fbdbe4c",
+          "path": "tables/Sales.tmdl#measure:Sales Amount"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "description": "12 Month moving average sales calculation",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "VAR v_selDate =\n    MAX ( 'Calendar'[Date] )\nVAR v_period =\n    DATESINPERIOD ( 'Calendar'[Date], v_selDate, -12, MONTH )\nVAR v_result =\n    CALCULATE ( AVERAGEX ( VALUES ( 'Calendar'[Date] ), [Sales Amount] ), v_period )\nVAR v_firstDate =\n    MINX ( v_period, 'Calendar'[Date] )\nVAR v_lastDateSales =\n    MAX ( Sales[Order Date] )\nRETURN\n    IF ( v_firstDate <= v_lastDateSales, v_result )"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "sales_amount_12m_average",
+        "ir": {
+          "condition": {
+            "cmp": "lte",
+            "left": {
+              "fragment": "MINX(v_period, 'Calendar'[Date])",
+              "op": "opaque",
+              "reason": "MINX over a table expression"
+            },
+            "op": "compare_values",
+            "right": {
+              "agg": "max",
+              "dataset": "sales",
+              "expr": {
+                "field": "sales.order_date",
+                "op": "field"
+              },
+              "op": "aggregate"
+            }
+          },
+          "op": "if",
+          "when_true": {
+            "of": {
+              "agg": "avg",
+              "of": {
+                "metric": "sales_amount",
+                "op": "metric"
+              },
+              "op": "iterate",
+              "over": [
+                "calendar.date"
+              ]
+            },
+            "op": "time",
+            "time_field": "calendar.date",
+            "transform": {
+              "count": 12,
+              "kind": "rolling",
+              "period": "month"
+            }
+          }
+        },
+        "name": "Sales Amount (12M average)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "7fd60f7e-287e-46c3-a745-24c4507bc77b",
+          "path": "tables/Sales.tmdl#measure:Sales Amount (12M average)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "VAR v_selDate =\n    MAX ( 'Calendar'[Date] )\nVAR v_period =\n    DATESINPERIOD ( 'Calendar'[Date], v_selDate, -6, MONTH )\nVAR v_result =\n    CALCULATE ( AVERAGEX ( VALUES ( 'Calendar'[Date] ), [Sales Amount] ), v_period )\nVAR v_firstDate =\n    MINX ( v_period, 'Calendar'[Date] )\nVAR v_lastDateSales =\n    MAX ( Sales[Order Date] )\nRETURN\n    IF ( v_firstDate <= v_lastDateSales, v_result )"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "sales_amount_6m_average",
+        "ir": {
+          "condition": {
+            "cmp": "lte",
+            "left": {
+              "fragment": "MINX(v_period, 'Calendar'[Date])",
+              "op": "opaque",
+              "reason": "MINX over a table expression"
+            },
+            "op": "compare_values",
+            "right": {
+              "agg": "max",
+              "dataset": "sales",
+              "expr": {
+                "field": "sales.order_date",
+                "op": "field"
+              },
+              "op": "aggregate"
+            }
+          },
+          "op": "if",
+          "when_true": {
+            "of": {
+              "agg": "avg",
+              "of": {
+                "metric": "sales_amount",
+                "op": "metric"
+              },
+              "op": "iterate",
+              "over": [
+                "calendar.date"
+              ]
+            },
+            "op": "time",
+            "time_field": "calendar.date",
+            "transform": {
+              "count": 6,
+              "kind": "rolling",
+              "period": "month"
+            }
+          }
+        },
+        "name": "Sales Amount (6M average)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "9a48bea0-e5fb-40fa-9e81-f61288e31a02",
+          "path": "tables/Sales.tmdl#measure:Sales Amount (6M average)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "AVERAGEX(VALUES('Calendar'[Date]), [Sales Amount])"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "sales_amount_avg_per_day",
+        "ir": {
+          "agg": "avg",
+          "of": {
+            "metric": "sales_amount",
+            "op": "metric"
+          },
+          "op": "iterate",
+          "over": [
+            "calendar.date"
+          ]
+        },
+        "name": "Sales Amount Avg per Day",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "65842ce7-7176-4106-868e-2e83aaa62b4c",
+          "path": "tables/Sales.tmdl#measure:Sales Amount Avg per Day"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "sales amount",
+            "sales amount (δ LY)"
+          ]
+        },
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "[Sales Amount] - [Sales Amount (LY)]"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "sales_amount_delta_ly",
+        "ir": {
+          "args": [
+            {
+              "metric": "sales_amount",
+              "op": "metric"
+            },
+            {
+              "metric": "sales_amount_ly",
+              "op": "metric"
+            }
+          ],
+          "op": "subtract"
+        },
+        "name": "Sales Amount  (Δ LY)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "d2724187-f1de-4a90-84bc-fc96aab3194b",
+          "path": "tables/Sales.tmdl#measure:Sales Amount  (Δ LY)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "sales amount"
+          ]
+        },
+        "dataset": "sales",
+        "description": "Sales Amount Last Year considering a full month",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "CALCULATE([Sales Amount], SAMEPERIODLASTYEAR('Calendar'[Date]))"
+          }
+        ],
+        "format": "\\$#,0;(\\$#,0);\\$#,0",
+        "hidden": false,
+        "id": "sales_amount_ly",
+        "ir": {
+          "of": {
+            "metric": "sales_amount",
+            "op": "metric"
+          },
+          "op": "time",
+          "time_field": "calendar.date",
+          "transform": {
+            "kind": "shift",
+            "offset": -1,
+            "period": "year"
+          }
+        },
+        "name": "Sales Amount (LY)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "3fa889ae-64b9-4a6e-b0e6-c81c90fd32bf",
+          "path": "tables/Sales.tmdl#measure:Sales Amount (LY)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "sales amount",
+            "sales amount (% δ LY)"
+          ]
+        },
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "var ly =[Sales Amount (LY)]\nreturn\nDIVIDE(\n        [Sales Amount]- ly,\n        ly\n    )"
+          }
+        ],
+        "format": "#,##0.00 %",
+        "hidden": false,
+        "id": "sales_amount_pct_delta_ly",
+        "ir": {
+          "denominator": {
+            "metric": "sales_amount_ly",
+            "op": "metric"
+          },
+          "numerator": {
+            "args": [
+              {
+                "metric": "sales_amount",
+                "op": "metric"
+              },
+              {
+                "metric": "sales_amount_ly",
+                "op": "metric"
+              }
+            ],
+            "op": "subtract"
+          },
+          "on_zero": "null",
+          "op": "divide"
+        },
+        "name": "Sales Amount  (% Δ LY)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "f1a3a032-8cea-4b06-b85a-f6f4e03e1d9f",
+          "path": "tables/Sales.tmdl#measure:Sales Amount  (% Δ LY)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "sales amount"
+          ]
+        },
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "TOTALYTD([Sales Amount],'Calendar'[Date])"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "sales_amount_ytd",
+        "ir": {
+          "of": {
+            "metric": "sales_amount",
+            "op": "metric"
+          },
+          "op": "time",
+          "time_field": "calendar.date",
+          "transform": {
+            "kind": "to_date",
+            "period": "year"
+          }
+        },
+        "name": "Sales Amount (YTD)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "aafaacd7-ff25-4a69-b8e7-f29fb02c5351",
+          "path": "tables/Sales.tmdl#measure:Sales Amount (YTD)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "sales amount"
+          ]
+        },
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "CALCULATE([Sales Amount (YTD)], SAMEPERIODLASTYEAR('Calendar'[Date]))"
+          }
+        ],
+        "format": "$ #,##0",
+        "hidden": false,
+        "id": "sales_amount_ytd_ly",
+        "ir": {
+          "of": {
+            "metric": "sales_amount_ytd",
+            "op": "metric"
+          },
+          "op": "time",
+          "time_field": "calendar.date",
+          "transform": {
+            "kind": "shift",
+            "offset": -1,
+            "period": "year"
+          }
+        },
+        "name": "Sales Amount (YTD, LY)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "6868b958-3e8b-4e0e-ae86-8a88e4651834",
+          "path": "tables/Sales.tmdl#measure:Sales Amount (YTD, LY)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "sum('Sales'[Quantity])"
+          }
+        ],
+        "format": "#,##0",
+        "hidden": false,
+        "id": "sales_qty",
+        "ir": {
+          "agg": "sum",
+          "dataset": "sales",
+          "expr": {
+            "field": "sales.quantity",
+            "op": "field"
+          },
+          "op": "aggregate"
+        },
+        "name": "Sales Qty",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "c2ff8d96-2f03-4005-84df-91458625b73b",
+          "path": "tables/Sales.tmdl#measure:Sales Qty"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "sales",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "CALCULATE([Sales Qty], USERELATIONSHIP('Sales'[Delivery Date],'Calendar'[Date]))"
+          }
+        ],
+        "format": "#,##0",
+        "hidden": false,
+        "id": "sales_qty_by_delivery_date",
+        "ir": {
+          "modifiers": [
+            {
+              "from": "sales.delivery_date",
+              "op": "use_relationship",
+              "to": "calendar.date"
+            }
+          ],
+          "of": {
+            "metric": "sales_qty",
+            "op": "metric"
+          },
+          "op": "in_context"
+        },
+        "name": "Sales Qty by Delivery Date",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "c85c43d0-a2e1-4d90-a8a0-4009499b6eea",
+          "path": "tables/Sales.tmdl#measure:Sales Qty by Delivery Date"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "dynamic_measure",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "IF (\n    HASONEVALUE ( 'Dynamic Measure'[Code] ),\n    var measureCode = SELECTEDVALUE('Dynamic Measure'[Code])\n    return SWITCH (\n       measureCode\n        ,1, [Sales Amount]\n        ,2, [Sales Amount  (% Δ LY)]\n        ,3, [# Customers (with Sales)]\n        ,4, [Sales Qty]\n        ,5, [Margin]\n        ,BLANK ()\n    )\n)"
+          }
+        ],
+        "hidden": false,
+        "id": "value",
+        "ir": {
+          "condition": {
+            "fragment": "HASONEVALUE('Dynamic Measure'[Code])",
+            "op": "opaque",
+            "reason": "condition HASONEVALUE('Dynamic Measure'[Code]) is not mapped"
+          },
+          "op": "if",
+          "when_true": {
+            "condition": {
+              "cmp": "eq",
+              "left": {
+                "fragment": "SELECTEDVALUE('Dynamic Measure'[Code])",
+                "op": "opaque",
+                "reason": "DAX function SELECTEDVALUE is not mapped"
+              },
+              "op": "compare_values",
+              "right": {
+                "op": "literal",
+                "value": 1
+              }
+            },
+            "op": "if",
+            "when_false": {
+              "condition": {
+                "cmp": "eq",
+                "left": {
+                  "fragment": "SELECTEDVALUE('Dynamic Measure'[Code])",
+                  "op": "opaque",
+                  "reason": "DAX function SELECTEDVALUE is not mapped"
+                },
+                "op": "compare_values",
+                "right": {
+                  "op": "literal",
+                  "value": 2
+                }
+              },
+              "op": "if",
+              "when_false": {
+                "condition": {
+                  "cmp": "eq",
+                  "left": {
+                    "fragment": "SELECTEDVALUE('Dynamic Measure'[Code])",
+                    "op": "opaque",
+                    "reason": "DAX function SELECTEDVALUE is not mapped"
+                  },
+                  "op": "compare_values",
+                  "right": {
+                    "op": "literal",
+                    "value": 3
+                  }
+                },
+                "op": "if",
+                "when_false": {
+                  "condition": {
+                    "cmp": "eq",
+                    "left": {
+                      "fragment": "SELECTEDVALUE('Dynamic Measure'[Code])",
+                      "op": "opaque",
+                      "reason": "DAX function SELECTEDVALUE is not mapped"
+                    },
+                    "op": "compare_values",
+                    "right": {
+                      "op": "literal",
+                      "value": 4
+                    }
+                  },
+                  "op": "if",
+                  "when_false": {
+                    "condition": {
+                      "cmp": "eq",
+                      "left": {
+                        "fragment": "SELECTEDVALUE('Dynamic Measure'[Code])",
+                        "op": "opaque",
+                        "reason": "DAX function SELECTEDVALUE is not mapped"
+                      },
+                      "op": "compare_values",
+                      "right": {
+                        "op": "literal",
+                        "value": 5
+                      }
+                    },
+                    "op": "if",
+                    "when_false": {
+                      "op": "literal",
+                      "value": null
+                    },
+                    "when_true": {
+                      "metric": "margin",
+                      "op": "metric"
+                    }
+                  },
+                  "when_true": {
+                    "metric": "sales_qty",
+                    "op": "metric"
+                  }
+                },
+                "when_true": {
+                  "metric": "count_customers_with_sales",
+                  "op": "metric"
+                }
+              },
+              "when_true": {
+                "metric": "sales_amount_pct_delta_ly",
+                "op": "metric"
+              }
+            },
+            "when_true": {
+              "metric": "sales_amount",
+              "op": "metric"
+            }
+          }
+        },
+        "name": "Value",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "1f748dd6-758e-4445-bf6c-dab17d61d2ee",
+          "path": "tables/Dynamic Measure.tmdl#measure:Value"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "dataset": "dynamic_measure",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "AVERAGEX(VALUES('Calendar'[Month (Year)]), [Value])"
+          }
+        ],
+        "hidden": false,
+        "id": "value_avg_per_month",
+        "ir": {
+          "agg": "avg",
+          "of": {
+            "metric": "value",
+            "op": "metric"
+          },
+          "op": "iterate",
+          "over": [
+            "calendar.month_year"
+          ]
+        },
+        "name": "Value Avg per Month",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "ba87b819-2147-443b-aaeb-8ae1729c6550",
+          "path": "tables/Dynamic Measure.tmdl#measure:Value Avg per Month"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "daily max"
+          ]
+        },
+        "dataset": "dynamic_measure",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "MAXX(VALUES('Calendar'[Date]), [Value])"
+          }
+        ],
+        "hidden": false,
+        "id": "value_daily_max",
+        "ir": {
+          "agg": "max",
+          "of": {
+            "metric": "value",
+            "op": "metric"
+          },
+          "op": "iterate",
+          "over": [
+            "calendar.date"
+          ]
+        },
+        "name": "Value Daily Max",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "d8fbae5f-a0c0-4b2e-85e9-1e045d7510e0",
+          "path": "tables/Dynamic Measure.tmdl#measure:Value Daily Max"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "value"
+          ]
+        },
+        "dataset": "dynamic_measure",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "CALCULATE ( [Value], SAMEPERIODLASTYEAR('Calendar'[Date]) )"
+          }
+        ],
+        "hidden": false,
+        "id": "value_ly",
+        "ir": {
+          "of": {
+            "metric": "value",
+            "op": "metric"
+          },
+          "op": "time",
+          "time_field": "calendar.date",
+          "transform": {
+            "kind": "shift",
+            "offset": -1,
+            "period": "year"
+          }
+        },
+        "name": "Value (ly)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "59781612-6890-4665-a1b2-aa25324fe896",
+          "path": "tables/Dynamic Measure.tmdl#measure:Value (ly)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "value normalized"
+          ]
+        },
+        "dataset": "dynamic_measure",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "VAR DetailValue = [Value]\nreturn if (DetailValue,\n\n    //VAR MinOfGroup = MINX(ALLSELECTED('Calendar'[Month (Year)], 'Calendar'[MonthYearId]), [Value])\n    //VAR MaxOfGroup = MAXX(ALLSELECTED('Calendar'[Month (Year)], 'Calendar'[MonthYearId]), [Value])\n    VAR MinOfGroup = MINX(ALLSELECTED('Calendar'), [Value])\n    VAR MaxOfGroup = MAXX(ALLSELECTED('Calendar'), [Value])\n    RETURN DIVIDE(DetailValue - MinOfGroup, MaxOfGroup - MinOfGroup)\n)"
+          }
+        ],
+        "hidden": false,
+        "id": "value_normalized_by_date",
+        "ir": {
+          "condition": {
+            "fragment": "[Value]",
+            "op": "opaque",
+            "reason": "condition [Value] is not mapped"
+          },
+          "op": "if",
+          "when_true": {
+            "denominator": {
+              "args": [
+                {
+                  "fragment": "MAXX(ALLSELECTED('Calendar'), [Value])",
+                  "op": "opaque",
+                  "reason": "MAXX over a table expression"
+                },
+                {
+                  "fragment": "MINX(ALLSELECTED('Calendar'), [Value])",
+                  "op": "opaque",
+                  "reason": "MINX over a table expression"
+                }
+              ],
+              "op": "subtract"
+            },
+            "numerator": {
+              "args": [
+                {
+                  "metric": "value",
+                  "op": "metric"
+                },
+                {
+                  "fragment": "MINX(ALLSELECTED('Calendar'), [Value])",
+                  "op": "opaque",
+                  "reason": "MINX over a table expression"
+                }
+              ],
+              "op": "subtract"
+            },
+            "on_zero": "null",
+            "op": "divide"
+          }
+        },
+        "name": "Value Normalized (by date)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "15549406-fb29-46e8-9094-25add2c74995",
+          "path": "tables/Dynamic Measure.tmdl#measure:Value Normalized (by date)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "value %"
+          ]
+        },
+        "dataset": "dynamic_measure",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "var ly =[Value (ly)]\nreturn\nDIVIDE(\n        [Value]- ly,\n        ly\n    )"
+          }
+        ],
+        "format": "0.00%;-0.00%;0.00%",
+        "hidden": false,
+        "id": "value_pct_delta_ly",
+        "ir": {
+          "denominator": {
+            "metric": "value_ly",
+            "op": "metric"
+          },
+          "numerator": {
+            "args": [
+              {
+                "metric": "value",
+                "op": "metric"
+              },
+              {
+                "metric": "value_ly",
+                "op": "metric"
+              }
+            ],
+            "op": "subtract"
+          },
+          "on_zero": "null",
+          "op": "divide"
+        },
+        "name": "Value % (Δ ly)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "897fe824-eb94-4ec9-996e-26238f4c2b23",
+          "path": "tables/Dynamic Measure.tmdl#measure:Value % (Δ ly)"
+        },
+        "tags": [],
+        "variants": []
+      },
+      {
+        "ai_context": {
+          "examples": [],
+          "synonyms": [
+            "value"
+          ]
+        },
+        "dataset": "dynamic_measure",
+        "expressions": [
+          {
+            "dialect": "dax",
+            "expression": "CALCULATE([Value], DATESYTD('Calendar'[Date]))"
+          }
+        ],
+        "hidden": false,
+        "id": "value_ytd",
+        "ir": {
+          "of": {
+            "metric": "value",
+            "op": "metric"
+          },
+          "op": "time",
+          "time_field": "calendar.date",
+          "transform": {
+            "kind": "to_date",
+            "period": "year"
+          }
+        },
+        "name": "Value (ytd)",
+        "null_semantics": "dax_blank",
+        "origin": {
+          "key": "b01909c9-718c-48d2-98af-482b39bf2272",
+          "path": "tables/Dynamic Measure.tmdl#measure:Value (ytd)"
+        },
+        "tags": [],
+        "variants": []
+      }
+    ],
+    "name": "Sales",
+    "named_filters": [],
+    "parameters": [
+      {
+        "allowed_values": [
+          {
+            "op": "literal",
+            "value": "Customer"
+          },
+          {
+            "op": "literal",
+            "value": "Product"
+          },
+          {
+            "op": "literal",
+            "value": "Store"
+          }
+        ],
+        "choices": [
+          {
+            "field": "customer.customer"
+          },
+          {
+            "field": "product.product"
+          },
+          {
+            "field": "store.store"
+          }
+        ],
+        "datatype": "string",
+        "id": "parameter_dimension",
+        "kind": "field",
+        "name": "Parameter - Dimension",
+        "origin": {
+          "key": "29294de5-e93a-47f4-bd78-26ec8efe7786",
+          "path": "tables/Parameter - Dimension.tmdl"
+        }
+      },
+      {
+        "allowed_values": [
+          {
+            "op": "literal",
+            "value": "# Sales"
+          },
+          {
+            "op": "literal",
+            "value": "# Products (with Sales)"
+          },
+          {
+            "op": "literal",
+            "value": "# Customers (with Sales)"
+          },
+          {
+            "op": "literal",
+            "value": "Margin"
+          },
+          {
+            "op": "literal",
+            "value": "Sales Amount"
+          },
+          {
+            "op": "literal",
+            "value": "Sales Qty"
+          }
+        ],
+        "choices": [
+          {
+            "metric": "count_sales"
+          },
+          {
+            "metric": "count_products_with_sales"
+          },
+          {
+            "metric": "count_customers_with_sales"
+          },
+          {
+            "metric": "margin"
+          },
+          {
+            "metric": "sales_amount"
+          },
+          {
+            "metric": "sales_qty"
+          }
+        ],
+        "datatype": "string",
+        "id": "parameter_measure",
+        "kind": "field",
+        "name": "Parameter - Measure",
+        "origin": {
+          "key": "eee26640-bfec-44ed-b1e7-d56562bc25ed",
+          "path": "tables/Parameter - Measure.tmdl"
+        }
+      }
+    ],
+    "platform": "power-bi",
+    "relationships": [
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "cross_filter": "single",
+        "from": "sales",
+        "from_columns": [
+          "customerkey"
+        ],
+        "id": "sales_customerkey",
+        "to": "customer",
+        "to_columns": [
+          "customerkey"
+        ]
+      },
+      {
+        "active": false,
+        "cardinality": "many_to_one",
+        "cross_filter": "single",
+        "from": "sales",
+        "from_columns": [
+          "delivery_date"
+        ],
+        "id": "sales_delivery_date",
+        "to": "calendar",
+        "to_columns": [
+          "date"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "cross_filter": "single",
+        "from": "sales",
+        "from_columns": [
+          "order_date"
+        ],
+        "id": "sales_order_date",
+        "to": "calendar",
+        "to_columns": [
+          "date"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "cross_filter": "single",
+        "from": "sales",
+        "from_columns": [
+          "productkey"
+        ],
+        "id": "sales_productkey",
+        "to": "product",
+        "to_columns": [
+          "productkey"
+        ]
+      },
+      {
+        "active": true,
+        "cardinality": "many_to_one",
+        "cross_filter": "single",
+        "from": "sales",
+        "from_columns": [
+          "storekey"
+        ],
+        "id": "sales_storekey",
+        "to": "store",
+        "to_columns": [
+          "storekey"
+        ]
+      }
+    ],
+    "schema_version": 1,
+    "security": {
+      "roles": [
+        {
+          "id": "stores_cluster_1",
+          "model_permission": "read",
+          "name": "Stores Cluster 1",
+          "object_permissions": [],
+          "origin": {
+            "path": "roles/Stores Cluster 1.tmdl"
+          },
+          "row_filters": [
+            {
+              "dataset": "store",
+              "dynamic": false,
+              "expressions": [
+                {
+                  "dialect": "dax",
+                  "expression": "'Store'[Store Code] IN {\"1\",\"2\",\"4\"}"
+                }
+              ],
+              "predicate": {
+                "field": "store.store_code",
+                "op": "in",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "1"
+                  },
+                  {
+                    "op": "literal",
+                    "value": "2"
+                  },
+                  {
+                    "op": "literal",
+                    "value": "4"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "stores_cluster_2",
+          "model_permission": "read",
+          "name": "Stores Cluster 2",
+          "object_permissions": [],
+          "origin": {
+            "path": "roles/Stores Cluster 2.tmdl"
+          },
+          "row_filters": [
+            {
+              "dataset": "store",
+              "dynamic": false,
+              "expressions": [
+                {
+                  "dialect": "dax",
+                  "expression": "'Store'[Store Code] IN {\"10\",\"11\",\"15\",\"8\"}"
+                }
+              ],
+              "predicate": {
+                "field": "store.store_code",
+                "op": "in",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "10"
+                  },
+                  {
+                    "op": "literal",
+                    "value": "11"
+                  },
+                  {
+                    "op": "literal",
+                    "value": "15"
+                  },
+                  {
+                    "op": "literal",
+                    "value": "8"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "verified_queries": []
+  },
+  "presentation": {
+    "reports": [
+      {
+        "filters": [],
+        "id": "sales",
+        "name": "Sales",
+        "origin": {
+          "path": "Sales.Report"
+        },
+        "pages": [
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "sales",
+            "name": "Sales",
+            "ordinal": 0,
+            "size": {
+              "height": 720,
+              "width": 1280
+            },
+            "slicers": [
+              {
+                "field": "calendar.date",
+                "id": "calendar_date",
+                "mode": "multi"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "about.key",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Last Refresh"
+                      }
+                    ]
+                  }
+                ],
+                "id": "value",
+                "layout": {
+                  "height": 70,
+                  "width": 299,
+                  "x": 981,
+                  "y": 4
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "min",
+                      "dataset": "about",
+                      "expr": {
+                        "field": "about.value",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    },
+                    "label": "min of About[Value]"
+                  }
+                ],
+                "origin": {
+                  "key": "3641d5ce63678e76a370"
+                },
+                "sort": [],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "environment",
+                "layout": {
+                  "height": 68,
+                  "width": 224,
+                  "x": 766,
+                  "y": 5
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "min",
+                      "dataset": "sales",
+                      "expr": {
+                        "field": "sales.environment",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    },
+                    "label": "min of Sales[Environment]"
+                  }
+                ],
+                "origin": {
+                  "key": "624827fbb3e3bd2b52a0"
+                },
+                "sort": [],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "image",
+                "layout": {
+                  "height": 66,
+                  "width": 66,
+                  "x": 32,
+                  "y": 6
+                },
+                "measures": [],
+                "origin": {
+                  "key": "223d9300700274da67c8"
+                },
+                "sort": [],
+                "source_type": "image",
+                "type": "image"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "textbox",
+                "layout": {
+                  "height": 62,
+                  "width": 585,
+                  "x": 106,
+                  "y": 8
+                },
+                "measures": [],
+                "origin": {
+                  "key": "eb5c360e357e8b54eb88"
+                },
+                "sort": [],
+                "source_type": "textbox",
+                "text": "MyCompany - Sales Analysis",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "smart_calcs.smart_calc",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Label - ▲ LY"
+                      }
+                    ]
+                  }
+                ],
+                "id": "sales_amount",
+                "layout": {
+                  "height": 111,
+                  "width": 224,
+                  "x": 32,
+                  "y": 81
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount"
+                  }
+                ],
+                "origin": {
+                  "key": "c258740674a8a53d2c4c"
+                },
+                "sort": [],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "smart_calcs.smart_calc",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Label - ▲ LY"
+                      }
+                    ]
+                  }
+                ],
+                "id": "margin",
+                "layout": {
+                  "height": 111,
+                  "width": 224,
+                  "x": 256,
+                  "y": 81
+                },
+                "measures": [
+                  {
+                    "metric": "margin"
+                  }
+                ],
+                "origin": {
+                  "key": "0f9bcdc145fc9e6fdc33"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "margin"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "smart_calcs.smart_calc",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Label - ▲ LY"
+                      }
+                    ]
+                  }
+                ],
+                "id": "sales_amount_avg_per_day",
+                "layout": {
+                  "height": 111,
+                  "width": 224,
+                  "x": 480,
+                  "y": 81
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount_avg_per_day"
+                  }
+                ],
+                "origin": {
+                  "key": "9472f90b5973fdfeb1a9"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "sales_amount_avg_per_day"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "smart_calcs.smart_calc",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Label - ▲ LY"
+                      }
+                    ]
+                  }
+                ],
+                "id": "count_customers_with_sales",
+                "layout": {
+                  "height": 111,
+                  "width": 224,
+                  "x": 703,
+                  "y": 81
+                },
+                "measures": [
+                  {
+                    "metric": "count_customers_with_sales"
+                  }
+                ],
+                "origin": {
+                  "key": "bf50a0a6082015e4bcfe"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "count_customers_with_sales"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [
+                  "product.category",
+                  "product.subcategory",
+                  "product.product"
+                ],
+                "filters": [],
+                "id": "sales_amount_and_sales_amount_ly_by_category_and_subcategory",
+                "layout": {
+                  "height": 272,
+                  "width": 428,
+                  "x": 32,
+                  "y": 208
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount"
+                  },
+                  {
+                    "metric": "sales_amount_ly"
+                  }
+                ],
+                "origin": {
+                  "key": "5acb1caf298449a8acb4"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "sales_amount"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "clusteredBarChart",
+                "type": "bar"
+              },
+              {
+                "dimensions": [
+                  "product.product",
+                  "product.brand",
+                  "customer.gender"
+                ],
+                "filters": [],
+                "id": "sales_amount_by_product_and_brand",
+                "layout": {
+                  "height": 272,
+                  "width": 313,
+                  "x": 491,
+                  "y": 208
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount"
+                  }
+                ],
+                "origin": {
+                  "key": "32b08d7f32cb5f9816cc"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "sales_amount"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "barChart",
+                "type": "bar"
+              },
+              {
+                "dimensions": [
+                  "calendar.month",
+                  "store.store"
+                ],
+                "filters": [],
+                "id": "sales_amount_vs_count_customers",
+                "layout": {
+                  "height": 273,
+                  "width": 428,
+                  "x": 834,
+                  "y": 208
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount"
+                  },
+                  {
+                    "metric": "count_customers_with_sales"
+                  }
+                ],
+                "origin": {
+                  "key": "4b18758374093c2e23fb"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "store.store"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "scatterChart",
+                "title": "Sales Amount vs # Customers",
+                "type": "scatter"
+              },
+              {
+                "dimensions": [
+                  "calendar.date_year_month"
+                ],
+                "filters": [],
+                "id": "sales_amount_and_sales_amount_ly_by_date_year_month",
+                "layout": {
+                  "height": 214,
+                  "width": 1231,
+                  "x": 32,
+                  "y": 495
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount"
+                  },
+                  {
+                    "metric": "sales_amount_ly"
+                  },
+                  {
+                    "metric": "sales_amount_12m_average"
+                  },
+                  {
+                    "metric": "margin"
+                  }
+                ],
+                "origin": {
+                  "key": "484fbdd73143c5bf71fa"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "calendar.date_year_month"
+                    },
+                    "direction": "asc"
+                  }
+                ],
+                "source_type": "lineClusteredColumnComboChart",
+                "type": "combo"
+              }
+            ]
+          },
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "sales_geo",
+            "name": "Sales Geo",
+            "ordinal": 1,
+            "size": {
+              "height": 720,
+              "width": 1280
+            },
+            "slicers": [
+              {
+                "field": "calendar.date",
+                "id": "calendar_date",
+                "mode": "multi"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "about.key",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Last Refresh"
+                      }
+                    ]
+                  }
+                ],
+                "id": "value",
+                "layout": {
+                  "height": 70,
+                  "width": 299,
+                  "x": 981,
+                  "y": 4
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "min",
+                      "dataset": "about",
+                      "expr": {
+                        "field": "about.value",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    },
+                    "label": "min of About[Value]"
+                  }
+                ],
+                "origin": {
+                  "key": "40792541a9e9a0e80ce0"
+                },
+                "sort": [],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "environment",
+                "layout": {
+                  "height": 68,
+                  "width": 224,
+                  "x": 766,
+                  "y": 5
+                },
+                "measures": [
+                  {
+                    "ir": {
+                      "agg": "min",
+                      "dataset": "sales",
+                      "expr": {
+                        "field": "sales.environment",
+                        "op": "field"
+                      },
+                      "op": "aggregate"
+                    },
+                    "label": "min of Sales[Environment]"
+                  }
+                ],
+                "origin": {
+                  "key": "a02ce779cd248c240002"
+                },
+                "sort": [],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "image",
+                "layout": {
+                  "height": 66,
+                  "width": 66,
+                  "x": 32,
+                  "y": 6
+                },
+                "measures": [],
+                "origin": {
+                  "key": "3580cccd5431ed37d799"
+                },
+                "sort": [],
+                "source_type": "image",
+                "type": "image"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "textbox",
+                "layout": {
+                  "height": 62,
+                  "width": 585,
+                  "x": 106,
+                  "y": 8
+                },
+                "measures": [],
+                "origin": {
+                  "key": "477e4ffc7bd2ba217c85"
+                },
+                "sort": [],
+                "source_type": "textbox",
+                "text": "MyCompany - Geo Analysis",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "smart_calcs.smart_calc",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Label - ▲ LY"
+                      }
+                    ]
+                  }
+                ],
+                "id": "sales_amount",
+                "layout": {
+                  "height": 111,
+                  "width": 224,
+                  "x": 32,
+                  "y": 81
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount"
+                  }
+                ],
+                "origin": {
+                  "key": "4a9f9e8013c4b3d2ed84"
+                },
+                "sort": [],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "smart_calcs.smart_calc",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Label - ▲ LY"
+                      }
+                    ]
+                  }
+                ],
+                "id": "margin",
+                "layout": {
+                  "height": 111,
+                  "width": 224,
+                  "x": 256,
+                  "y": 81
+                },
+                "measures": [
+                  {
+                    "metric": "margin"
+                  }
+                ],
+                "origin": {
+                  "key": "c541b1fe7656a8301322"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "margin"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "smart_calcs.smart_calc",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Label - ▲ LY"
+                      }
+                    ]
+                  }
+                ],
+                "id": "sales_amount_avg_per_day",
+                "layout": {
+                  "height": 111,
+                  "width": 224,
+                  "x": 480,
+                  "y": 81
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount_avg_per_day"
+                  }
+                ],
+                "origin": {
+                  "key": "07ec3a800d9302761545"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "sales_amount_avg_per_day"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [
+                  {
+                    "field": "smart_calcs.smart_calc",
+                    "op": "in",
+                    "values": [
+                      {
+                        "op": "literal",
+                        "value": "Label - ▲ LY"
+                      }
+                    ]
+                  }
+                ],
+                "id": "count_customers_with_sales",
+                "layout": {
+                  "height": 111,
+                  "width": 224,
+                  "x": 703,
+                  "y": 81
+                },
+                "measures": [
+                  {
+                    "metric": "count_customers_with_sales"
+                  }
+                ],
+                "origin": {
+                  "key": "b5f2ce8ee65990353917"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "count_customers_with_sales"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [
+                  "customer.country",
+                  "customer.state",
+                  "customer.city",
+                  "customer.gender"
+                ],
+                "filters": [],
+                "id": "sales_amount_by_country_and_state",
+                "layout": {
+                  "height": 494,
+                  "width": 1215,
+                  "x": 32,
+                  "y": 208
+                },
+                "measures": [
+                  {
+                    "metric": "sales_amount"
+                  }
+                ],
+                "origin": {
+                  "key": "a64038428c095bd71739"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "sales_amount"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "azureMap",
+                "type": "map"
+              }
+            ]
+          },
+          {
+            "filters": [
+              {
+                "field": "smart_calcs.smart_calc",
+                "op": "in",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "Dynamic Measure - Apply Format"
+                  }
+                ]
+              }
+            ],
+            "hidden": false,
+            "id": "dynamic_measure",
+            "name": "Dynamic Measure",
+            "ordinal": 2,
+            "size": {
+              "height": 720,
+              "width": 1280
+            },
+            "slicers": [
+              {
+                "field": "dynamic_measure.measure",
+                "id": "dynamic_measure_measure",
+                "mode": "multi"
+              },
+              {
+                "field": "calendar.date",
+                "id": "calendar_date",
+                "mode": "multi"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "image",
+                "layout": {
+                  "height": 66,
+                  "width": 66,
+                  "x": 32,
+                  "y": 6
+                },
+                "measures": [],
+                "origin": {
+                  "key": "c199c1700c0b520ba80a"
+                },
+                "sort": [],
+                "source_type": "image",
+                "type": "image"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "textbox",
+                "layout": {
+                  "height": 62,
+                  "width": 535,
+                  "x": 129,
+                  "y": 8
+                },
+                "measures": [],
+                "origin": {
+                  "key": "0d3e7e800d157447d967"
+                },
+                "sort": [],
+                "source_type": "textbox",
+                "text": "MyCompany - Dynamic Measure",
+                "type": "text"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "value",
+                "layout": {
+                  "height": 113,
+                  "width": 224,
+                  "x": 33,
+                  "y": 80
+                },
+                "measures": [
+                  {
+                    "metric": "value"
+                  }
+                ],
+                "origin": {
+                  "key": "b1acdc3d6014876e1960"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "value"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "value_ly",
+                "layout": {
+                  "height": 113,
+                  "width": 224,
+                  "x": 256,
+                  "y": 80
+                },
+                "measures": [
+                  {
+                    "metric": "value_ly"
+                  }
+                ],
+                "origin": {
+                  "key": "8e729be52dab6a0bd956"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "value_ly"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "value_avg_per_month",
+                "layout": {
+                  "height": 113,
+                  "width": 224,
+                  "x": 480,
+                  "y": 80
+                },
+                "measures": [
+                  {
+                    "metric": "value_avg_per_month"
+                  }
+                ],
+                "origin": {
+                  "key": "836c673550db49514e6b"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "value_avg_per_month"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "value_pct_delta_ly",
+                "layout": {
+                  "height": 113,
+                  "width": 225,
+                  "x": 702,
+                  "y": 80
+                },
+                "measures": [
+                  {
+                    "metric": "value_pct_delta_ly"
+                  }
+                ],
+                "origin": {
+                  "key": "469bc55e70ada4022984"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "value_pct_delta_ly"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "card",
+                "type": "card"
+              },
+              {
+                "dimensions": [
+                  "calendar.month_start_date"
+                ],
+                "filters": [],
+                "id": "value_and_value_ly_by_month_start_date",
+                "layout": {
+                  "height": 191,
+                  "width": 672,
+                  "x": 31,
+                  "y": 208
+                },
+                "measures": [
+                  {
+                    "metric": "value"
+                  },
+                  {
+                    "metric": "value_ly"
+                  },
+                  {
+                    "metric": "value_daily_max"
+                  }
+                ],
+                "origin": {
+                  "key": "e859ee4d7c5b10e836d6"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "calendar.month_start_date"
+                    },
+                    "direction": "asc"
+                  }
+                ],
+                "source_type": "lineChart",
+                "type": "line"
+              },
+              {
+                "dimensions": [
+                  "calendar.month_start_date"
+                ],
+                "filters": [],
+                "id": "value_ytd_by_month_start_date",
+                "layout": {
+                  "height": 191,
+                  "width": 527,
+                  "x": 728,
+                  "y": 208
+                },
+                "measures": [
+                  {
+                    "metric": "value_ytd"
+                  }
+                ],
+                "origin": {
+                  "key": "f0143b84500069035233"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "calendar.month_start_date"
+                    },
+                    "direction": "asc"
+                  }
+                ],
+                "source_type": "areaChart",
+                "type": "area"
+              },
+              {
+                "dimensions": [
+                  "product.product",
+                  "product.category"
+                ],
+                "filters": [],
+                "id": "value_by_product_and_category",
+                "layout": {
+                  "height": 290,
+                  "width": 672,
+                  "x": 32,
+                  "y": 416
+                },
+                "measures": [
+                  {
+                    "metric": "value"
+                  }
+                ],
+                "origin": {
+                  "key": "6f9803040a3195450ea1"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "metric": "value"
+                    },
+                    "direction": "desc"
+                  }
+                ],
+                "source_type": "barChart",
+                "type": "bar"
+              },
+              {
+                "dimensions": [
+                  "calendar.date"
+                ],
+                "filters": [],
+                "id": "value_by_date",
+                "layout": {
+                  "height": 290,
+                  "width": 526,
+                  "x": 729,
+                  "y": 416
+                },
+                "measures": [
+                  {
+                    "metric": "value"
+                  }
+                ],
+                "origin": {
+                  "key": "e50725a866c432900b35"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "calendar.date"
+                    },
+                    "direction": "asc"
+                  }
+                ],
+                "source_type": "lineChart",
+                "type": "line"
+              }
+            ]
+          },
+          {
+            "filters": [],
+            "hidden": true,
+            "id": "sales_detail",
+            "name": "Sales Detail",
+            "ordinal": 3,
+            "size": {
+              "height": 720,
+              "width": 1280
+            },
+            "slicers": [
+              {
+                "default": {
+                  "field": "parameter_dimension.parameter_dimension_fields",
+                  "op": "in",
+                  "values": [
+                    {
+                      "op": "literal",
+                      "value": "'Product'[Product]"
+                    },
+                    {
+                      "op": "literal",
+                      "value": "'Customer'[Customer]"
+                    }
+                  ]
+                },
+                "field": "parameter_dimension.parameter_dimension",
+                "id": "parameter_dimension_parameter_dimension",
+                "mode": "multi"
+              },
+              {
+                "default": {
+                  "field": "parameter_measure.parameter_measure_fields",
+                  "op": "in",
+                  "values": [
+                    {
+                      "op": "literal",
+                      "value": "'Sales'[Margin]"
+                    },
+                    {
+                      "op": "literal",
+                      "value": "'Sales'[Sales Qty]"
+                    }
+                  ]
+                },
+                "field": "parameter_measure.parameter_measure",
+                "id": "parameter_measure_parameter_measure",
+                "mode": "multi"
+              }
+            ],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "image",
+                "layout": {
+                  "height": 66,
+                  "width": 66,
+                  "x": 32,
+                  "y": 6
+                },
+                "measures": [],
+                "origin": {
+                  "key": "5019b5b630a0b1096507"
+                },
+                "sort": [],
+                "source_type": "image",
+                "type": "image"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "textbox",
+                "layout": {
+                  "height": 62,
+                  "width": 585,
+                  "x": 106,
+                  "y": 8
+                },
+                "measures": [],
+                "origin": {
+                  "key": "7df3763f63115a096029"
+                },
+                "sort": [],
+                "source_type": "textbox",
+                "text": "MyCompany - Sales Detail",
+                "type": "text"
+              },
+              {
+                "dimensions": [
+                  "calendar.year",
+                  "product.product",
+                  "customer.customer",
+                  "product.product_code"
+                ],
+                "filters": [],
+                "id": "margin_and_sales_qty_by_year_and_product",
+                "layout": {
+                  "height": 612,
+                  "width": 958,
+                  "x": 293,
+                  "y": 90
+                },
+                "measures": [
+                  {
+                    "metric": "margin"
+                  },
+                  {
+                    "metric": "sales_qty"
+                  }
+                ],
+                "origin": {
+                  "key": "3852e5607b224b8ebd1a"
+                },
+                "sort": [
+                  {
+                    "by": {
+                      "field": "parameter_dimension.parameter_dimension"
+                    },
+                    "direction": "asc"
+                  }
+                ],
+                "source_type": "tableEx",
+                "type": "table"
+              },
+              {
+                "dimensions": [
+                  "product.product_code"
+                ],
+                "filters": [],
+                "id": "product_code",
+                "layout": {
+                  "height": 213,
+                  "width": 216,
+                  "x": 20,
+                  "y": 489
+                },
+                "measures": [],
+                "origin": {
+                  "key": "e04b35ccb498a1d0a1ba"
+                },
+                "sort": [],
+                "source_type": "FilterByList507A2DBEC31244C8AAABDE9BA541F723",
+                "type": "other"
+              }
+            ]
+          },
+          {
+            "filters": [],
+            "hidden": false,
+            "id": "kpi",
+            "name": "KPI",
+            "ordinal": 4,
+            "size": {
+              "height": 720,
+              "width": 1280
+            },
+            "slicers": [],
+            "visuals": [
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "image",
+                "layout": {
+                  "height": 66,
+                  "width": 66,
+                  "x": 32,
+                  "y": 6
+                },
+                "measures": [],
+                "origin": {
+                  "key": "54d5a6fb015310d05ab1"
+                },
+                "sort": [],
+                "source_type": "image",
+                "type": "image"
+              },
+              {
+                "dimensions": [],
+                "filters": [],
+                "id": "textbox",
+                "layout": {
+                  "height": 62,
+                  "width": 585,
+                  "x": 106,
+                  "y": 8
+                },
+                "measures": [],
+                "origin": {
+                  "key": "92658440a6c902ba3d82"
+                },
+                "sort": [],
+                "source_type": "textbox",
+                "text": "MyCompany - Margin KPI",
+                "type": "text"
+              },
+              {
+                "dimensions": [
+                  "product.category",
+                  "calendar.year"
+                ],
+                "filters": [],
+                "id": "margin_pct_and_margin_status_by_category_and_year",
+                "layout": {
+                  "height": 280,
+                  "width": 1206,
+                  "x": 39,
+                  "y": 99
+                },
+                "measures": [
+                  {
+                    "metric": "margin_pct"
+                  }
+                ],
+                "origin": {
+                  "key": "4ebf2d5595cb5ae43396"
+                },
+                "sort": [],
+                "source_type": "pivotTable",
+                "type": "matrix"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+

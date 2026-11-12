@@ -1,0 +1,95 @@
+/// One row per order line
+table Orders
+	lineageTag: 6c1a0f1e-0000-4000-8000-000000000001
+
+	/// Revenue after discounts
+	measure Revenue = SUMX ( Orders, Orders[Quantity] * Orders[Unit Price] * ( 1 - Orders[Discount] ) )
+		formatString: \$#,0.00
+		displayFolder: Sales\Core
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000101
+
+	measure 'Order Count' = DISTINCTCOUNTNOBLANK ( Orders[Order ID] )
+		formatString: #,0
+		displayFolder: Sales\Core
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000102
+
+	measure 'Revenue FYTD' = TOTALYTD ( [Revenue], Dates[Date], "06-30" )
+		displayFolder: Sales\Time
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000103
+
+	measure 'Revenue 3M' = CALCULATE ( [Revenue], DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -3, MONTH ) )
+		displayFolder: Sales\Time
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000104
+
+	measure 'Online Revenue' = CALCULATE ( [Revenue], KEEPFILTERS ( Orders[Channel] = "Online" ) )
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000105
+
+	measure 'Revenue per Customer' = DIVIDE ( [Revenue], DISTINCTCOUNT ( Orders[Customer ID] ) )
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000106
+
+	measure 'Revenue Rank' = RANKX ( ALL ( Customers[Name] ), [Revenue] )
+		isHidden
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000107
+
+	column 'Order ID'
+		dataType: int64
+		isKey
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000201
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column 'Customer ID'
+		dataType: int64
+		isHidden
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000202
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000203
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Quantity
+		dataType: int64
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000204
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column 'Unit Price'
+		dataType: decimal
+		displayFolder: Prices
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000205
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column Discount
+		dataType: double
+		displayFolder: Prices
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000206
+		summarizeBy: none
+		sourceColumn: discount
+
+	column Channel
+		dataType: string
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000207
+		summarizeBy: none
+		sourceColumn: channel
+
+	column 'Line Total' = Orders[Quantity] * Orders[Unit Price]
+		dataType: decimal
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000208
+		summarizeBy: sum
+
+	partition Orders = m
+		mode: directQuery
+		source =
+				let
+					Source = Warehouse,
+					Orders = Source{[Schema="sales",Item="order_lines"]}[Data]
+				in
+					Orders

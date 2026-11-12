@@ -1,0 +1,42 @@
+table Customers
+	lineageTag: 6c1a0f1e-0000-4000-8000-000000000002
+
+	column 'Customer ID'
+		dataType: int64
+		isKey
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000301
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column Name
+		dataType: string
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000302
+		summarizeBy: none
+		sourceColumn: name
+
+	column Region
+		dataType: string
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000303
+		summarizeBy: none
+		sourceColumn: region
+
+	column 'Manager Email'
+		dataType: string
+		isHidden
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000304
+		summarizeBy: none
+		sourceColumn: manager_email
+
+	column 'Credit Limit'
+		dataType: decimal
+		lineageTag: 6c1a0f1e-0000-4000-8000-000000000305
+		summarizeBy: none
+		sourceColumn: credit_limit
+
+	partition Customers = m
+		mode: directQuery
+		source =
+				let
+					Source = Value.NativeQuery(Warehouse, "SELECT c.customer_id, c.name, c.region, c.manager_email, c.credit_limit#(lf)FROM crm.customers AS c#(lf)WHERE c.is_test = 0", null, [EnableFolding=true])
+				in
+					Source

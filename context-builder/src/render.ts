@@ -1,15 +1,12 @@
 /** `renderContext`: the built context → every output file (docs/plans/context-builder.md §2). */
 import {
   type Context,
-  type CoverageEntry,
   type CoverageReport,
   compareCodeUnits,
   IR_SPEC_VERSION,
   irSpecUsage,
   renderIrSpec,
-  type SemanticModel,
   selectSections,
-  sortCoverage,
 } from "@s2ac/core";
 import { byteLength, checkBudgets, estimateTokens } from "./budget.ts";
 import {
@@ -47,25 +44,6 @@ export interface RenderInput {
  * path. Pure and deterministic (ADR-6); writes nothing. Throws `BudgetError` when any file is over
  * its profile budget.
  */
-/**
- * Objects the markdown doesn't show yet (docs/plans/context-builder.md §12 step 5), so the gap is
- * visible in the manifest instead of silent. Security and presentation are left out on purpose:
- * they belong to plans 8 and 9.
- */
-function notRendered(model: SemanticModel): CoverageEntry[] {
-  const entry = (type: string, id: string, name: string): CoverageEntry => ({
-    kind: "unsupported",
-    level: "warning",
-    code: "context.not_rendered",
-    object: { type, id, name },
-    message: "not rendered in the markdown context yet; agents won't see it",
-  });
-  return [
-    ...model.calculation_groups.map((g) => entry("calculation_group", g.id, g.name)),
-    ...model.parameters.map((p) => entry("parameter", p.id, p.name)),
-  ];
-}
-
 export function renderContext(input: RenderInput): Map<string, string> {
   const { context, profile } = input;
   const views = context.models.map((m) => new ModelView(m));
@@ -136,13 +114,7 @@ export function renderContext(input: RenderInput): Map<string, string> {
     ...input.manifest,
     profile: profile.id,
     ir_spec: { version: IR_SPEC_VERSION, sections: selectSections(usage).map((s) => s.id) },
-    coverage: input.coverage.map((report) => {
-      const model = context.models.find((m) => m.id === report.source);
-      const extra = model === undefined ? [] : notRendered(model);
-      return extra.length === 0
-        ? report
-        : { ...report, entries: sortCoverage([...report.entries, ...extra]) };
-    }),
+    coverage: input.coverage,
     files: listed,
   });
   const out = new Map(files.map((f) => [f.path, f.text]));

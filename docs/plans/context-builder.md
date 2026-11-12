@@ -296,7 +296,7 @@ interface Profile {
 2. Domain file, `INDEX.md` and glossary.
 3. Budgets, `files[]` in the manifest, profiles.
 4. Worked examples, conflicts and shared entities, variants.
-5. Power BI-only constructs (calculation groups, parameters) get a `context.not_rendered` coverage entry (kind `unsupported`, level `warning`), so the gap is visible in the manifest. Rendering them as a short section in the domain file is a plan 5 task.
+5. Power BI-only constructs (calculation groups, parameters) are rendered as short "Calculation groups" and "Parameters" sections in the domain file (plan 5, 2026-11-12). Until then they got a `context.not_rendered` coverage entry, now removed.
 
 Steps 1–3 are enough for the Metabase end-to-end run with plan 6.
 
