@@ -4,6 +4,7 @@
   "private": true,
   "description": "Desktop app for s2ac: connector forms, plain-English progress, a .zip of the context",
   "scripts": {
+    "tauri": "tauri",
     "engine": "bun build ../cli/src/main.ts --compile --outfile src-tauri/binaries/s2ac-$(rustc --print host-tuple)",
     "dev": "bun run engine && tauri dev",
     "build": "bun run engine && tauri build"

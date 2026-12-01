@@ -1,6 +1,7 @@
 // The desktop shell: writes a temporary config, runs the compiled CLI (the `s2ac` sidecar) with
 // secrets passed only as environment variables, streams its log lines to the window, and zips the
-// output. The pipeline itself is the CLI's `build`, unchanged.
+// output. The pipeline itself is the CLI's `build`, unchanged. Release builds update themselves
+// from the GitHub releases feed (tauri.conf.json `plugins.updater`).
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::collections::HashMap;
@@ -11,9 +12,10 @@ use std::sync::Mutex;
 
 use serde::Deserialize;
 use serde_json::{json, Map};
-use tauri::{AppHandle, Emitter, State};
+use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_shell::process::{CommandChild, CommandEvent};
 use tauri_plugin_shell::ShellExt;
+use tauri_plugin_updater::UpdaterExt;
 use zip::write::SimpleFileOptions;
 
 #[derive(Deserialize)]
@@ -37,6 +39,36 @@ struct Job {
 struct Run {
     dir: Mutex<Option<tempfile::TempDir>>,
     child: Mutex<Option<CommandChild>>,
+}
+
+/// The update found at launch: its version, and whether it is installed (restart to use it).
+#[derive(Default)]
+struct Update(Mutex<Option<serde_json::Value>>);
+
+fn set_update(app: &AppHandle, value: serde_json::Value) {
+    *app.state::<Update>().0.lock().unwrap() = Some(value.clone());
+    let _ = app.emit("update", value);
+}
+
+/// Downloads and installs a newer release, if there is one. Errors (offline, say) are ignored:
+/// the next launch tries again.
+async fn update(app: AppHandle) -> tauri_plugin_updater::Result<()> {
+    let Some(update) = app.updater()?.check().await? else { return Ok(()) };
+    set_update(&app, json!({ "version": update.version, "ready": false }));
+    update.download_and_install(|_, _| {}, || {}).await?;
+    set_update(&app, json!({ "version": update.version, "ready": true }));
+    Ok(())
+}
+
+/// The update state, for a window that loaded after the event was sent.
+#[tauri::command]
+fn update_status(state: State<'_, Update>) -> Option<serde_json::Value> {
+    state.0.lock().unwrap().clone()
+}
+
+#[tauri::command]
+fn restart(app: AppHandle) {
+    app.restart()
 }
 
 fn err(e: impl std::fmt::Display) -> String {
@@ -157,8 +189,26 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(Run::default())
-        .invoke_handler(tauri::generate_handler![run_build, cancel_build, save_zip])
+        .manage(Update::default())
+        .setup(|app| {
+            // ponytail: dev builds don't update themselves (they'd replace a debug binary).
+            if !cfg!(debug_assertions) {
+                let handle = app.handle().clone();
+                tauri::async_runtime::spawn(async move {
+                    let _ = update(handle).await;
+                });
+            }
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            run_build,
+            cancel_build,
+            save_zip,
+            update_status,
+            restart
+        ])
         .run(tauri::generate_context!())
         .expect("error while running the app");
 }

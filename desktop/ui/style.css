@@ -491,3 +491,17 @@ pre {
   max-height: 320px;
   overflow: auto;
 }
+.update {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.update button {
+  margin-top: 6px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--rail-text);
+  border-radius: 8px;
+  padding: 6px;
+}

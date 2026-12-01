@@ -11,6 +11,7 @@ const state = {
   selected: null,
   run: null, // { status: running|ok|failed|cancelled, lines: [], raw: [], summary }
   error: null,
+  update: null, // { version, ready }: a newer release found at launch
 };
 let nextUid = 1;
 
@@ -184,6 +185,7 @@ function renderRail() {
     </ul>
     <button class="add" data-action="picker" ${busy ? "disabled" : ""}>+ Add a source</button>
     <div class="spacer"></div>
+    ${updateNote(busy)}
     ${state.error ? `<p class="rail-error">${esc(state.error)}</p>` : ""}
     <button class="primary" data-action="execute" ${busy ? "disabled" : ""}>${busy ? "Running…" : "Execute"}</button>
     <p class="privacy">Credentials stay in memory on this computer and are sent only to your own BI server.</p>`;
@@ -200,6 +202,16 @@ function renderRail() {
     render();
   };
   rail.querySelector('[data-action="execute"]').onclick = execute;
+  const restart = rail.querySelector('[data-action="restart"]');
+  if (restart) restart.onclick = () => invoke("restart");
+}
+
+function updateNote(busy) {
+  const u = state.update;
+  if (!u) return "";
+  if (!u.ready) return `<p class="update">Downloading version ${esc(u.version)}…</p>`;
+  return `<p class="update">Version ${esc(u.version)} is installed.
+    <button data-action="restart" ${busy ? "disabled" : ""}>Restart to use it</button></p>`;
 }
 
 function pickerView() {
@@ -387,5 +399,11 @@ await listen("build-log", (event) => {
   main.querySelector(".log").innerHTML = logItems(state.run);
   main.querySelector("details pre").textContent = state.run.raw.join("\n");
 });
+
+await listen("update", (event) => {
+  state.update = event.payload;
+  renderRail();
+});
+state.update = await invoke("update_status");
 
 render();
