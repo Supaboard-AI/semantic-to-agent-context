@@ -1,0 +1,14 @@
+{
+  "name": "@s2ac/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop app for s2ac: connector forms, plain-English progress, a .zip of the context",
+  "scripts": {
+    "engine": "bun build ../cli/src/main.ts --compile --outfile src-tauri/binaries/s2ac-$(rustc --print host-tuple)",
+    "dev": "bun run engine && tauri dev",
+    "build": "bun run engine && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

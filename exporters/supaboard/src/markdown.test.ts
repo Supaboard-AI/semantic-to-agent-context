@@ -101,3 +101,16 @@ test("a single section over the limit stops the build", () => {
     "alone is over Supaboard's knowledge-file limit",
   );
 });
+
+test("the security part follows the known gaps", () => {
+  const text =
+    renderMarkdown(sampleFiles(), "T", { gaps: "Gaps.", security: "Roles." }).get(MARKDOWN_FILE) ??
+    "";
+  expect(
+    text
+      .split("\n")
+      .filter((l) => /^# /.test(l))
+      .slice(0, 4),
+  ).toEqual(["# T", "# Overview", "# Known gaps", "# Security"]);
+  expect(text).toContain("# Security\n\n<!-- file: (generated) security -->\n\nRoles.");
+});

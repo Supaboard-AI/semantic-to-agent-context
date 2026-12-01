@@ -13,3 +13,7 @@ coverage/
 /s2ac.config.yaml
 # Benchmark run output (docs/plans/benchmark.md §5)
 /benchmark/results/
+# Desktop app build output (README "Desktop app")
+/desktop/src-tauri/target/
+/desktop/src-tauri/binaries/
+/desktop/src-tauri/gen/

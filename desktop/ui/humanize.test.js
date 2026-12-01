@@ -1,0 +1,44 @@
+import { expect, test } from "bun:test";
+import { humanize } from "./humanize.js";
+
+const ctx = () => ({
+  summary: { sources: [], gaps: 0 },
+  label: (_id, key) => ({ pat_secret: "Token secret", url: "Site address" })[key] ?? key,
+  source: (i) => (i === 0 ? { id: "tableau", name: "Tableau (tableau)" } : undefined),
+});
+const run = (lines) => {
+  const c = ctx();
+  return { out: lines.map((l) => humanize(l, c)), summary: c.summary };
+};
+
+test("a successful run, as the engine prints it", () => {
+  const { out, summary } = run([
+    "config s2ac.config.json: 1 source(s), profile default",
+    'source "sales" (tableau, files): extracting',
+    "  sales: reading 2 files",
+    'source "sales": 4 dataset(s), 11 metric(s), 0 verified quer(ies) in 0.0 s',
+    'coverage "sales": 1 blocker, 1 partial, 3 unmapped, 3 note, 2 skipped (details in manifest.json)',
+    "rendered 19 file(s), 46.8 KB (profile default)",
+    "wrote out (1 source(s), 11 metric(s))",
+  ]);
+  expect(out.map((l) => l?.kind)).toEqual(["info", "step", "detail", "ok", "warn", "info", "ok"]);
+  expect(out[3]?.text).toBe("sales: found 4 tables and 11 metrics (0 s)");
+  expect(summary).toEqual({ sources: [{ id: "sales", tables: 4, metrics: 11 }], gaps: 5 });
+});
+
+test("failures become plain sentences", () => {
+  const { out } = run([
+    'error: source "tableau": credential "pat_secret" is not configured; add `credentials: { pat_secret: { env: VARIABLE } }`',
+    "error: POST https://x.online.tableau.com/api/3.21/auth/signin → 401 Unauthorized",
+    "/tmp/s2ac.config.json: invalid config",
+    "  sources[0].url: must use https (plain http is allowed only for localhost)",
+    "error: Unable to connect. Is the computer able to access the url?",
+  ]);
+  expect(out[0]).toEqual({ kind: "error", text: 'tableau: the "Token secret" field is empty.' });
+  expect(out[1]?.text).toContain("refused the credentials (error 401)");
+  expect(out[2]).toBeNull();
+  expect(out[3]?.text).toBe(
+    'Tableau (tableau): "Site address" must use https (plain http is allowed only for localhost).',
+  );
+  expect(out[4]?.text).toContain("Couldn't reach the server");
+});

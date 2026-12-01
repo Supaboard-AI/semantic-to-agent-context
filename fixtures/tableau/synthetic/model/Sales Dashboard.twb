@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- Hand-written: a workbook on the published Sales data source, plus an embedded copy of it. -->
+<workbook original-version='18.1' source-build='2024.2.0 (20242.24.0613.0835)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Top N' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='10'>
+        <calculation class='tableau' formula='10' />
+        <range granularity='1' max='50' min='1' />
+      </column>
+    </datasource>
+    <datasource caption='Sales' inline='true' name='sqlproxy.1x2y3z' version='18.1'>
+      <repository-location derived-from='https://tableau.example.com/datasources/Sales?rev=1.0' id='Sales' path='/datasources' revision='1.0' />
+      <connection channel='https' class='sqlproxy' dbname='Sales' port='443' server='tableau.example.com' username=''>
+        <relation name='sqlproxy' table='[sqlproxy]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Region' datatype='string' name='[region]' role='dimension' type='nominal' />
+      <column caption='Sales' datatype='real' name='[sales]' role='measure' type='quantitative' />
+      <column caption='Average Discount' datatype='real' default-format='p0%' name='[Calculation_9001]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='AVG([discount])' />
+      </column>
+      <column caption='Top N Customers' datatype='boolean' name='[Calculation_9002]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='RANK(SUM([sales])) &lt;= [Parameters].[Parameter 1]' />
+      </column>
+    </datasource>
+    <datasource caption='Sales (orders copy)' inline='true' name='federated.0q9w8e' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='warehouse.example.com' name='postgres.4d5e6f'>
+            <connection class='postgres' dbname='analytics' port='5432' schema='public' server='warehouse.example.com' username='someone' />
+          </named-connection>
+        </named-connections>
+      </connection>
+      <column caption='Order Count' datatype='integer' name='[Calculation_9100]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNTD([order_id])' />
+      </column>
+      <object-graph>
+        <objects>
+          <object caption='Orders' id='orders_AAAA'>
+            <properties context=''>
+              <relation connection='postgres.4d5e6f' name='orders' table='[public].[orders]' type='table' />
+            </properties>
+          </object>
+          <object caption='Customers' id='customers_BBBB'>
+            <properties context=''>
+              <relation connection='postgres.4d5e6f' name='customers' table='[public].[customers]' type='table' />
+            </properties>
+          </object>
+          <object caption='Products' id='products_CCCC'>
+            <properties context=''>
+              <relation join='left' type='join'>
+                <clause type='join'>
+                  <expression op='='>
+                    <expression op='[products].[category_id]' />
+                    <expression op='[categories].[category_id]' />
+                  </expression>
+                </clause>
+                <relation connection='postgres.4d5e6f' name='products' table='[public].[products]' type='table' />
+                <relation connection='postgres.4d5e6f' name='categories' table='[public].[categories]' type='table' />
+              </relation>
+            </properties>
+          </object>
+          <object caption='Returns' id='returns_DDDD'>
+            <properties context=''>
+              <relation connection='postgres.4d5e6f' name='Returns' type='text'>SELECT order_id, returned_at FROM public.returns WHERE status = &apos;approved&apos;</relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sales by Region'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Sales by region</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sales' name='sqlproxy.1x2y3z' />
+          </datasources>
+          <filter class='categorical' column='[sqlproxy.1x2y3z].[none:region:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:region:nk]' member='&quot;East&quot;' />
+              <groupfilter function='member' level='[none:region:nk]' member='&quot;West&quot;' />
+            </groupfilter>
+          </filter>
+          <sort class='computed' column='[sqlproxy.1x2y3z].[none:region:nk]' direction='DESC' using='[sqlproxy.1x2y3z].[sum:sales:qk]' />
+          <aggregation value='true' />
+        </view>
+        <panes>
+          <pane>
+            <mark class='Bar' />
+          </pane>
+        </panes>
+        <rows>[sqlproxy.1x2y3z].[none:region:nk]</rows>
+        <cols>[sqlproxy.1x2y3z].[sum:sales:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Monthly Sales'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sales' name='sqlproxy.1x2y3z' />
+          </datasources>
+          <filter class='quantitative' column='[sqlproxy.1x2y3z].[none:order_date:qk]' included-values='in-range'>
+            <min>#2025-01-01#</min>
+            <max>#2025-12-31#</max>
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <panes>
+          <pane>
+            <mark class='Line' />
+          </pane>
+        </panes>
+        <rows>([sqlproxy.1x2y3z].[sum:sales:qk] / [sqlproxy.1x2y3z].[usr:Calculation_1368249927221915648:qk])</rows>
+        <cols>[sqlproxy.1x2y3z].[tmn:order_date:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Customer Table'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sales' name='sqlproxy.1x2y3z' />
+          </datasources>
+          <filter class='categorical' column='[sqlproxy.1x2y3z].[none:Calculation_9002:nk]'>
+            <groupfilter function='member' level='[none:Calculation_9002:nk]' member='true' />
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <panes>
+          <pane>
+            <mark class='Text' />
+            <encodings>
+              <text column='[sqlproxy.1x2y3z].[usr:Calculation_5124663402081279002:qk]' />
+              <text column='[sqlproxy.1x2y3z].[usr:Calculation_9001:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([sqlproxy.1x2y3z].[none:customer_name:nk] / [sqlproxy.1x2y3z].[none:segment:nk])</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name='Sales Map'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sales' name='sqlproxy.1x2y3z' />
+          </datasources>
+          <aggregation value='true' />
+        </view>
+        <panes>
+          <pane>
+            <mark class='Multipolygon' />
+            <encodings>
+              <color column='[sqlproxy.1x2y3z].[sum:profit:qk]' />
+              <lod column='[sqlproxy.1x2y3z].[none:region:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[sqlproxy.1x2y3z].[Latitude (generated)]</rows>
+        <cols>[sqlproxy.1x2y3z].[Longitude (generated)]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Scratch'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sales (orders copy)' name='federated.0q9w8e' />
+          </datasources>
+          <aggregation value='true' />
+        </view>
+        <panes>
+          <pane>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.0q9w8e].[usr:Calculation_9100:qk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Sales Overview'>
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='10000' id='2' type-v2='text' w='70000' x='0' y='0'>
+            <formatted-text>
+              <run>Sales overview: orders placed in 2025.</run>
+            </formatted-text>
+          </zone>
+          <zone h='10000' id='3' mode='checkdropdown' name='Sales by Region' param='[sqlproxy.1x2y3z].[none:region:nk]' type-v2='filter' w='15000' x='70000' y='0' />
+          <zone h='10000' id='4' name='Customer Table' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='15000' x='85000' y='0' />
+          <zone h='45000' id='5' name='Sales by Region' w='50000' x='0' y='10000' />
+          <zone h='45000' id='6' name='Monthly Sales' w='50000' x='50000' y='10000' />
+          <zone h='45000' id='7' name='Customer Table' w='50000' x='0' y='55000' />
+          <zone h='45000' id='8' name='Sales Map' w='50000' x='50000' y='55000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class='dashboard' maximized='true' name='Sales Overview' />
+    <window class='worksheet' hidden='true' name='Sales by Region' />
+    <window class='worksheet' hidden='true' name='Monthly Sales' />
+    <window class='worksheet' hidden='true' name='Customer Table' />
+    <window class='worksheet' hidden='true' name='Sales Map' />
+    <window class='worksheet' hidden='true' name='Scratch' />
+  </windows>
+</workbook>

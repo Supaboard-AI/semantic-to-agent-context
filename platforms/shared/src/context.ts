@@ -41,6 +41,7 @@ export function createDriverContext(options: DriverContextOptions = {}): KitDriv
     fetch: (input, init) => httpFetch(input, init),
     log,
     readFile: (path) => Bun.file(path).text(),
+    readBytes: (path) => Bun.file(path).bytes(),
     listFiles: async (dir) => {
       const entries = await readdir(dir, { recursive: true, withFileTypes: true });
       return entries

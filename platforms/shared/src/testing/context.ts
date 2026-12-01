@@ -6,12 +6,18 @@ import { type HttpOptions, toRequest } from "../http.ts";
 
 /** A saved response, or a function that builds one from the request. */
 export type SavedResponse =
-  | { status?: number; headers?: Record<string, string>; json?: unknown; text?: string }
+  | {
+      status?: number;
+      headers?: Record<string, string>;
+      json?: unknown;
+      text?: string;
+      bytes?: Uint8Array;
+    }
   | ((request: Request) => Response | Promise<Response>);
 
 export interface FakeContextOptions {
   /** In-memory files by absolute `/`-separated path. Ignored by `fixtureContext`. */
-  files?: Record<string, string>;
+  files?: Record<string, string | Uint8Array>;
   /**
    * Saved responses by `"METHOD url"`, e.g. `"GET https://bi.example/api/card"`. A request with a
    * body falls back to `"METHOD url body:<hash>"` (see `bodyKey`).
@@ -35,9 +41,14 @@ export function fakeContext(options: FakeContextOptions = {}): FakeDriverContext
   return {
     ...base,
     readFile: async (path) => {
-      const text = files[path];
-      if (text === undefined) throw new Error(`ENOENT: no such file in the fake context: ${path}`);
-      return text;
+      const file = files[path];
+      if (file === undefined) throw new Error(`ENOENT: no such file in the fake context: ${path}`);
+      return typeof file === "string" ? file : new TextDecoder().decode(file);
+    },
+    readBytes: async (path) => {
+      const file = files[path];
+      if (file === undefined) throw new Error(`ENOENT: no such file in the fake context: ${path}`);
+      return typeof file === "string" ? new TextEncoder().encode(file) : file;
     },
     listFiles: async (dir) => {
       const prefix = dir.endsWith("/") ? dir : `${dir}/`;
@@ -69,7 +80,7 @@ function offline(options: FakeContextOptions): FakeDriverContext {
     if (saved === undefined) throw new Error(`offline: no saved response for ${key}`);
     if (typeof saved === "function") return saved(request);
     const headers = new Headers(saved.headers);
-    let body: string | null = saved.text ?? null;
+    let body: string | Uint8Array | null = saved.bytes ?? saved.text ?? null;
     if (saved.json !== undefined) {
       body = JSON.stringify(saved.json);
       if (!headers.has("content-type")) headers.set("content-type", "application/json");

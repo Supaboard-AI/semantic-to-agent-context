@@ -21,6 +21,7 @@ import {
   MARKDOWN_FILE,
   renderDashboardPrompts,
   renderMarkdown,
+  securityReport,
 } from "@s2ac/exporter-supaboard";
 import { createDriverContext, type KitDriverContext } from "@s2ac/platforms-shared";
 import { CONFIG_FILENAMES, type Config, findConfigFile, loadConfig } from "../config.ts";
@@ -117,7 +118,7 @@ export async function build(options: BuildOptions, io: Io): Promise<number> {
     const handoff = renderMarkdown(
       files,
       `Business context: ${context.models.map((m) => m.name).join(", ")}`,
-      { gaps: knownGaps(context.models, coverage) },
+      { gaps: knownGaps(context.models, coverage), security: securityReport(context.models) },
     );
     for (const [name, text] of handoff) {
       files.set(name, text);

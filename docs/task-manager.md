@@ -27,9 +27,10 @@ The single checklist for every plan in [plans/](./plans), based on [architecture
 | 8 | [supaboard](#8-supaboard-planssupaboardmd) | 🟡 In progress | 2, 3, 7 | v0 | [plans/supaboard.md](./plans/supaboard.md); **the hand-off is one markdown file, `supaboard-context.md`; no direct Supaboard connection** (2026-11-06; the bundle and `s2ac load` were removed). Known gaps and size limits done 2026-11-07. Next: the security report (plan 5's roles, RLS and OLS are in since 2026-11-12) |
 | 9 | [dashboard-prompt-spec](#9-dashboard-prompt-spec-plansdashboard-prompt-specmd) | 🟡 In progress | 4, 8 | v1 | [plans/dashboard-prompt-spec.md](./plans/dashboard-prompt-spec.md); spec 1.0 and renderer built 2026-11-07. Next: a trial run in Supaboard (needs your workspace) |
 | 10 | [benchmark](#10-benchmark-plansbenchmarkmd) | 🟡 In progress | 6, 7 | v0 | [plans/benchmark.md](./plans/benchmark.md); harness and 41 Metabase questions built 2026-10-23. Next: the first paid run |
-| 11 | [platforms: Tableau](#11-platforms-tableau) | ⬜ Todo | 4 | v1 | |
+| 11 | [platforms: Tableau](#11-platforms-tableau) | 🟡 In progress | 4 | v1 | [plans/platforms.md §11](./plans/platforms.md#11-tableau-item-11); files and API built and tested on a hand-written sample 2026-11-12. Left: a live check against a Tableau site, a redistributable Superstore, Pulse |
 | 12 | [platforms: Looker](#12-platforms-looker) | ⬜ Todo | 4 | v1 | |
 | 13 | [exporters: Ossie and ktx](#13-exporters-ossie-and-ktx-plansexportersmd) | ⬜ Todo | 2 | v2 | |
+| 14 | [desktop app](#14-desktop-app) | 🟡 In progress | 5, 6, 8, 11 | v1 | Tauri app around `s2ac build` (README "Desktop app"); built 2026-12-01. Left: a click-through of the native window, installers per OS |
 
 ---
 
@@ -166,7 +167,7 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 - [x] Remove the bundle, `bindings.yaml` and `s2ac load` (2026-11-06; no direct Supaboard connection)
 - [x] Known gaps part in `supaboard-context.md`: migration blockers (unbound and BI-only datasets, Import mode, unreachable metrics, coverage gaps), 2026-11-07
 - [x] Size limit: Supaboard's knowledge caps (1 MB, 500 chunks); a too-big context becomes `supaboard-context/` with one file per topic and an `INDEX.md` (2026-11-07)
-- [ ] Security report (ADR-13); the Power BI driver's roles, RLS and OLS are in (plan 5, 2026-11-12)
+- [x] Security part in `supaboard-context.md` (ADR-13, `security.ts`): suggested `denied_tables`/`denied_columns` from OLS, scope notes for fixed row filters, a manual checklist for user-dependent ones; role names only (2026-11-12)
 
 ## 9. dashboard-prompt-spec (`plans/dashboard-prompt-spec.md`)
 - [x] Write `plans/dashboard-prompt-spec.md`, defining all five sections (header, grounding, widgets, manual steps, done-when), with an example (2026-11-07; one prompt per report, one tab per page)
@@ -191,17 +192,19 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 - [ ] Review the IR spec with the results and tighten unclear sections (moved from plan 3; bump the `IR_SPEC_VERSION` revision)
 
 ## 11. platforms: Tableau
-- [ ] Tableau calculation parser (hand-written; LOD, table calcs → `opaque`)
-- [ ] Map `FIXED` LODs as `in_context{remove_filters}` around `at_grain{fixed}`, since `FIXED` ignores dimension filters that aren't context filters (see the IR spec, `at_grain`)
-- [ ] Metadata API (GraphQL): datasources, fields, calcs, lineage, certifications; detect partial results
-- [ ] `.tdsx` download and XML parse: relationships, joins, parameters
-- [ ] Deduplicate embedded datasources
-- [ ] Custom SQL → `native_query`
-- [ ] Data sources and bindings, security (user filters)
-- [ ] `extractPresentation`: workbooks, dashboards, worksheets
+[plans/platforms.md §11](./plans/platforms.md#11-tableau-item-11). Built 2026-11-12 and tested on a hand-written sample (`fixtures/tableau/synthetic`).
+- [x] Tableau calculation parser (hand-written; LOD, table calcs → `opaque`)
+- [x] Map `FIXED` LODs as `in_context{remove_filters}` around `at_grain{fixed}`, since `FIXED` ignores dimension filters that aren't context filters (see the IR spec, `at_grain`)
+- [x] Metadata API (GraphQL): certifications, descriptions (inherited too), project, usage, user references; partial results (`errors[]` in a 200) → `metadata_partial`. Fields, calcs and relationships come from the XML, which has everything the Metadata API has and more
+- [x] `.tdsx` download and XML parse: relationships, joins, parameters (`.twbx` too; zips read without a new dependency, `readBytes` added to the kit)
+- [x] Deduplicate embedded datasources (`sqlproxy` references and direct-connect copies; their workbook-local calcs join the published source)
+- [x] Custom SQL → `native_query`
+- [x] Data sources and bindings, security (user filters → an "All users" role with dynamic row filters)
+- [x] `extractPresentation`: workbooks, dashboards, worksheets
+- [ ] Confirm the REST and Metadata API shapes on a real Tableau Cloud or Server site (PAT sign-in, downloads, the GraphQL query), and the unverified XML details (`unique-key` on relationship end points, zone units)
 - [ ] Optional: Pulse metric definitions
 - [ ] Find a redistributable Superstore (`.tdsx`/`.twbx`) or other Tableau sample, record its license, add it under `fixtures/tableau/`
-- [ ] Saved-sample tests on Superstore
+- [x] Saved-sample tests on a hand-written Superstore-like sample (`fixtures/tableau/synthetic`); repeat on Superstore once it is found
 
 ## 12. platforms: Looker
 - [ ] LookML repo parse: views, explores, joins, measures; resolve `extends` and refinements
@@ -217,3 +220,15 @@ Package: `platforms/shared`. It holds only shared helpers; the contracts are in 
 - [ ] Validate against the Ossie JSON schema
 - [ ] ktx semantic YAML and wiki export
 - [ ] Consider contributing Power BI, Tableau and Metabase → Ossie converters upstream
+
+## 14. Desktop app
+Tauri 2 app in `desktop/` wrapping the CLI as a sidecar (`bun build --compile`). The benchmark is left out.
+- [x] Connector cards for Metabase, Power BI and Tableau: setup guide on the left, form on the right, files or server where both exist (`desktop/ui/connectors.js`)
+- [x] Several sources per run; the output is always the context folder (`default` profile, decided 2026-12-01)
+- [x] Run: a temporary JSON config, secrets only as environment variables, log lines streamed to the window, cancel (`desktop/src-tauri/src/main.rs`)
+- [x] Plain-English progress and errors from the engine's lines (`desktop/ui/humanize.js`, with `humanize.test.js`), raw lines under "Technical details"
+- [x] Save the output as a `.zip`
+- [x] Live test against a local Metabase v0.65.3.4 in Docker (2026-12-01): `cargo test -- --ignored` in `desktop/src-tauri` runs the app's config → engine → zip path (needs `METABASE_URL`/`METABASE_API_KEY`). It found free-text list fields (FEEDBACK.BODY) blowing the entity budget; fixed in the Metabase driver (`values_free_text`)
+- [x] The real UI against the local Metabase (2026-12-01), in a browser with a bridge that does what `main.rs` does (same config, the compiled engine, secrets in env only): empty key caught before running, wrong key → the 401 message with the form kept, a full run → summary and a saved zip (26 files, no key in the zip or config), cancel mid-run. Fixed: the run view re-rendered on every log line, swapping the Cancel button under the pointer and closing "Technical details"; now only the log updates
+- [ ] Click through the native window once (macOS automation isn't available to the agent): only the Tauri glue is left (`invoke`, the `build-log` event, the native save dialog)
+- [ ] Installers for macOS, Windows and Linux in CI (engine per target with `bun build --compile --target`), code signing

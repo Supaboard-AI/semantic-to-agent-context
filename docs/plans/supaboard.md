@@ -9,7 +9,7 @@ The goal is a Supaboard agent that answers with our context. We don't call Supab
 ## 1. `supaboard-context.md`
 
 Written by `s2ac build` with `profile: supaboard`, next to the context tree (`markdown.ts`, `renderMarkdown`).
-- **Order:** title and reading rules, then one part per kind: Overview (`INDEX.md`), Known gaps, Domains, Glossary, Metrics, Tables, Worked examples, How to read the metric IR (`ir-spec.md`). Within a part, files are sorted by path.
+- **Order:** title and reading rules, then one part per kind: Overview (`INDEX.md`), Known gaps, Security, Domains, Glossary, Metrics, Tables, Worked examples, How to read the metric IR (`ir-spec.md`). Within a part, files are sorted by path.
 - **Known gaps** (`gaps.ts`, `knownGaps`): per source, what the agent can't answer or where numbers may differ:
   - datasets with no warehouse table (`unbound` or `bi_only`, unless a query defines them);
   - data sources in Import or Extract mode;
@@ -17,6 +17,13 @@ Written by `s2ac build` with `profile: supaboard`, next to the context tree (`ma
   - coverage entries of kind `blocker`, `unmapped`, `partial`, `permission` or `unsupported`.
 
   This is generated text marked `<!-- file: (generated) known gaps -->`, and the part is left out when there are no gaps.
+- **Security** (`security.ts`, `securityReport`; ADR-13): per source with roles, since Supaboard has `denied_tables` / `denied_columns` and agent `access_users` but no row-level security:
+  - the role names and model permissions (members are never in the model);
+  - suggested `denied_tables` / `denied_columns` from object permissions with `access: "none"`, with the warehouse location when the binding knows it;
+  - scope notes for fixed row filters (an agent of its own for the role's members, scoped to those rows);
+  - a manual checklist for row filters with `dynamic: true` (`USERPRINCIPALNAME()`, `current_user`).
+
+  Filters are shown as the source's text (DAX), or the IR predicate when there is none; e-mail addresses in them are masked. Marked `<!-- file: (generated) security -->`; left out when no source has roles (Metabase OSS has no RLS).
 - **Shape:** each file starts with `<!-- file: <path> -->`, and its headings move down one level (outside code fences), so only the title and the part names are top-level. Links keep only their text. A file name in the text means the section marked with that name, as the preamble says.
 - **Source of truth:** it reshapes the context builder's files, so it can't drift from the tree. The `supaboard` profile's per-file budgets (ADR-14) still apply to each part.
 - **Size limits** (`limits.ts`): a Supaboard knowledge file holds at most 1,000,000 bytes of text and 500 chunks (backend `95c6cd87`: `src/agents/services.go` `maxKnowledgeText`; mem1 `ingest/pipeline.ts` `MAX_BYTES` and `MAX_CHUNKS`).
@@ -35,13 +42,13 @@ Dashboards are handed over separately, as one prompt per BI report (`dashboards/
 ## 2. Tests
 
 - Golden file for the Metabase sample: `exporters/supaboard/test/metabase-sample.context.md` (58 chunks).
-- `gaps.test.ts`, `limits.test.ts` (chunk counts taken from mem1), and the topic-file split under tiny limits (`markdown.test.ts`).
+- `gaps.test.ts`, `security.test.ts` (the Power BI synthetic fixture's OLS and `USERPRINCIPALNAME()` role, and `salesModel()`), `limits.test.ts` (chunk counts taken from mem1), and the topic-file split under tiny limits (`markdown.test.ts`).
 - Every file of the tree appears exactly once, in reading order; only the title and part names are top-level headings; no links are left; headings inside code fences are untouched.
 - `s2ac build` with the `supaboard` profile writes it (`cli/src/commands/build.test.ts`).
 
 ## 3. Open
 
-- **Security report** (ADR-13): roles, row filters and object permissions as a checklist. Needs the Power BI driver's security extraction (plan 5); Metabase OSS has no RLS.
+- Revisit the Security part when Supaboard ships attribute-based row-level security (ADR-13): dynamic filters could then map to policies instead of a checklist.
 
 ## 4. Removed (2026-11-06)
 

@@ -29,5 +29,6 @@ fixtures/<platform>/<sample>/
 |---|---|---|
 | power-bi | [sales-pbip](./power-bi/sales-pbip/SOURCE.md) | TMDL, 29 measures, calculation groups, field parameters, RLS roles, M expressions, `report.json` |
 | power-bi | [bank-churn-directlake](./power-bi/bank-churn-directlake/SOURCE.md) | Direct Lake over OneLake, one table, 4 measures, report |
+| tableau | [synthetic](./tableau/synthetic/SOURCE.md) | Hand-written `.tds`/`.twb` (and zipped `.tdsx`/`.twbx`): relationships, a physical join, custom SQL, LODs, table calcs, parameters, a user filter, a dashboard |
 
-Still to collect: Metabase API captures from its sample database (item 6) and Tableau Superstore (item 11). See [docs/task-manager.md](../docs/task-manager.md).
+Still to collect: a redistributable Tableau Superstore (item 11). See [docs/task-manager.md](../docs/task-manager.md).

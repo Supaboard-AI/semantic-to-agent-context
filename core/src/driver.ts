@@ -32,6 +32,8 @@ export interface DriverContext {
   secret(ref: CredentialRef): string | undefined;
   fetch(input: string | URL | Request, init?: RequestInit): Promise<Response>;
   readFile(path: string): Promise<string>;
+  /** The file's raw bytes, for packaged inputs such as zip archives (`.twbx`). */
+  readBytes(path: string): Promise<Uint8Array>;
   /**
    * Optional progress line for the user (stderr). Never pass secrets, response bodies or
    * personal data.

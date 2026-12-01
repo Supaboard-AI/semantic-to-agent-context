@@ -12,19 +12,20 @@ import { fits, type Limits, SUPABOARD_LIMITS } from "./limits.ts";
 
 export const MARKDOWN_FILE = "supaboard-context.md";
 export const MARKDOWN_DIR = "supaboard-context";
-const GAPS_MARKER = "(generated) known gaps";
 
 /** Parts in reading order: what to read first, then reference material. */
-const PARTS: Array<{ kind: string; title: string; slug: string }> = [
-  { kind: "index", title: "Overview", slug: "overview" },
-  { kind: "gaps", title: "Known gaps", slug: "known-gaps" },
-  { kind: "domain", title: "Domains", slug: "domains" },
-  { kind: "glossary", title: "Glossary", slug: "glossary" },
-  { kind: "metric", title: "Metrics", slug: "metrics" },
-  { kind: "entity", title: "Tables", slug: "tables" },
-  { kind: "example", title: "Worked examples", slug: "examples" },
-  { kind: "ir_spec", title: "How to read the metric IR", slug: "ir-spec" },
-];
+const PARTS: Array<{ kind: string; title: string; slug: string; generated?: "gaps" | "security" }> =
+  [
+    { kind: "index", title: "Overview", slug: "overview" },
+    { kind: "gaps", title: "Known gaps", slug: "known-gaps", generated: "gaps" },
+    { kind: "security", title: "Security", slug: "security", generated: "security" },
+    { kind: "domain", title: "Domains", slug: "domains" },
+    { kind: "glossary", title: "Glossary", slug: "glossary" },
+    { kind: "metric", title: "Metrics", slug: "metrics" },
+    { kind: "entity", title: "Tables", slug: "tables" },
+    { kind: "example", title: "Worked examples", slug: "examples" },
+    { kind: "ir_spec", title: "How to read the metric IR", slug: "ir-spec" },
+  ];
 
 const RULES = [
   "- Each section starts with an HTML comment naming the file it came from. A mention of a file name, such as `ir-spec.md` or `metrics/<source>/<metric>.md`, means the section with that name.",
@@ -34,6 +35,8 @@ const RULES = [
 export interface MarkdownOptions {
   /** Body of the "Known gaps" part (`knownGaps`); omitted when undefined. */
   gaps?: string | undefined;
+  /** Body of the "Security" part (`securityReport`); omitted when undefined. */
+  security?: string | undefined;
   /** What one output file may hold; defaults to Supaboard's knowledge-file caps. */
   limits?: Limits;
 }
@@ -60,10 +63,10 @@ export function renderMarkdown(
   const parts = PARTS.map((part) => ({
     ...part,
     sections:
-      part.kind === "gaps"
-        ? options.gaps === undefined
+      part.generated !== undefined
+        ? options[part.generated] === undefined
           ? []
-          : [section(GAPS_MARKER, options.gaps)]
+          : [section(`(generated) ${part.title.toLowerCase()}`, options[part.generated] ?? "")]
         : manifest.files
             .filter((f) => f.kind === part.kind)
             .map((f) => f.path)

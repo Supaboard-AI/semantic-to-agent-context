@@ -39,6 +39,21 @@ bun run s2ac --help
 
 Once published, the CLI will run with `bunx semantic-to-agent-context`.
 
+## Desktop app
+
+`desktop/` is a Tauri app for people who don't use a terminal. Pick Metabase, Power BI or Tableau, fill in the connection form (a setup guide sits beside it), press **Execute**, follow the progress in plain English, and save the result as a `.zip`. Several sources can go into one run; the output is always the context folder (the `default` profile).
+
+It runs the same `s2ac build`: the CLI is compiled into one binary (`bun build --compile`) and shipped as a Tauri sidecar. Credentials are passed to it only as environment variables, so they are never written to disk; the config it gets is a temporary file in a folder that is deleted on the next run. The benchmark is not part of the app.
+
+Needs Rust (stable) on top of Bun.
+
+```sh
+bun run desktop                     # dev: compiles the engine, then `tauri dev`
+bun --cwd desktop run build         # an unsigned installer for this machine
+```
+
+Files: `desktop/ui` (`connectors.js` holds each connector's fields and guide; `humanize.js` turns engine lines into sentences) and `desktop/src-tauri/src/main.rs` (`run_build`, `cancel_build`, `save_zip`).
+
 ## Development
 
 ```sh
@@ -65,6 +80,7 @@ bun run ci                 # typecheck, lint, tests and the determinism check, a
 | `context-builder/` | `@s2ac/context-builder` | Markdown context, token budgets, `ir-spec.md`, `manifest.json` |
 | `exporters/supaboard/` | `@s2ac/exporter-supaboard` | Supaboard hand-off (`supaboard-context.md`) and dashboard prompts |
 | `cli/` | `semantic-to-agent-context` | The `s2ac` command: config loading and the build pipeline |
+| `desktop/` | `@s2ac/desktop` | Tauri desktop app around the CLI (connector forms, plain-English progress, `.zip` output) |
 | `fixtures/` | | Saved sample inputs for offline tests (see [fixtures/README.md](./fixtures/README.md)) |
 | `docs/` | | Research, architecture decisions and plans (start with [docs/README.md](./docs/README.md)) |
 

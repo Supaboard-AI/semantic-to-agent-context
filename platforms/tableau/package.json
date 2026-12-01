@@ -1,0 +1,14 @@
+{
+  "name": "@s2ac/tableau",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tableau driver, including the calculation parser",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@s2ac/core": "workspace:*",
+    "@s2ac/platforms-shared": "workspace:*"
+  }
+}

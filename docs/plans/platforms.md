@@ -1,6 +1,6 @@
 # Plan: `platforms`
 
-**Status:** shared driver kit implemented (2026-10-17). Tracks [task-manager.md item 4](../task-manager.md#4-platforms-shared-driver-kit-plansplatformsmd). The per-platform sections (§8) are written with items 5, 6, 11 and 12.
+**Status:** shared driver kit implemented (2026-10-17); `readBytes` added for packaged files (2026-11-12). Tracks [task-manager.md item 4](../task-manager.md#4-platforms-shared-driver-kit-plansplatformsmd). The per-platform sections (§8) are written with items 5, 6, 11 and 12.
 **Packages:** `@s2ac/platforms-shared` (`platforms/shared/src`) and one `@s2ac/<platform>` package per driver.
 
 Every platform driver implements `PlatformDriver` from `core` (ADR-1, [core.md §5](./core.md#5-driver-contracts-driverts)). The shared kit holds what more than one driver needs and nothing platform-specific:
@@ -134,7 +134,7 @@ The config only holds references (`credentials: {token: {env: VAR}}`). Inline va
 Written with each driver's item:
 - Power BI (item 5): [§10](#10-power-bi-item-5).
 - Metabase (item 6): [§9](#9-metabase-item-6).
-- Tableau (item 11), including the Tableau calc parser.
+- Tableau (item 11), including the Tableau calc parser: [§11](#11-tableau-item-11).
 - Looker (item 12).
 
 ## 9. Metabase (item 6)
@@ -153,7 +153,7 @@ Metabase is the first platform working end to end (build order, 2026-10-23). The
 |---|---|---|
 | `GET /api/database` | Data sources | `{data, total}`; a bare array on old versions is accepted |
 | `GET /api/database/:id/metadata` | Tables, fields, foreign keys | One per database. A failure becomes a coverage gap and the other databases still load |
-| `GET /api/field/:id/values` | `Field.sample_values` | Only fields with `has_field_values: "list"` on visible tables; sensitive and retired fields are never asked for. At most 20 values kept, as text; more becomes a `values_capped` note |
+| `GET /api/field/:id/values` | `Field.sample_values` | Only fields with `has_field_values: "list"` on visible tables; sensitive and retired fields are never asked for. At most 20 values kept, as text; more becomes a `values_capped` note. A field with any value over 60 characters is free text (Metabase lists low-cardinality text like review bodies): no values, a `values_free_text` note |
 | `GET /api/segment` | Named filters | |
 | `GET /api/card?f=all` | Metrics, models, questions | Archived cards are dropped |
 | `GET /api/measure` | Data Studio measures (0.59+) | Bare array, unarchived. Definitions are MBQL 5 only |
@@ -199,7 +199,7 @@ Best effort over legacy MBQL (4). Anything not listed becomes `opaque` (whole me
 - The compiled SQL is always kept, so an opaque metric still has an exact query.
 
 ### Coverage codes (prefix `mb`)
-`sensitive_field` and `hidden_table` (skipped), `mbql_unmapped` (unmapped), `native_metric` (note: kept as its query, no IR), `mbql5` (unmapped: no legacy MBQL could be fetched or read), `questions_skipped` (note: questions that use no metric), `no_data_studio` (note: before 0.59), `native_visual` (note), `parameter_unmapped` (unmapped), `compile_failed` (partial), `values_capped` (note: more than 20 distinct values), `later_stages` (partial: a dashboard card's later query stages aren't mapped), plus the kit's HTTP entries.
+`sensitive_field` and `hidden_table` (skipped), `mbql_unmapped` (unmapped), `native_metric` (note: kept as its query, no IR), `mbql5` (unmapped: no legacy MBQL could be fetched or read), `questions_skipped` (note: questions that use no metric), `no_data_studio` (note: before 0.59), `native_visual` (note), `parameter_unmapped` (unmapped), `compile_failed` (partial), `values_capped` (note: more than 20 distinct values), `values_free_text` (note: values over 60 characters, left out), `later_stages` (partial: a dashboard card's later query stages aren't mapped), plus the kit's HTTP entries.
 
 ### Saved samples
 - `fixtures/metabase/sample-database/` holds `responses.json` and trimmed response bodies for Metabase's Sample Database. The test runs `extract` on them offline (`fixtureContext`), checks `normalize` with `checkNormalize`, and compares the model with `metabaseSampleModel()`.
@@ -263,3 +263,63 @@ Blockers: `import_mode` (per data source), `m_transform` (built by Power Query w
 
 ### Not in v0
 Perspectives, translations other than synonyms, `refreshPolicy`, report definitions over the API, verified answers' visuals, what-if parameters as value parameters (they are calculated tables with `GENERATESERIES`), and more DAX patterns in `to-ir.ts` (`FILTER` inside `CALCULATE`, `RANKX`, `TOPN`, `SELECTEDVALUE`, `HASONEVALUE`, window functions).
+
+## 11. Tableau (item 11)
+
+**Package:** `@s2ac/tableau` (`platforms/tableau/src`: `xml.ts`, `zip.ts`, `calc/` (`lexer.ts`, `parser.ts`, `to-ir.ts`), `datasource.ts`, `normalize.ts`, `api.ts`, `extract.ts`, `presentation.ts`). **Status:** built 2026-11-12 and tested on a hand-written sample; not yet run against a real Tableau site. Research: [research/platforms/tableau.md](../research/platforms/tableau.md).
+
+### Input and auth
+- **Files:** `path` is one `.tds`, `.tdsx`, `.twb` or `.twbx` file, or a folder searched for them. Packaged files are zips (`zip.ts`: central directory plus `inflateRawSync`, no new dependency); only the `.tds`/`.twb` inside is read, never the `.hyper`. The kit's `DriverContext` gained `readBytes` for this.
+- **API:** `url` is the site as Tableau shows it, `https://<host>/#/site/<site>` (`https://<host>/#/` for the default site). Credentials `pat_name` and `pat_secret` (a personal access token). Use a Site Administrator (Creator or Explorer): anything less gets partial, obfuscated lineage and needs the Download/ExportXml capability per item.
+- **Not verified on a real site.** Request and response shapes come from the research doc; the tests use saved responses.
+
+### Requests
+- `POST /api/3.21/auth/signin` (token and site ID, sent as `X-Tableau-Auth`), `POST …/auth/signout` at the end. A PAT allows one session, so requests run in sequence.
+- `GET /sites/<id>/datasources` and `/workbooks` (`pageSize=100`, paged with `offsetPage`), then `GET …/<luid>/content?includeExtract=false` for each. A 401/403 download → `download_forbidden` (permission) and the run goes on.
+- `POST /api/metadata/graphql`: `publishedDatasourcesConnection` (20 a page, `relayPage`) with description, project, `isCertified`, certification and warning messages, `hasUserReference`, and per field its description, `descriptionInherited` and `downstreamSheetsConnection.totalCount`. Owners are never asked for. Any `errors[]` entry in a 200 answer (`NODE_LIMIT_EXCEEDED`, `TIME_LIMIT_EXCEEDED`, `BACKFILL_RUNNING`, …) → `metadata_partial`; an HTTP error (the Metadata API is off on Server until an admin enables it) → `metadata_unavailable` note, and the model is built from the XML alone.
+- `extractPresentation` downloads the site again (`ponytail:` comment; share the download if a large site makes this slow).
+
+### XML
+- `xml.ts` is a small reader (elements, attributes, entities, CDATA, comments); `resolveFeatureFlags` keeps `_.fcp.<Feature>.true...x` as `x` and drops the `…false...` twin, in element and attribute names.
+- `datasource.ts` reads one `<datasource>`: named connections, `object-graph` objects (logical tables) and relationships, the legacy single relation tree, metadata records (local name → remote column, parent relation, `object-id`), `<column>`s (caption, datatype, role, `hidden`, `<desc>`, `default-format`, `<calculation>`, parameter domain), drill paths, folders, data source filters and the extract flag.
+
+### Which data sources become the model
+- Every `.tds` (published data source) is one unit, named by the REST name or the file's base name.
+- In a workbook, `Parameters` holds workbook parameters; a `sqlproxy` data source is a reference to a published one (matched by caption or repository `id`): its workbook-local calculations are added to that unit. A reference whose published source isn't in the input becomes its own unit read from the workbook's copy of its columns, with a `published_missing` blocker per table.
+- A direct-connect embedded data source with the same connections and tables (or custom SQL) as an earlier unit is a duplicate (`duplicate_datasource`, skipped); its own calculations are added to that unit. Otherwise it is a unit of its own.
+- With more than one unit, each sets `domain` to its name on its datasets and metrics.
+
+### Mapping (`normalize.ts`)
+- **DataSource:** one per connection class, server and database. `class` → `kind` (`postgres`, `snowflake`, `sqlserver`, `bigquery`, …; `excel-direct`, `textscan`, `hyper` → `file`, with a `file_source` blocker). Mode `extract` when the data source has `<extract enabled='true'>` (an `extract_mode` blocker, like Power BI's Import mode), else `live`.
+- **Datasets:** one per logical table. `relation type='table'` → `bound` to `schema.table`; custom SQL (`type='text'`) → `unbound` with its SQL as `native_query (source)`; a physical join or union → bound to its first table, each column bound to its own table, plus a `physical_join` partial naming the tables and join clauses (we never write SQL). Role: `fact`/`dimension` from many-to-one relationships, else `unknown`.
+- **Fields:** from the metadata records (Tableau writes a `<column>` only for changed metadata), named by caption, else the local name. Date and datetime fields are time dimensions; `<desc>` → description, `default-format` → format, folders → `display_folder`.
+- **Calculations** (`<calculation class='tableau'>`): parsed, then classified. An aggregate formula (an aggregation, an LOD, a table calculation, or a reference to another aggregate calculation) is a `Metric`; anything else is a calculated `Field` in the dataset most of its fields come from. `expressions[]` keeps the formula with internal names (`[Calculation_123…]`, `[Parameter 1]`) rewritten to captions. Auto-generated columns (`Number of Records`) are skipped (`noise_field`); groups, sets and bins are left out (`group_field` note).
+- **Relationships:** object-graph `<relationship>` equalities give the columns. A `unique-key='true'` end point is the "one" side (unverified: Tableau publishes no schema); without one the cardinality is `unknown`.
+- **Hierarchies** from drill paths; **parameters** (`param-domain-type`) → `Parameter {kind: value}` with default, `allowed_values` (list) or `range` (range).
+- **Security** (ADR-13): Tableau has no roles, so data source filters become row filters of one role, "All users". A filter on a boolean calculation (`[Region Manager] = USERNAME()`) takes the calculation's condition; `dynamic` when it uses `USERNAME`, `FULLNAME`, `USERDOMAIN`, `ISMEMBEROF`, `ISUSERNAME`, `ISFULLNAME` or `USERATTRIBUTE*`. `hasUserReference` with no user filter in the XML → `user_reference` note.
+- **Catalog (API only):** certification (with its note) on datasets and metrics; active data quality warnings appended to dataset descriptions; `project:<name>` tag; inherited descriptions fill empty field descriptions; a metric's sheet count → `usage.referenced_by`.
+- **IDs and origins:** slugs allocated in sorted order. `origin.key` is `table:<unit>/<object id>`, `field:<unit>/<local name>`, `calc:<unit>/<internal name>`, `parameter:<unit>/<internal name>`; `normalizePresentation` resolves worksheet fields through them.
+
+### Calc → IR (`calc/`)
+- **Parser:** hand-written lexer (case-insensitive keywords, `//` and `/* */` comments, `]]` and doubled-quote escapes, `#date#` literals) and Pratt parser. Precedence, loosest first: `OR`, `AND`, `NOT`, comparisons and `IN`, `+ -`, `* / %`, `^`, unary minus. `IF/ELSEIF/ELSE/END`, `CASE/WHEN`, calls, and LODs `{FIXED|INCLUDE|EXCLUDE dims : expr}` and `{expr}`. Errors come back with offset, line and column.
+- **Aggregations:** `SUM`, `AVG`, `MIN`, `MAX`, `COUNT`, `COUNTD` → `count_distinct`, `MEDIAN`, `PERCENTILE` (literal fraction) → `p`, `STDEV`/`STDEVP`/`VAR`/`VARP` → sample/population. `SUM(IF c THEN x END)` → an aggregate of `x` with `filter: c`. The aggregate's dataset is its first field's.
+- **Arithmetic and functions:** `/` → `divide on_zero: null` (Tableau returns null), `%` → `mod`, `^` → `power`; `ZN` and `IFNULL` → `coalesce`; `ABS`, `ROUND`, `CEILING`, `FLOOR`, `SQRT`, `EXP`, `LN`, `LOG` (one argument), `POWER`, `SIGN`, two-argument `MIN`/`MAX`; `IF`, `IIF`, `CASE`. A condition used as a value is `if` true/false.
+- **Predicates:** comparisons (field against a literal, parameter or user → `compare`; else `compare_values`), `IN`, `AND`/`OR`/`NOT`, `ISNULL`, `CONTAINS`/`STARTSWITH`/`ENDSWITH` (case-sensitive). `USERNAME()` → `current_user username`; `FULLNAME()`/`USERDOMAIN()` → `current_user custom`; `ISMEMBEROF` is opaque.
+- **LODs:** `{FIXED d : e}` → `in_context{remove_filters scope: all}` around `at_grain{fixed, d}`, because FIXED ignores every dimension filter that isn't a context filter (context filters aren't modelled). `INCLUDE`/`EXCLUDE` → `at_grain` only; `{e}` → `at_grain fixed []`. A top-level FIXED LOD is a metric even when Tableau uses it as a dimension (`First Order Date`); an aggregate over an LOD, or an LOD inside a row-level calculation, is opaque (Tableau weights it by rows, not by the LOD's grain).
+- **Opaque:** table calculations (`RUNNING_*`, `WINDOW_*`, `LOOKUP`, `RANK*`, `INDEX`, `FIRST`, `LAST`, `SIZE`, `TOTAL`: their result depends on the view), `ATTR`, `RAWSQL*`, `SCRIPT_*`, and any other function, each with a reason and a `calc_unmapped` entry. Parse errors → `calc_parse_error`.
+
+### Presentation (`presentation.ts`)
+- Workbook → report; dashboard → page (file order, size from `<size>`); worksheets on no dashboard get a page each, hidden when their window is.
+- A worksheet zone → visual. Zone `x/y/w/h` are on a 100 000 grid over the dashboard (unverified) and are scaled to pixels. Type from `<mark class>` and the shelves: Bar → `bar` (measure on columns) or `column`; Line, Area, Pie; Text → `table`; Circle/Shape with measures on both shelves → `scatter`; Multipolygon, Map or generated latitude/longitude → `map`; Square with empty shelves → `treemap`; Automatic → `line` with a date dimension, `bar`/`column`, `card` (measures only) or `table` (text encodings only).
+- Shelf and encoding tokens `[ds].[deriv:name:suffix]`: a calculation that is a metric → `{metric}`; an aggregation (`sum`, `avg`, `cnt`, `ctd`, …) of a field → `{ir: aggregate}`; anything else → a dimension. Worksheet filters (categorical member lists → `in`/`compare`, quantitative ranges → `between`) and sorts by a metric or a field.
+- Text zones → text visuals; filter zones → slicers (`checkdropdown`/`checklist` → multi, `dropdown`/`radiolist`/`slider` → single, `typein`/`pattern` → search, dates → range), defaulting to the worksheet's filter on that field; parameter controls are noted.
+
+### Coverage codes (prefix `tab`)
+Blockers: `extract_mode`, `file_source`, `published_missing`. Partial: `physical_join`, `metadata_partial`, `download_unreadable`. Permission: `download_forbidden` (with the kit's `http_forbidden`). Unmapped: `calc_unmapped`, `calc_parse_error`, `relationship_unresolved`, `filter_unmapped` (data source filters). Skipped: `duplicate_datasource`, `noise_field`. Notes: `group_field`, `user_reference`, `metadata_unavailable`, `filter_unmapped` (worksheet filters), `parameter_control`, `unresolved_field`.
+
+### Saved samples
+- `fixtures/tableau/synthetic/` is hand-written (Superstore's license is unclear): `model/Sales.tds` and `model/Sales Dashboard.twb`, and the same zipped as `packaged/Sales.tdsx` and `packaged/Sales Dashboard.twbx`. `driver.test.ts` compares model, presentation and coverage with `normalized.golden.json` (`S2AC_UPDATE_GOLDEN=1 bun test platforms/tableau` rewrites it), checks that the packaged files give the same model, and replays the REST and Metadata API (sign-in, paging, zip downloads, a `NODE_LIMIT_EXCEEDED` warning, a refused download, a Metadata API that is off, missing credentials).
+- A redistributable Superstore (or a real capture from a Tableau site) is still wanted.
+
+### Not in v0
+Pulse metric definitions, VizQL Data Service (`read-metadata`, `get-datasource-model`), virtual connections, Tableau Next/Semantics, groups/sets/bins/combined fields, aliases, context filters, table-calc addressing, relationship referential-integrity options, and workbook usage (views).

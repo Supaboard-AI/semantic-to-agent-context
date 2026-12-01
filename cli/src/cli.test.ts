@@ -67,11 +67,11 @@ describe("cli", () => {
 
   test("build fails clearly for platforms without a driver", async () => {
     const dir = await project(
-      "version: 1\nsources:\n  - id: sales\n    platform: tableau\n    path: m\n",
+      "version: 1\nsources:\n  - id: sales\n    platform: looker\n    path: m\n",
     );
     const result = await cli(["build"], dir);
     expect(result.code).toBe(EXIT.failure);
-    expect(result.err).toBe('source "sales": no driver for platform "tableau" yet');
+    expect(result.err).toBe('source "sales": no driver for platform "looker" yet');
   });
 
   test("build reports a missing or invalid config", async () => {

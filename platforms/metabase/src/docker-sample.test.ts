@@ -57,6 +57,26 @@ test("every MBQL 5 metric, the measure and the MBQL 5 segment map completely", a
   expect(category?.sample_values).toHaveLength(4);
 });
 
+test("free-text list fields (FEEDBACK.BODY) keep no sample values, so the entity fits its budget", async () => {
+  // The capture scrubs values to "value N"; a real 0.65 instance returns review paragraphs.
+  const responses = await loadResponses(DIR);
+  const review = "I bought this for my kitchen and it has held up well after months of daily use.";
+  responses["GET https://metabase.test/api/field/28/values"] = {
+    json: { field_id: 28, values: Array.from({ length: 20 }, (_, i) => [`${review} (${i})`]) },
+  };
+  const ctx = fixtureContext({ responses, env: { MB_KEY: "mb_test_key_for_fake_server" } });
+  const result = await runSample(metabaseDriver, source, ctx);
+  const body = result.normalized?.model.datasets
+    .find((d) => d.id === "feedback")
+    ?.fields.find((f) => f.id === "body");
+  expect(body).toBeDefined();
+  expect(body?.sample_values).toBeUndefined();
+  expect(result.normalized?.report.entries.map((e) => [e.code, e.object.name])).toContainEqual([
+    "mb.values_free_text",
+    "FEEDBACK.BODY",
+  ]);
+});
+
 test("dashboards keep their tabs, and multi-stage cards keep their first stage", async () => {
   const result = await replay();
   const reports = result.presentation?.presentation.reports ?? [];

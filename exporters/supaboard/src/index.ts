@@ -18,3 +18,4 @@ export {
   renderMarkdown,
   unlink,
 } from "./markdown.ts";
+export { securityReport } from "./security.ts";

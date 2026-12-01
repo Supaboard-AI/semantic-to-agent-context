@@ -86,6 +86,9 @@ type Query = {
   native?: Record<string, unknown>;
 };
 
+/** Longest field value kept as a sample; one longer means the field is free text. */
+const MAX_VALUE_LENGTH = 60;
+
 const byName = <T extends { name: string; id: number }>(a: T, b: T) =>
   cmp(a.name, b.name) || a.id - b.id;
 
@@ -506,7 +509,17 @@ function tableFields(
       fieldRefs.set(f.id, fieldRef(dataset, id));
       if (f.fk_target_field_id)
         fks.push({ from: dataset, field: id, target: f.fk_target_field_id });
-      const fv = values[f.id];
+      let fv = values[f.id];
+      // Metabase marks low-cardinality free text (review bodies, notes) as a list field too. Such
+      // values aren't categories an agent filters on, and 20 paragraphs blow the entity budget.
+      if (fv?.values.some((v) => v.length > MAX_VALUE_LENGTH)) {
+        coverage.note(
+          "values_free_text",
+          { type: "field", name: `${t.name}.${f.name}` },
+          `values longer than ${MAX_VALUE_LENGTH} characters look like free text; left out`,
+        );
+        fv = undefined;
+      }
       if (fv?.more) {
         coverage.note(
           "values_capped",

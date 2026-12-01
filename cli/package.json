@@ -16,6 +16,7 @@
     "@s2ac/exporter-supaboard": "workspace:*",
     "@s2ac/metabase": "workspace:*",
     "@s2ac/platforms-shared": "workspace:*",
-    "@s2ac/power-bi": "workspace:*"
+    "@s2ac/power-bi": "workspace:*",
+    "@s2ac/tableau": "workspace:*"
   }
 }

@@ -1,0 +1,1 @@
+Logos in this folder come from SVG Logos by Gil Barbara (https://github.com/gilbarbara/logos), CC0-1.0, via @iconify-json/logos 1.2.21. The marks themselves are trademarks of Metabase, Microsoft and Salesforce (Tableau), used here only to name the tools.
