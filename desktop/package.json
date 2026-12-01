@@ -1,6 +1,6 @@
 {
   "name": "@s2ac/desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Desktop app for s2ac: connector forms, plain-English progress, a .zip of the context",
   "scripts": {
