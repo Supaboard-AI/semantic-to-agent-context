@@ -31,14 +31,14 @@ test("failures become plain sentences", () => {
     'error: source "tableau": credential "pat_secret" is not configured; add `credentials: { pat_secret: { env: VARIABLE } }`',
     "error: POST https://x.online.tableau.com/api/3.21/auth/signin → 401 Unauthorized",
     "/tmp/s2ac.config.json: invalid config",
-    "  sources[0].url: must use https (plain http is allowed only for localhost)",
+    "  sources[0].url: must start with https:// or http://",
     "error: Unable to connect. Is the computer able to access the url?",
   ]);
   expect(out[0]).toEqual({ kind: "error", text: 'tableau: the "Token secret" field is empty.' });
   expect(out[1]?.text).toContain("refused the credentials (error 401)");
   expect(out[2]).toBeNull();
   expect(out[3]?.text).toBe(
-    'Tableau (tableau): "Site address" must use https (plain http is allowed only for localhost).',
+    'Tableau (tableau): "Site address" must start with https:// or http://.',
   );
   expect(out[4]?.text).toContain("Couldn't reach the server");
 });

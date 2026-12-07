@@ -64,7 +64,6 @@ export async function loadConfig(file: string): Promise<Config> {
 }
 
 const ENV_NAME_PATTERN = /^[A-Z_][A-Z0-9_]*$/;
-const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 /** Validates raw config data. Unknown keys are errors, so typos and inline secrets never pass. */
 export function parseConfig(raw: unknown, configDir: string, file = "config"): Config {
@@ -200,9 +199,9 @@ function parseUrl(value: unknown): URL | string {
     return "expected an absolute URL";
   }
   if (url.username || url.password) return "must not contain credentials; use `credentials`";
-  if (url.protocol === "https:") return url;
-  if (url.protocol === "http:" && LOCAL_HOSTS.has(url.hostname)) return url;
-  return "must use https (plain http is allowed only for localhost)";
+  // Plain http is allowed: self-hosted servers on internal networks often have no TLS.
+  if (url.protocol === "https:" || url.protocol === "http:") return url;
+  return "must start with https:// or http://";
 }
 
 function rejectUnknownKeys(

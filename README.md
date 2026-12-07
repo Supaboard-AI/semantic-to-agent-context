@@ -107,7 +107,7 @@ sources:
     path: ./models/Sales  # file input: a PBIP / TMDL folder
   - id: metabase
     platform: metabase
-    url: https://metabase.example.com   # API input (https; http only for localhost)
+    url: https://metabase.example.com   # API input (https, or http for internal servers)
     credentials:
       api_key: { env: METABASE_API_KEY }   # credentials are only ever env var references
 ```

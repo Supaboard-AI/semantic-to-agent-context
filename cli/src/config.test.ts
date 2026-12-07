@@ -76,18 +76,19 @@ describe("parseConfig", () => {
     ]);
   });
 
-  test("rejects credentials embedded in URLs and plain http to remote hosts", () => {
+  test("rejects credentials embedded in URLs and non-http protocols, allows plain http", () => {
     const issues = issuesOf({
       version: 1,
       sources: [
         { id: "a", platform: "metabase", url: "https://user:pw@x.io" },
-        { id: "b", platform: "metabase", url: "http://x.io" },
+        { id: "b", platform: "metabase", url: "ftp://x.io" },
+        { id: "d", platform: "metabase", url: "http://10.10.30.21" },
         { id: "c", platform: "metabase", url: "http://localhost:3000" },
       ],
     });
     expect(issues).toEqual([
       "sources[0].url: must not contain credentials; use `credentials`",
-      "sources[1].url: must use https (plain http is allowed only for localhost)",
+      "sources[1].url: must start with https:// or http://",
     ]);
   });
 

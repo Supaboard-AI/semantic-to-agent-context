@@ -38,7 +38,7 @@ export function parseSiteUrl(sourceId: string, url: string): { base: string; con
   const m = SITE_URL.exec(url);
   if (m === null) {
     throw new Error(
-      `source "${sourceId}": url must be a Tableau site, https://<host>/#/site/<site> (or https://<host>/#/ for the default site)`,
+      `source "${sourceId}": url must be a Tableau site, https://<host>/#/site/<site> (or https://<host>/#/ for the default site; http:// works too)`,
     );
   }
   return { base: m[1] as string, contentUrl: m[2] ?? "" };
