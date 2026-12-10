@@ -11,7 +11,7 @@ const state = {
   selected: null,
   run: null, // { status: running|ok|failed|cancelled, lines: [], raw: [], summary }
   error: null,
-  update: null, // { version, ready }: a newer release found at launch
+  update: null, // { version, ready, error? }: a newer release found at launch
 };
 let nextUid = 1;
 
@@ -203,14 +203,21 @@ function renderRail() {
   };
   rail.querySelector('[data-action="execute"]').onclick = execute;
   const restart = rail.querySelector('[data-action="restart"]');
-  if (restart) restart.onclick = () => invoke("restart");
+  if (restart)
+    restart.onclick = () =>
+      invoke("restart").catch((e) => {
+        state.update = { ...state.update, error: String(e) };
+        renderRail();
+      });
 }
 
 function updateNote(busy) {
   const u = state.update;
   if (!u) return "";
+  if (u.error)
+    return `<p class="update">Version ${esc(u.version)} couldn't be installed: ${esc(u.error)}. The app will try again next time it opens.</p>`;
   if (!u.ready) return `<p class="update">Downloading version ${esc(u.version)}…</p>`;
-  return `<p class="update">Version ${esc(u.version)} is installed.
+  return `<p class="update">Version ${esc(u.version)} is ready.
     <button data-action="restart" ${busy ? "disabled" : ""}>Restart to use it</button></p>`;
 }
 

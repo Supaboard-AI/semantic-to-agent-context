@@ -42,33 +42,70 @@ struct Run {
     child: Mutex<Option<CommandChild>>,
 }
 
-/// The update found at launch: its version, and whether it is installed (restart to use it).
+/// The update found at launch (its version, and whether it is ready: restart to use it, or the
+/// error that stopped it) and, on Windows, the downloaded installer waiting for that restart.
 #[derive(Default)]
-struct Update(Mutex<Option<serde_json::Value>>);
+struct Update {
+    status: Mutex<Option<serde_json::Value>>,
+    pending: Mutex<Option<(tauri_plugin_updater::Update, Vec<u8>)>>,
+}
 
 fn set_update(app: &AppHandle, value: serde_json::Value) {
-    *app.state::<Update>().0.lock().unwrap() = Some(value.clone());
+    *app.state::<Update>().status.lock().unwrap() = Some(value.clone());
     let _ = app.emit("update", value);
 }
 
-/// Downloads and installs a newer release, if there is one. Errors (offline, say) are ignored:
-/// the next launch tries again.
+/// Stops a running engine. Installing on Windows quits with `process::exit`, which skips the shell
+/// plugin's own cleanup, and a running `s2ac.exe` can't be replaced.
+fn stop_engine(app: &AppHandle) {
+    if let Some(child) = app.state::<Run>().child.lock().unwrap().take() {
+        let _ = child.kill();
+    }
+}
+
+/// Downloads a newer release, if there is one. macOS and Linux install it in place at once. On
+/// Windows installing runs the installer and quits the app straight away, so it waits for the
+/// "Restart" click. A failed check (offline, say) is ignored: the next launch tries again; a failed
+/// download or install is shown.
 async fn update(app: AppHandle) -> tauri_plugin_updater::Result<()> {
-    let Some(update) = app.updater()?.check().await? else { return Ok(()) };
-    set_update(&app, json!({ "version": update.version, "ready": false }));
-    update.download_and_install(|_, _| {}, || {}).await?;
-    set_update(&app, json!({ "version": update.version, "ready": true }));
+    let handle = app.clone();
+    let updater = app.updater_builder().on_before_exit(move || stop_engine(&handle)).build()?;
+    let Some(update) = updater.check().await? else { return Ok(()) };
+    let version = update.version.clone();
+    set_update(&app, json!({ "version": version, "ready": false }));
+    let result = async {
+        let bytes = update.download(|_, _| {}, || {}).await?;
+        if cfg!(windows) {
+            *app.state::<Update>().pending.lock().unwrap() = Some((update, bytes));
+        } else {
+            update.install(&bytes)?;
+        }
+        Ok::<_, tauri_plugin_updater::Error>(())
+    }
+    .await;
+    set_update(
+        &app,
+        match result {
+            Ok(()) => json!({ "version": version, "ready": true }),
+            Err(e) => json!({ "version": version, "error": e.to_string() }),
+        },
+    );
     Ok(())
 }
 
 /// The update state, for a window that loaded after the event was sent.
 #[tauri::command]
 fn update_status(state: State<'_, Update>) -> Option<serde_json::Value> {
-    state.0.lock().unwrap().clone()
+    state.status.lock().unwrap().clone()
 }
 
+/// Restarts into the installed update. On Windows this runs the waiting installer, which quits the
+/// app and opens it again once it is done.
 #[tauri::command]
-fn restart(app: AppHandle) {
+fn restart(app: AppHandle, state: State<'_, Update>) -> Result<(), String> {
+    if let Some((update, bytes)) = state.pending.lock().unwrap().take() {
+        update.install(bytes).map_err(err)?;
+    }
     app.restart()
 }
 
