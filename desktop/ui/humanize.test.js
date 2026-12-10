@@ -47,3 +47,14 @@ test("failures become plain sentences", () => {
     humanize("error: POST http://10.0.0.1/api/3.21/auth/signin → 404 Not Found", {}).text,
   ).toContain("“Tableau version” matches your server");
 });
+
+test("a run that reads nothing warns instead of saying it is ready", () => {
+  const { out } = run([
+    'source "tableau": 0 dataset(s), 0 metric(s), 0 verified quer(ies) in 52.9 s',
+    'coverage "tableau": 68 permission (details in manifest.json)',
+    "wrote out (1 source(s), 0 metric(s))",
+  ]);
+  expect(out.map((l) => l?.kind)).toEqual(["warn", "warn", "warn"]);
+  expect(out[0]?.text).toContain("found no tables");
+  expect(out[2]?.text).toContain("context is empty");
+});

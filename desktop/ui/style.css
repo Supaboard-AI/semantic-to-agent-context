@@ -387,6 +387,9 @@ small {
 .run-head.ok h1 {
   color: var(--ok);
 }
+.run-head.empty h1 {
+  color: var(--warn);
+}
 .run-head.failed h1 {
   color: var(--error);
 }

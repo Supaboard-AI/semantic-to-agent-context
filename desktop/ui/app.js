@@ -307,21 +307,27 @@ const logItems = (run) =>
 
 function runView() {
   const run = state.run;
+  const s = run.summary;
+  const tables = s.sources.reduce((n, x) => n + x.tables, 0);
+  const metrics = s.sources.reduce((n, x) => n + x.metrics, 0);
   const head = {
     running: ["Working…", "This usually takes under a minute; big sites can take longer."],
-    ok: ["Your context is ready", "Save the context folder as a .zip."],
+    ok:
+      tables > 0
+        ? ["Your context is ready", "Save the context folder as a .zip."]
+        : [
+            "Nothing was found",
+            "The run finished, but no tables were read. The warnings below say why.",
+          ],
     failed: [
       "That didn't work",
       "Fix what's described below and run again. Everything you typed is kept.",
     ],
     cancelled: ["Stopped", "The run was cancelled."],
   }[run.status];
-  const s = run.summary;
-  const tables = s.sources.reduce((n, x) => n + x.tables, 0);
-  const metrics = s.sources.reduce((n, x) => n + x.metrics, 0);
   return `
     <div class="run">
-      <div class="run-head ${run.status}">
+      <div class="run-head ${run.status === "ok" && tables === 0 ? "empty" : run.status}">
         ${run.status === "running" ? '<span class="spinner"></span>' : ""}
         <div><h1>${head[0]}</h1><p>${head[1]}</p></div>
       </div>

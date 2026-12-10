@@ -28,6 +28,12 @@ const RULES = [
     /^source "([^"]+)": (\d+) dataset\(s\), (\d+) metric\(s\).* in ([\d.]+) s/,
     (m, ctx) => {
       ctx.summary.sources.push({ id: m[1], tables: +m[2], metrics: +m[3] });
+      // Nothing read (downloads refused, say): every item it tried is a gap in manifest.json.
+      if (+m[2] === 0)
+        return {
+          kind: "warn",
+          text: `${m[1]}: found no tables (${Math.round(+m[4])} s). Nothing could be read from this source; manifest.json in the output says why for each item.`,
+        };
       return {
         kind: "ok",
         text: `${m[1]}: found ${m[2]} tables and ${m[3]} metrics (${Math.round(+m[4])} s)`,
@@ -47,7 +53,13 @@ const RULES = [
     },
   ],
   [/^rendered (\d+) file\(s\)/, (m) => ({ kind: "info", text: `Wrote ${m[1]} files.` })],
-  [/^wrote /, () => ({ kind: "ok", text: "Done. Your context is ready." })],
+  [
+    /^wrote /,
+    (_m, ctx) =>
+      ctx.summary.sources.some((x) => x.tables > 0)
+        ? { kind: "ok", text: "Done. Your context is ready." }
+        : { kind: "warn", text: "Done, but no tables were found, so the context is empty." },
+  ],
   [/^warning: no sources/, () => null],
   [/^warning: (.*)/, (m) => ({ kind: "detail", text: `Note: ${m[1]}` })],
 
