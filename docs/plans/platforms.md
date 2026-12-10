@@ -274,7 +274,8 @@ Perspectives, translations other than synonyms, `refreshPolicy`, report definiti
 - **Not verified on a real site.** Request and response shapes come from the research doc; the tests use saved responses.
 
 ### Requests
-- `POST /api/3.21/auth/signin` (token and site ID, sent as `X-Tableau-Auth`), `POST …/auth/signout` at the end. A PAT allows one session, so requests run in sequence.
+- `api_version` in the config (a quoted string such as `"3.19"`; the desktop form's "Tableau version" list) sets the version in the paths. Without it, `GET /api/2.4/serverinfo` first (no sign-in): the paths use the server's `restApiVersion` when it is older than 3.21 (a Server before 2023.3 answers 404 to every 3.21 path), and a server below 3.6 (2019.4, no personal access tokens) is an error.
+- `POST /api/<version>/auth/signin` (token and site ID, sent as `X-Tableau-Auth`), `POST …/auth/signout` at the end. A PAT allows one session, so requests run in sequence.
 - `GET /sites/<id>/datasources` and `/workbooks` (`pageSize=100`, paged with `offsetPage`), then `GET …/<luid>/content?includeExtract=false` for each. A 401/403 download → `download_forbidden` (permission) and the run goes on.
 - `POST /api/metadata/graphql`: `publishedDatasourcesConnection` (20 a page, `relayPage`) with description, project, `isCertified`, certification and warning messages, `hasUserReference`, and per field its description, `descriptionInherited` and `downstreamSheetsConnection.totalCount`. Owners are never asked for. Any `errors[]` entry in a 200 answer (`NODE_LIMIT_EXCEEDED`, `TIME_LIMIT_EXCEEDED`, `BACKFILL_RUNNING`, …) → `metadata_partial`; an HTTP error (the Metadata API is off on Server until an admin enables it) → `metadata_unavailable` note, and the model is built from the XML alone.
 - `extractPresentation` downloads the site again (`ponytail:` comment; share the download if a large site makes this slow).

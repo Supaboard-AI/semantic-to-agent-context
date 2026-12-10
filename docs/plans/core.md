@@ -153,7 +153,7 @@ interface PlatformDriver<Raw = unknown, RawPres = unknown> {
 }
 ```
 
-- `SourceConfig` is `{id, platform, input: files{path} | api{url}, credentials: {name: {env}}}`. It holds credential **references** only.
+- `SourceConfig` is `{id, platform, input: files{path} | api{url, apiVersion?}, credentials: {name: {env}}}`. It holds credential **references** only.
 - `DriverContext` gives the driver its only access to the outside world: `secret(ref)` (resolves a credential reference), `fetch`, and `readFile`/`listFiles`. Tests replace it (`fakeContext` in the shared kit). The real one is `createDriverContext` in `platforms/shared`, with retry, rate limiting and a secret-leak guard ([platforms.md §2](./platforms.md#2-the-real-drivercontext-contextts)).
 - The CLI appends `RawBundle.gaps` to the driver's coverage entries, so `normalize` doesn't have to copy them. It also checks that the model ID equals the source ID.
 - `RawBundle<T>` is `{platform, source, format, payload, gaps}`. It is JSON-serializable, so it can be saved as a sample and replayed through `normalize` offline.

@@ -13,7 +13,10 @@ export interface CredentialRef {
   env: string;
 }
 
-export type SourceInput = { kind: "files"; path: string } | { kind: "api"; url: string };
+export type SourceInput =
+  | { kind: "files"; path: string }
+  /** `apiVersion` (config `api_version`) pins the server's API version; Tableau only. */
+  | { kind: "api"; url: string; apiVersion?: string };
 
 export interface SourceConfig {
   /** Slug ID from the config; becomes `SemanticModel.id`. */

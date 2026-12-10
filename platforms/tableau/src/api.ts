@@ -14,8 +14,10 @@ import {
 } from "@s2ac/platforms-shared";
 import type { CatalogDatasource, CatalogField } from "./payload.ts";
 
-/** REST API version: 3.21 is Tableau Server 2023.3 and every current Cloud site. */
+/** Newest REST API version used: 3.21 is Tableau Server 2023.3 and every current Cloud site. */
 export const API_VERSION = "3.21";
+/** Personal access tokens arrived in 3.6 (Tableau Server 2019.4). */
+const MIN_API_VERSION = "3.6";
 const PAGE_SIZE = 100;
 const METADATA_PAGE = 20;
 
@@ -24,6 +26,8 @@ const SITE_URL = /^(https?:\/\/[^/#?]+)\/?(?:#\/(?:site\/([^/?#]+))?.*)?$/i;
 
 export interface Session {
   base: string;
+  /** REST API version in every path: the server's own when it is older than `API_VERSION`. */
+  api: string;
   siteId: string;
   token: string;
 }
@@ -44,6 +48,28 @@ export function parseSiteUrl(sourceId: string, url: string): { base: string; con
   return { base: m[1] as string, contentUrl: m[2] ?? "" };
 }
 
+const older = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true }) < 0;
+
+/**
+ * The REST version to put in the paths. A Server older than 2023.3 answers 404 ("not a valid
+ * version of the API") to every 3.21 path, so it is asked first: 2.4 `serverinfo` needs no
+ * sign-in and answers on every Server and Cloud site, in XML or JSON.
+ */
+export async function apiVersion(sourceId: string, ctx: DriverContext, base: string) {
+  const response = await ctx.fetch(`${base}/api/2.4/serverinfo`, {
+    headers: { accept: "application/json" },
+  });
+  const server = /restApiVersion\W+(\d+\.\d+)/.exec(await response.text())?.[1];
+  // Not a Tableau answer: sign-in goes ahead and reports the address.
+  if (server === undefined) return API_VERSION;
+  if (older(server, MIN_API_VERSION)) {
+    throw new Error(
+      `source "${sourceId}": this Tableau Server is too old (REST API ${server}); personal access tokens need Tableau Server 2019.4 or later`,
+    );
+  }
+  return older(server, API_VERSION) ? server : API_VERSION;
+}
+
 /** Signs in with a personal access token. One session per token: requests stay sequential. */
 export async function signIn(
   source: SourceConfig,
@@ -53,9 +79,12 @@ export async function signIn(
   const { base, contentUrl } = parseSiteUrl(source.id, url);
   const name = requireSecret(ctx, source, "pat_name");
   const secret = requireSecret(ctx, source, "pat_secret");
+  // The version from the config wins; without one the server is asked.
+  const chosen = source.input.kind === "api" ? source.input.apiVersion : undefined;
+  const api = chosen ?? (await apiVersion(source.id, ctx, base));
   const body = await fetchJson<{ credentials?: { token?: string; site?: { id?: string } } }>(
     ctx.fetch,
-    `${base}/api/${API_VERSION}/auth/signin`,
+    `${base}/api/${api}/auth/signin`,
     {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -73,12 +102,12 @@ export async function signIn(
   if (typeof token !== "string" || typeof siteId !== "string") {
     throw new Error(`source "${source.id}": the sign-in response had no token or site`);
   }
-  return { base, siteId, token };
+  return { base, api, siteId, token };
 }
 
 export async function signOut(session: Session, ctx: DriverContext): Promise<void> {
   try {
-    const r = await ctx.fetch(`${session.base}/api/${API_VERSION}/auth/signout`, {
+    const r = await ctx.fetch(`${session.base}/api/${session.api}/auth/signout`, {
       method: "POST",
       headers: { "x-tableau-auth": session.token },
     });
@@ -100,7 +129,7 @@ export async function listItems(
     const page = offset / PAGE_SIZE + 1;
     const body = await fetchJson<Record<string, unknown>>(
       ctx.fetch,
-      `${session.base}/api/${API_VERSION}/sites/${session.siteId}/${kind}?pageSize=${PAGE_SIZE}&pageNumber=${page}`,
+      `${session.base}/api/${session.api}/sites/${session.siteId}/${kind}?pageSize=${PAGE_SIZE}&pageNumber=${page}`,
       { headers: { "x-tableau-auth": session.token } },
     );
     const list = (body[kind] as Record<string, unknown> | undefined)?.[single];
@@ -132,7 +161,7 @@ export async function download(
   coverage: CoverageCollector,
   unpack: (bytes: Uint8Array, name: string) => string | undefined,
 ): Promise<string | undefined> {
-  const url = `${session.base}/api/${API_VERSION}/sites/${session.siteId}/${kind}/${item.id}/content?includeExtract=false`;
+  const url = `${session.base}/api/${session.api}/sites/${session.siteId}/${kind}/${item.id}/content?includeExtract=false`;
   const object = {
     type: kind === "datasources" ? "datasource" : "workbook",
     id: item.id,

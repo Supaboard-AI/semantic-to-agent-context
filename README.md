@@ -110,6 +110,13 @@ sources:
     url: https://metabase.example.com   # API input (https, or http for internal servers)
     credentials:
       api_key: { env: METABASE_API_KEY }   # credentials are only ever env var references
+  - id: tableau
+    platform: tableau
+    url: https://tableau.example.com/#/site/sales
+    api_version: "3.19"   # optional, Tableau only: the server's REST API version (asked for when left out)
+    credentials:
+      pat_name: { env: TABLEAU_PAT_NAME }
+      pat_secret: { env: TABLEAU_PAT_SECRET }
 ```
 
 Then run:

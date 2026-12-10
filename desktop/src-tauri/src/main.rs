@@ -24,6 +24,7 @@ struct Source {
     platform: String,
     path: Option<String>,
     url: Option<String>,
+    api_version: Option<String>,
     #[serde(default)]
     credentials: HashMap<String, String>,
 }
@@ -96,6 +97,9 @@ fn write_config(job: &Job, dir: &Path) -> Result<(PathBuf, HashMap<String, Strin
         }
         if let Some(url) = &s.url {
             source["url"] = json!(url.trim());
+        }
+        if let Some(version) = &s.api_version {
+            source["api_version"] = json!(version);
         }
         sources.push(source);
     }

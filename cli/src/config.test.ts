@@ -54,6 +54,25 @@ describe("parseConfig", () => {
     expect(config.sources[0]?.credentials).toEqual({ api_key: { env: "METABASE_API_KEY" } });
   });
 
+  test("api_version pins a Tableau server's REST version, as a string", () => {
+    const tableau = (extra: object) => ({
+      version: 1,
+      sources: [{ id: "t", platform: "tableau", url: "https://t.example.com/#/", ...extra }],
+    });
+    expect(parseConfig(tableau({ api_version: "3.10" }), DIR).sources[0]?.input).toEqual({
+      kind: "api",
+      url: "https://t.example.com/#/",
+      apiVersion: "3.10",
+    });
+    // YAML reads a bare 3.10 as 3.1.
+    expect(() => parseConfig(tableau({ api_version: 3.1 }), DIR)).toThrow(
+      "quoted REST API version",
+    );
+    expect(() => parseConfig(tableau({ platform: "metabase", api_version: "3.19" }), DIR)).toThrow(
+      "only applies to a tableau source",
+    );
+  });
+
   test("allows an empty source list", () => {
     expect(parseConfig({ version: 1, sources: [] }, DIR).sources).toEqual([]);
   });
@@ -98,7 +117,9 @@ describe("parseConfig", () => {
         version: 1,
         sources: [{ id: "a", platform: "looker", path: "x", password: "p" }],
       }),
-    ).toEqual(["sources[0].password: unknown key (allowed: id, platform, path, url, credentials)"]);
+    ).toEqual([
+      "sources[0].password: unknown key (allowed: id, platform, path, url, api_version, credentials)",
+    ]);
     expect(issuesOf({ version: 1, sources: [], ouput: {} })).toEqual([
       "ouput: unknown key (allowed: version, output, sources)",
     ]);

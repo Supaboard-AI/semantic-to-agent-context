@@ -318,14 +318,16 @@ small {
   font-style: normal;
   font-size: 12px;
 }
-.field input {
+.field input,
+.field select {
   width: 100%;
   padding: 9px 11px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
 }
-.field input:focus {
+.field input:focus,
+.field select:focus {
   outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
   border-color: var(--accent);
 }

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { type SourceConfig, stableStringify } from "@s2ac/core";
 import { CredentialError } from "@s2ac/platforms-shared";
 import { fakeContext, fixtureContext, golden, runSample } from "@s2ac/platforms-shared/testing";
+import { apiVersion } from "./api.ts";
 import { tableauDriver } from "./index.ts";
 
 const SAMPLE = join(import.meta.dir, "../../../fixtures/tableau/synthetic");
@@ -123,6 +124,7 @@ async function siteResponses(overrides: Record<string, unknown> = {}) {
   const tdsx = await Bun.file(join(SAMPLE, "packaged/Sales.tdsx")).bytes();
   const twbx = await Bun.file(join(SAMPLE, "packaged/Sales Dashboard.twbx")).bytes();
   return {
+    [`GET ${HOST}/api/2.4/serverinfo`]: { json: { serverInfo: { restApiVersion: "3.30" } } },
     [`POST ${REST}/auth/signin`]: async (request: Request) => {
       const body = (await request.json()) as {
         credentials: { personalAccessTokenSecret: string; site: { contentUrl: string } };
@@ -209,6 +211,39 @@ describe("REST and Metadata API", () => {
     expect(
       result.normalized?.model.datasets.find((d) => d.id === "orders")?.certification,
     ).toBeUndefined();
+  });
+
+  test("the paths use an older Server's own REST version", async () => {
+    const info = `GET ${HOST}/api/2.4/serverinfo`;
+    const ask = (saved: object) =>
+      apiVersion("sales", fakeContext({ responses: { [info]: saved } }), HOST);
+    // Tableau Server 2023.1, answering in XML.
+    expect(
+      await ask({ text: "<serverInfo><restApiVersion>3.19</restApiVersion></serverInfo>" }),
+    ).toBe("3.19");
+    expect(await ask({ json: { serverInfo: { restApiVersion: "3.30" } } })).toBe("3.21");
+    expect(await ask({ status: 404, text: "<html>nginx</html>" })).toBe("3.21");
+    await expect(ask({ json: { serverInfo: { restApiVersion: "3.4" } } })).rejects.toThrow(
+      "too old (REST API 3.4)",
+    );
+
+    const old = `${HOST}/api/3.19`;
+    const responses = Object.fromEntries(
+      Object.entries(
+        await siteResponses({ [info]: { json: { serverInfo: { restApiVersion: "3.19" } } } }),
+      ).map(([key, saved]) => [key.replace(REST, old), saved]),
+    );
+    const result = await runSample(tableauDriver, api, fakeContext({ env, responses }));
+    expect(result.problems).toEqual([]);
+
+    // A version from the config is used as it is, and the server is not asked.
+    delete responses[info];
+    const pinned: SourceConfig = {
+      ...api,
+      input: { kind: "api", url: SITE_URL, apiVersion: "3.19" },
+    };
+    const chosen = await runSample(tableauDriver, pinned, fakeContext({ env, responses }));
+    expect(chosen.problems).toEqual([]);
   });
 
   test("a missing token says which credential to set", async () => {

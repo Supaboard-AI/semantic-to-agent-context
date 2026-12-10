@@ -125,7 +125,12 @@ function parseSource(
     issue(path, "expected a mapping");
     return undefined;
   }
-  rejectUnknownKeys(raw, ["id", "platform", "path", "url", "credentials"], path, issue);
+  rejectUnknownKeys(
+    raw,
+    ["id", "platform", "path", "url", "api_version", "credentials"],
+    path,
+    issue,
+  );
   let ok = true;
   const fail = (at: string, message: string) => {
     ok = false;
@@ -151,6 +156,16 @@ function parseSource(
     const url = parseUrl(raw["url"]);
     if (typeof url === "string") fail("url", url);
     else input = { kind: "api", url: url.href };
+  }
+
+  // A string, because YAML reads a bare 3.10 as the number 3.1.
+  const apiVersion = raw["api_version"];
+  if (apiVersion !== undefined) {
+    if (platform !== "tableau" || !hasUrl)
+      fail("api_version", "only applies to a tableau source with a `url`");
+    else if (typeof apiVersion !== "string" || !/^\d+\.\d+$/.test(apiVersion))
+      fail("api_version", 'expected a quoted REST API version such as "3.19"');
+    else if (input?.kind === "api") input.apiVersion = apiVersion;
   }
 
   const credentials = parseCredentials(raw["credentials"], `${path}.credentials`, issue);

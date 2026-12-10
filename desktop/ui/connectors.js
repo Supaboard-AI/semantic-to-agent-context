@@ -1,8 +1,9 @@
 // Connector cards: the form fields and the setup guide shown beside them, per platform and input
 // mode. Plain data; app.js renders it. Facts come from docs/plans/platforms.md §9–11.
 //
-// Field: { key, label, kind: "url" | "secret" | "text" | "dir" | "file_or_dir", credential?,
-//   optional?, placeholder?, hint?, normalize?(value) }. `credential` fields go to the engine as
+// Field: { key, label, kind: "url" | "secret" | "text" | "dir" | "file_or_dir" | "choice",
+//   credential?, optional?, placeholder?, hint?, normalize?(value), options? }. A "choice" lists
+// `options` as [value, label]; the empty value is left out of the config. `credential` fields go to the engine as
 // environment variables and are never written to disk.
 
 /** `https://app.powerbi.com/groups/<ws>/datasets/<id>/…` → the Fabric item URL the driver reads. */
@@ -14,6 +15,30 @@ function fabricUrl(value) {
   if (m === null) return value;
   return `https://api.fabric.microsoft.com/v1/workspaces/${m[1]}/semanticModels/${m[2]}`;
 }
+
+/**
+ * Tableau Server releases and their REST API versions, newest first, from Tableau's "REST API and
+ * Resource Versions" table. 2022.2, 2022.4 and 2023.2 were Cloud only. The driver needs 3.6
+ * (personal access tokens) and uses nothing newer than 3.21, so the list stops at both ends.
+ */
+const TABLEAU_VERSIONS = [
+  ["", "Detect automatically (recommended)"],
+  ["3.21", "Tableau Cloud, or Tableau Server 2023.3 and later (REST API 3.21)"],
+  ...[
+    ["2023.1", "3.19"],
+    ["2022.3", "3.17"],
+    ["2022.1", "3.15"],
+    ["2021.4", "3.14"],
+    ["2021.3", "3.13"],
+    ["2021.2", "3.12"],
+    ["2021.1", "3.11"],
+    ["2020.4", "3.10"],
+    ["2020.3", "3.9"],
+    ["2020.2", "3.8"],
+    ["2020.1", "3.7"],
+    ["2019.4", "3.6"],
+  ].map(([server, api]) => [api, `Tableau Server ${server} (REST API ${api})`]),
+];
 
 export const CONNECTORS = [
   {
@@ -206,6 +231,14 @@ export const CONNECTORS = [
           },
           { key: "pat_name", label: "Token name", kind: "text", credential: true },
           { key: "pat_secret", label: "Token secret", kind: "secret", credential: true },
+          {
+            key: "api_version",
+            label: "Tableau version",
+            kind: "choice",
+            optional: true,
+            options: TABLEAU_VERSIONS,
+            hint: "Only needed when the automatic check fails. On Tableau Server, the version is under <b>Help → About Tableau Server</b>.",
+          },
         ],
         docs: `
 <h3>What you need</h3>

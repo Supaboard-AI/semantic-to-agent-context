@@ -57,10 +57,24 @@ const RULES = [
     (m, ctx) => error(`${m[1]}: the "${ctx.label(m[1], m[2])}" field is empty.`),
   ],
   [
+    /Tableau Server is too old/,
+    () =>
+      error(
+        "This Tableau Server is too old to connect to: it needs version 2019.4 or later. Use “From files” instead, or ask your Tableau administrator about an upgrade.",
+      ),
+  ],
+  [
     /(?:→|status) (40[13])\b/,
     (m) =>
       error(
         `The server refused the credentials (error ${m[1]}). Check that they are correct and that the account has the access the guide describes.`,
+      ),
+  ],
+  [
+    /\/api\/[\d.]+\/auth\/signin → 404\b/,
+    () =>
+      error(
+        "The Tableau server answered “not found”. Check the site address, and that “Tableau version” matches your server (or leave it on “Detect automatically”).",
       ),
   ],
   [

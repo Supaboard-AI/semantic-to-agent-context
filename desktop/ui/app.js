@@ -277,6 +277,16 @@ function fieldHtml(f, source) {
         <button data-browse="${f.key}" data-dir="1">Choose folder…</button>
         ${f.kind === "file_or_dir" ? `<button data-browse="${f.key}">Choose file…</button>` : ""}</div>${hint}</div>`;
   }
+  if (f.kind === "choice") {
+    const options = f.options
+      .map(
+        ([v, label]) =>
+          `<option value="${esc(v)}"${v === (source.values[f.key] ?? "") ? " selected" : ""}>${esc(label)}</option>`,
+      )
+      .join("");
+    return `<label class="field"><span>${esc(f.label)}</span>
+      <select data-field="${f.key}">${options}</select>${hint}</label>`;
+  }
   const type = f.kind === "secret" ? "password" : f.kind === "url" ? "url" : "text";
   return `${groupStart}<label class="field"><span>${esc(f.label)}${optional}</span>
     <input type="${type}" data-field="${f.key}" value="${value}" placeholder="${esc(f.placeholder ?? "")}" spellcheck="false" autocomplete="off"/>${hint}</label>`;

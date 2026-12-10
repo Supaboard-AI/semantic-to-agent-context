@@ -33,6 +33,7 @@ test("failures become plain sentences", () => {
     "/tmp/s2ac.config.json: invalid config",
     "  sources[0].url: must start with https:// or http://",
     "error: Unable to connect. Is the computer able to access the url?",
+    'error: source "tableau": this Tableau Server is too old (REST API 3.4); personal access tokens need Tableau Server 2019.4 or later',
   ]);
   expect(out[0]).toEqual({ kind: "error", text: 'tableau: the "Token secret" field is empty.' });
   expect(out[1]?.text).toContain("refused the credentials (error 401)");
@@ -41,4 +42,8 @@ test("failures become plain sentences", () => {
     'Tableau (tableau): "Site address" must start with https:// or http://.',
   );
   expect(out[4]?.text).toContain("Couldn't reach the server");
+  expect(out[5]?.text).toContain("needs version 2019.4 or later");
+  expect(
+    humanize("error: POST http://10.0.0.1/api/3.21/auth/signin → 404 Not Found", {}).text,
+  ).toContain("“Tableau version” matches your server");
 });
